@@ -1,18 +1,13 @@
 extends ../pug/layout.pug
 
 block meta
-  - let myPageTitle = routes[0].name
-  title= myPageTitle
+  - let myPageId = 0;
+  - let myPageTitle = routes[myPageId].name
+  title= createTitle(myPageTitle)
   meta(name='description', content='')
 
 block header
   include ../pug/blocks/chepa-banner.pug
 
 block content
-  h1 Заголовок
-
-//- block footer
-//-   p footer
-
-//- block append page-bottom
-//-   script(src='js/some.js')
+  p Контент

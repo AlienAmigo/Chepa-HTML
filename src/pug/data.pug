@@ -1,25 +1,42 @@
 -
-  const myPageLabel = "Алексей Чепа | ";
+  const myPageLabel = "Алексей Чепа";
 
   const routes = [
     {
+      id: 0,
       name: 'Алексей Чепа',
-      link: '/'
+      link: '/',
+      subPages: [
+        {
+          name: '',
+        }
+      ]
     },
     {
+      id: 1,
       name: 'Результаты работы',
       link: '#'
     },
     {
+      id: 2,
       name: 'Позиция по\u00A0актуальным вопросам',
       link: '#'
     },
     {
+      id: 3,
       name: 'План действий',
       link: '#'
     },
     {
+      id: 4,
       name: 'Новости',
-      link: '/news.html'
+      link: '#'
     },
   ];
+
+  const createTitle = (pageTitle) => {
+    console.log(pageTitle == myPageLabel);
+    return (
+      `Алексей Чепа | ${(pageTitle == myPageLabel) ? 'Главная' : pageTitle}`
+      );
+    }

@@ -1,8 +1,8 @@
 nav.main-menu
   ul.main-menu__list
-  - for(let i = 0; i < routes.length; i++)
-    -if (routes[i].name != myPageTitle)
-      li.main-menu__item
-        a.main-menu__link(href=`${routes[i].link}`)= routes[i].name
-    -else
-      li.main-menu__item.li-menu__item--active= routes[i].name
+    - for(let i = 0; i < routes.length; i++)
+      -if (routes[i].name != myPageTitle)
+        li.main-menu__item
+          a.main-menu__link(href=`${routes[i].link}`)= routes[i].name
+      -else
+        li.main-menu__item.main-menu__item--active= routes[i].name

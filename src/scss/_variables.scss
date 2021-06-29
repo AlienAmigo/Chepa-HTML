@@ -2,16 +2,20 @@ $main-color:          #fa5d50;
 $party-color:         #a31222;
 
 $yellow-color:        #fcb602;
+$white-color:         #ffffff;
 $black-color:         #000000;
 $gray-dark-color:     #050505;
 $gray-light-color:    #f5f5f5;
 
+$transparent-color:  rgba(255, 255, 255, 0);
+
 $text-color:          $black-color;
 
-$font-family:         Montserrat, Arial, Helvetica, sans-serif;
+$font-family:         'Montserrat', Arial, Helvetica, sans-serif;
+$ff-bebas-neue:       'BebasNeue', Arial, Helvetica, sans-serif; /* stylelint-disable-line value-keyword-case */
 $font-size:           14px;
 $line-height:         1.4;
 
 $screen-xs:           480px;
 $screen-sm:           768px;
-$screen-lg:           1440px;
+$screen-lg:           1280px;

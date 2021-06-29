@@ -1,0 +1,56 @@
+.main-menu {
+  display: flex;
+  justify-content: center;
+  margin-left: calc(50vw - (#{$screen-lg} / 2) + 110px);
+  margin-top: 25px;
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    gap: 22px;
+    list-style: none;
+    height: max-content;
+  }
+
+  &__item {
+    position: relative;
+    height: 1em;
+    color: $white-color;
+    font-size: 18px;
+    line-height: 22px;
+    cursor: default;
+
+    &::selection {
+      background-color: $transparent-color;
+    }
+
+    &--active {
+
+      &::before {
+        @include pseudo();
+        bottom: -10px;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background-color: $main-color;
+      }
+    }
+  }
+
+  &__link,
+  &__link:visited {
+    color: $white-color;
+    font-size: 18px;
+    line-height: 22px;
+    text-decoration: none;
+
+    &::selection {
+      background-color: $transparent-color;
+    }
+  }
+
+  &__link:active {
+    color: $main-color;
+  }
+}

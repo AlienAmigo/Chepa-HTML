@@ -17,7 +17,7 @@ html(class='page  no-js', lang='ru')
     link(rel="preload" href="fonts/bebas_neue.woff2" as="font" crossorigin="anonymous")
 
     block meta
-      title #{myPageTitle}
+      title= 'Алексей Чепа'
 
     block head
       link(rel='stylesheet', href='css/style.css')
@@ -28,8 +28,7 @@ html(class='page  no-js', lang='ru')
     noscript У вас отключен JavaScript. Это пугает.
 
     .page__inner
-      header.page__header
-        include blocks/header.pug
+      include blocks/header.pug
 
       .page__content
         block header

@@ -2,5 +2,17 @@
   display: flex;
   position: relative;
   width: 100%;
+  height: 865px;
   background-color: $party-color;
+
+  &__sr-logo {
+    width: 196px;
+    height: 258px;
+  }
+
+  &__title {
+    color: $white-color;
+    font-family: $ff-bebas-neue;
+    text-transform: uppercase;
+  }
 }
