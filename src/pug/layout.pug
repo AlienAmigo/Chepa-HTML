@@ -1,4 +1,5 @@
 //- Стандартный шаблон страницы
+include data.pug
 include mixins.pug
 
 doctype html
@@ -6,9 +7,17 @@ html(class='page  no-js', lang='ru')
 
   head
     meta(charset='utf-8')
+    meta(http-equiv='X-UA-Compatible', content='IE=edge')
+    meta(name='viewport', content='width=device-width, initial-scale=1')
+    meta(name='description', content='')
+    meta(name="format-detection", content="telephone=no")
+
+    link(rel="preload", href="fonts/Montserrat-Regular.woff2", as="font" crossorigin="anonymous")
+    link(rel="preload" href="fonts/Montserrat-Bold.woff" as="font" crossorigin="anonymous")
+    link(rel="preload" href="fonts/bebas_neue.woff2" as="font" crossorigin="anonymous")
 
     block meta
-      title Home
+      title #{myPageTitle}
 
     block head
       link(rel='stylesheet', href='css/style.css')
@@ -19,17 +28,25 @@ html(class='page  no-js', lang='ru')
     noscript У вас отключен JavaScript. Это пугает.
 
     .page__inner
-      .page__content
+      header.page__header
+        include blocks/header.pug
 
+      .page__content
         block header
           p Шапка
 
         block content
           p Cодержимое
 
-      .page__footer-wrapper
-        block footer
-          p Подвал
+      footer.page__footer-wrapper
+        include blocks/footer
+          block footer
+            p Подвал
+
+    .popup
+      .popup-body
+        .popup-close
+        .popup-inner
 
     block page-bottom
       script(src='js/vendors.min.js')

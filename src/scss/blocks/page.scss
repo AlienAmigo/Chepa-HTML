@@ -1,9 +1,31 @@
 .page {
   font-family: $font-family;
 
-  &__inner {}
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
 
-  &__content {}
+  body {
+    display: flex;
+    flex-direction: column;
+    min-width: 100vw;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  &__inner {
+    display: flex;
+    flex: 2;
+    flex-direction: column;
+  }
+
+  &__content {
+    display: flex;
+    flex: 2;
+    flex-direction: column;
+  }
 
   &__footer-wrapper {}
 }

@@ -1,14 +1,12 @@
 extends ../pug/layout.pug
 
 block meta
-  title Главная
+  - let myPageTitle = routes[0].name
+  title= myPageTitle
   meta(name='description', content='')
 
-//- block append head
-//-   link(rel='stylesheet', href='css/some.css')
-
 block header
-  p Лого
+  include ../pug/blocks/chepa-banner.pug
 
 block content
   h1 Заголовок
