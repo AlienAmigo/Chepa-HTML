@@ -12,15 +12,15 @@ html(class='page  no-js', lang='ru')
     meta(name='description', content='')
     meta(name="format-detection", content="telephone=no")
 
-    link(rel="preload", href="fonts/Montserrat-Regular.woff2", as="font" crossorigin="anonymous")
-    link(rel="preload" href="fonts/Montserrat-Bold.woff" as="font" crossorigin="anonymous")
-    link(rel="preload" href="fonts/bebas_neue.woff2" as="font" crossorigin="anonymous")
+    link(rel="preload", href="/fonts/Montserrat-Regular.woff2", as="font" crossorigin="anonymous")
+    link(rel="preload", href="/fonts/Montserrat-Bold.woff", as="font", crossorigin="anonymous")
+    link(rel="preload", href="/fonts/BebasNeueBold.woff", as="font", crossorigin="anonymous")
 
     block meta
       title= 'Алексей Чепа'
 
     block head
-      link(rel='stylesheet', href='css/style.css')
+      link(rel='stylesheet', href='/css/style.css')
       script.
         document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
 
@@ -28,9 +28,8 @@ html(class='page  no-js', lang='ru')
     noscript У вас отключен JavaScript. Это пугает.
 
     .page__inner
-      include blocks/header.pug
-
       .page__content
+        include blocks/header.pug
         block header
           p Шапка
 
@@ -38,7 +37,7 @@ html(class='page  no-js', lang='ru')
           p Cодержимое
 
       footer.page__footer-wrapper
-        include blocks/footer
+        include blocks/footer.pug
           block footer
             p Подвал
 

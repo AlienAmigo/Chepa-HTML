@@ -21,6 +21,7 @@ const imagemin = require('gulp-imagemin');
 const spritesmith = require('gulp.spritesmith');
 const merge = require('merge-stream');
 const buffer = require('vinyl-buffer');
+const svgSprite = require("gulp-svg-sprites");
 
 const nth = {};
 nth.config = require('./config.js');
@@ -148,6 +149,32 @@ function copyFonts() {
 }
 exports.copyFonts = copyFonts;
 
+// создание svg-спрайта
+function generateSVGSprite(cb) {
+  let spriteSVGPath = `${dir.src}sprite-svg/`
+  if (!fileExist(spriteSVGPath+'*.svg')) {
+    return (
+      src(spriteSVGPath+'*.svg')
+      .pipe(svgSprite({
+          preview: false,
+          cssFile: `../scss/sprite-svg.scss`,
+          svg: {
+            path: [
+              `${dir.src}img/sprite-svg.svg`,
+              `${dir.build}img/sprite-svg.svg`
+            ],
+            svgPath: '/img/%f',
+            sprite: `/img/sprite-svg.svg`
+          }
+        }))
+      .pipe(dest(`${dir.src}img/`))
+    );
+  }
+  else {
+    cb();
+  }
+}
+
 // создание png-спрайта
 function generatePngSprite(cb) {
   let spritePngPath = `${dir.src}sprite-png/`;
@@ -199,7 +226,8 @@ function serve() {
     dir.src + 'pug/**/*.pug',
   ], compilePug);
   watch(dir.src + 'js/**/*.js', processJs);
-  watch(dir.src + 'png-sprite/**/*.{jpg,jpeg,png,webp,gif}', generatePngSprite);
+  watch(dir.src + 'sprite-svg/**/*.svg', generateSVGSprite);
+  watch(dir.src + 'sprite-png/**/*.{jpg,jpeg,png,webp,gif}', generatePngSprite);
   watch(dir.src + 'img/*.{jpg,jpeg,png,svg,webp,gif}', copyImages);
   watch([
     dir.build + '*.html',
@@ -210,6 +238,6 @@ function serve() {
 
 exports.default = series(
   clean,
-  parallel(compileStyles, compilePug, processJs, copyJsVendors, generatePngSprite, copyImages, copyVideo, copyFonts),
+  parallel(compileStyles, compilePug, processJs, copyJsVendors, generateSVGSprite, generatePngSprite, copyImages, copyVideo, copyFonts),
   serve
 );

@@ -10,7 +10,7 @@
     display: flex;
     position: absolute;
     top: 22px;
-    right: calc((100vw - #{$screen-lg}) / 2);
+    right: calc((100vw - #{$container-lg}) / 2);
     height: max-content;
     padding: 6px 11px;
     background-color: $main-color;

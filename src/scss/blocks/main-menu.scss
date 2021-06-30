@@ -1,7 +1,7 @@
 .main-menu {
   display: flex;
   justify-content: center;
-  margin-left: calc(50vw - (#{$screen-lg} / 2) + 110px);
+  margin-left: calc(50vw - (#{$container-lg} / 2) + 110px);
   margin-top: 25px;
 
   &__list {
