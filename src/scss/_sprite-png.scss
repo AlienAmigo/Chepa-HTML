@@ -1,0 +1,123 @@
+// SCSS variables are information about icon's compiled state, stored under its original file name
+//
+// .icon-home {
+//   width: $icon-home-width;
+// }
+//
+// The large array-like variables contain all information about a single icon
+// $icon-home: x y offset_x offset_y width height total_width total_height image_path;
+//
+// At the bottom of this section, we provide information about the spritesheet itself
+// $spritesheet: width height image $spritesheet-sprites;
+$angola-ball-name: 'angola-ball';
+$angola-ball-x: 127px;
+$angola-ball-y: 0px;
+$angola-ball-offset-x: -127px;
+$angola-ball-offset-y: 0px;
+$angola-ball-width: 59px;
+$angola-ball-height: 59px;
+$angola-ball-total-width: 186px;
+$angola-ball-total-height: 151px;
+$angola-ball-image: '../img/sprite-png.png';
+$angola-ball: (127px, 0px, -127px, 0px, 59px, 59px, 186px, 151px, '../img/sprite-png.png', 'angola-ball', );
+$duma-logo-name: 'duma-logo';
+$duma-logo-x: 0px;
+$duma-logo-y: 0px;
+$duma-logo-offset-x: 0px;
+$duma-logo-offset-y: 0px;
+$duma-logo-width: 123px;
+$duma-logo-height: 88px;
+$duma-logo-total-width: 186px;
+$duma-logo-total-height: 151px;
+$duma-logo-image: '../img/sprite-png.png';
+$duma-logo: (0px, 0px, 0px, 0px, 123px, 88px, 186px, 151px, '../img/sprite-png.png', 'duma-logo', );
+$kirgizia-ball-name: 'kirgizia-ball';
+$kirgizia-ball-x: 0px;
+$kirgizia-ball-y: 92px;
+$kirgizia-ball-offset-x: 0px;
+$kirgizia-ball-offset-y: -92px;
+$kirgizia-ball-width: 59px;
+$kirgizia-ball-height: 59px;
+$kirgizia-ball-total-width: 186px;
+$kirgizia-ball-total-height: 151px;
+$kirgizia-ball-image: '../img/sprite-png.png';
+$kirgizia-ball: (0px, 92px, 0px, -92px, 59px, 59px, 186px, 151px, '../img/sprite-png.png', 'kirgizia-ball', );
+$saudi-ball-name: 'saudi-ball';
+$saudi-ball-x: 63px;
+$saudi-ball-y: 92px;
+$saudi-ball-offset-x: -63px;
+$saudi-ball-offset-y: -92px;
+$saudi-ball-width: 59px;
+$saudi-ball-height: 59px;
+$saudi-ball-total-width: 186px;
+$saudi-ball-total-height: 151px;
+$saudi-ball-image: '../img/sprite-png.png';
+$saudi-ball: (63px, 92px, -63px, -92px, 59px, 59px, 186px, 151px, '../img/sprite-png.png', 'saudi-ball', );
+$spritesheet-width: 186px;
+$spritesheet-height: 151px;
+$spritesheet-image: '../img/sprite-png.png';
+$spritesheet-sprites: ($angola-ball, $duma-logo, $kirgizia-ball, $saudi-ball, );
+$spritesheet: (186px, 151px, '../img/sprite-png.png', $spritesheet-sprites, );
+
+// The provided mixins are intended to be used with the array-like variables
+//
+// .icon-home {
+//   @include sprite-width($icon-home);
+// }
+//
+// .icon-email {
+//   @include sprite($icon-email);
+// }
+//
+// Example usage in HTML:
+//
+// `display: block` sprite:
+// <div class="icon-home"></div>
+//
+// To change `display` (e.g. `display: inline-block;`), we suggest using a common CSS class:
+//
+// // CSS
+// .icon {
+//   display: inline-block;
+// }
+//
+// // HTML
+// <i class="icon icon-home"></i>
+@mixin sprite-width($sprite) {
+  width: nth($sprite, 5);
+}
+
+@mixin sprite-height($sprite) {
+  height: nth($sprite, 6);
+}
+
+@mixin sprite-position($sprite) {
+  $sprite-offset-x: nth($sprite, 3);
+  $sprite-offset-y: nth($sprite, 4);
+  background-position: $sprite-offset-x  $sprite-offset-y;
+}
+
+@mixin sprite-image($sprite) {
+  $sprite-image: nth($sprite, 9);
+  background-image: url(#{$sprite-image});
+}
+
+@mixin sprite($sprite) {
+  @include sprite-image($sprite);
+  @include sprite-position($sprite);
+  @include sprite-width($sprite);
+  @include sprite-height($sprite);
+}
+
+// The `sprites` mixin generates identical output to the CSS template
+//   but can be overridden inside of SCSS
+//
+// @include sprites($spritesheet-sprites);
+@mixin sprites($sprites) {
+  @each $sprite in $sprites {
+    $sprite-name: nth($sprite, 10);
+    .#{$sprite-name} {
+      @include sprite($sprite);
+    }
+  }
+}

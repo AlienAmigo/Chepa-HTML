@@ -261,6 +261,21 @@ function serve() {
   ]).on("change", browserSync.reload);
 }
 
+exports.build = series(
+  clean,
+  parallel(
+    compileStyles,
+    compilePug,
+    processJs,
+    copyJsVendors,
+    generateSVGSprite,
+    generatePngSprite,
+    copyImages,
+    copyVideo,
+    copyFonts
+  ),
+);
+
 exports.default = series(
   clean,
   parallel(

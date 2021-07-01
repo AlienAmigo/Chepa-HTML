@@ -13,4 +13,13 @@ block content
 
   .results-tabs
     .results-tabs__buttons
-      .results-tabs__buttons
+      - for(item in routes[myPageId].tabs)
+        .results-tabs__buttons(data-tab=`${routes[myPageId].tabs[item].id}`)= routes[myPageId].tabs[item].name
+      .results-tabs__tabs-wrapper
+        - for(item in routes[myPageId].tabs)
+          .result-tabs__tab
+            //- - switch item.id
+            //-     - case 1:
+            //-         include ../pug/blocks/results-tab-1.pug
+            //-     - default:
+            //-         include ../pug/blocks/results-tab-0.pug
