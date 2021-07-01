@@ -1,38 +1,37 @@
 -
   const myPageLabel = "Алексей Чепа";
 
-  const routes = [
-    {
-      id: 0,
-      name: 'Алексей Чепа',
-      link: '/',
-      subPages: [
-        {
-          name: '',
-        }
-      ]
-    },
-    {
-      id: 1,
+  const routes = {
+    home: {
+            name: 'Алексей Чепа',
+            link: '/',
+            subPages: [
+              {
+                name: '',
+              }
+            ]
+          },
+    results: {
       name: 'Результаты работы',
+      link: '/results.html'
+    },
+
+    position: {
+      name: 'Позиция по актуальным вопросам',
       link: '#'
     },
-    {
-      id: 2,
-      name: 'Позиция по\u00A0актуальным вопросам',
-      link: '#'
-    },
-    {
-      id: 3,
+
+    plan: {
       name: 'План действий',
       link: '#'
     },
-    {
-      id: 4,
+
+    news: {
       name: 'Новости',
       link: '#'
-    },
-  ];
+    }
+  };
+
 
   const externalLinks = [
 

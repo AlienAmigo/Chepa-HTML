@@ -5,6 +5,17 @@
   width: 100%;
   min-height: 810px;
 
+  &::after {
+    @include pseudo();
+    top: -200px;
+    left: 0;
+    z-index: -2;
+    width: 100%;
+    height: 430px;
+    background-color: $gray-light-color;
+    clip-path: polygon(0 210px, 100% 0, 100% 220px, 0 100%);
+  }
+
   &__wrapper {
     display: flex;
     flex-direction: row;
