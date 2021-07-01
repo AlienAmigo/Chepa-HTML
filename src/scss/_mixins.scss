@@ -98,3 +98,29 @@
   -webkit-background-clip: text; /* stylelint-disable-line property-no-vendor-prefix */
   -webkit-text-fill-color: transparent; /* stylelint-disable-line property-no-vendor-prefix */
 }
+
+
+// фигурный фон блоков
+@mixin polygonBackground($polygon, $color, $zIndex: -1, $position: relative) {
+  position: $position;
+
+  &::before {
+    @include pseudo();
+    top: 0;
+    left: 0;
+    z-index: $zIndex;
+    width: 100%;
+    height: 100%;
+    background-color: $color;
+    clip-path: $polygon;
+  }
+}
+
+// примитивнная анимация на hover
+@mixin hover($delay: 0.25s) {
+  transition: opacity $delay ease-in;
+
+  &:hover {
+    opacity: 0.65;
+  }
+}

@@ -1,7 +1,10 @@
+// 1. Цвета
+
 $main-color:          #fa5d50;
 $party-color:         #a31222;
 
 $yellow-color:        #fcb602;
+$cyan-color:          #62b8ff;
 $white-color:         #ffffff;
 $black-color:         #000000;
 $gray-dark-color:     #050505;
@@ -11,15 +14,43 @@ $transparent-color:  rgba(255, 255, 255, 0);
 
 $text-color:          $black-color;
 
-$font-family:         'Montserrat', Arial, Helvetica, sans-serif;
+// 2. Типографика
+
+$ff-motserrat:        'Montserrat', Arial, Helvetica, sans-serif; /* stylelint-disable-line value-keyword-case */
 $ff-bebas-neue:       'BebasNeue', Arial, Helvetica, sans-serif; /* stylelint-disable-line value-keyword-case */
 $font-size:           14px;
 $line-height:         1.4;
 
+// 3. Сетка
+
+// Containers
 $container-xs:           480px;
 $container-sm:           768px;
 $container-lg:        1280px;
 
+// Breakpoints
 $screen-xs:           480px;
 $screen-sm:           768px;
 $screen-lg:           1440px;
+
+// Columns
+$cols-lg: 12;
+$gap-lg: 32px;
+$cols-1-lg: calc((100% - (#{$gap-lg} * (#{$cols-lg} - 1))) / #{$cols-lg});
+$cols-2-lg: calc((100% - (#{$gap-lg} * (#{$cols-lg} - 1))) / #{$cols-lg} * 2 + #{$gap-lg});
+$cols-3-lg: calc(((100% - (#{$gap-lg} * (#{$cols-lg} - 1))) / #{$cols-lg}) * 3 + (#{$gap-lg} * 2));
+$cols-4-lg: calc(((100% - (#{$gap-lg} * (#{$cols-lg} - 1))) / #{$cols-lg}) * 4 + (#{$gap-lg} * 3));
+$cols-5-lg: calc(((100% - (#{$gap-lg} * (#{$cols-lg} - 1))) / #{$cols-lg}) * 5 + (#{$gap-lg} * 4));
+$cols-6-lg: calc(((100% - (#{$gap-lg} * (#{$cols-lg} - 1))) / #{$cols-lg}) * 6 + (#{$gap-lg} * 5));
+$cols-7-lg: calc(((100% - (#{$gap-lg} * (#{$cols-lg} - 1))) / #{$cols-lg}) * 7 + (#{$gap-lg} * 6));
+$cols-8-lg: calc(((100% - (#{$gap-lg} * (#{$cols-lg} - 1))) / #{$cols-lg}) * 8 + (#{$gap-lg} * 7));
+$cols-9-lg: calc(((100% - (#{$gap-lg} * (#{$cols-lg} - 1))) / #{$cols-lg}) * 9 + (#{$gap-lg} * 8));
+$cols-10-lg: calc(((100% - (#{$gap-lg} * (#{$cols-lg} - 1))) / #{$cols-lg} * 10 + (#{$gap-lg} * 9)));
+$cols-11-lg: calc(((100% - (#{$gap-lg} * (#{$cols-lg} - 1))) / #{$cols-lg} * 11 + (#{$gap-lg} * 10)));
+$cols-12-lg: 100%;
+
+// 4. z-index
+$zIndexUpBtn: 50;
+
+// 5. фоновые фигуры блоков
+$footerShape: polygon(0 210px, 100% 0, 100% 100%, 0 100%);

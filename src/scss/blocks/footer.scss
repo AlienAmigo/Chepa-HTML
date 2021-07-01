@@ -1,3 +1,86 @@
 .footer {
+  @include polygonBackground($footerShape, $party-color);
+  display: flex;
+  flex-direction: row;
   width: 100%;
+  min-height: 810px;
+
+  &__wrapper {
+    display: flex;
+    flex-direction: row;
+    position: relative;
+    width: $container-lg;
+    margin: 0 auto;
+  }
+
+  &__contacts-wrapper {
+    width: $cols-4-lg;
+    margin: 235px $gap-lg 0 calc(#{$cols-1-lg} + #{$gap-lg});
+  }
+
+  &__contacts-slogan {
+    font-size: 13px;
+    line-height: 24px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: $white-color;
+  }
+
+  &__contacts-title {
+    margin: 20px 0 35px;
+    font-weight: 600;
+    font-size: 43px;
+    line-height: 45px;
+    color: $white-color;
+  }
+
+  &__contacts-subtitle {
+    font-size: 20px;
+    line-height: 33px;
+    letter-spacing: 2px;
+    color: $white-color;
+  }
+
+  &__contacts-social-links-wrapper {
+    display: flex;
+    gap: 24px;
+  }
+
+  &__contacts-social-link {
+    @include hover();
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 65px;
+    width: 60px;
+    height: 60px;
+  }
+
+  &__contacts-phone {
+    @include hover();
+    display: flex;
+    margin-top: 65px;
+    font-size: 39px;
+    line-height: 40px;
+    text-decoration: none;
+
+    &,
+    &:visited {
+      color: $white-color;
+    }
+
+    &:active {
+      color: $main-color;
+    }
+  }
+
+  &__messager-form-wrapper {
+    margin-top: 15px;
+  }
+
+  &__up-btn {
+    position: absolute;
+    right: calc(#{$cols-1-lg} + #{$gap-lg});
+    bottom: 150px;
+  }
 }

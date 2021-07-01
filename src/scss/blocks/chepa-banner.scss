@@ -42,6 +42,7 @@
   }
 
   &__cvs-link {
+    @include hover();
     display: flex;
     align-items: center;
     position: absolute;
@@ -56,7 +57,7 @@
     letter-spacing: 0.25px;
     text-decoration: none;
 
-    .icon {
+    & > i {
       margin-left: 8px;
     }
   }

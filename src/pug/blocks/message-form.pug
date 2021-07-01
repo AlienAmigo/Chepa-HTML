@@ -1,0 +1,10 @@
+form.message-form(method="POST", id="message-form")
+  .message-form__title оставьте сообщение
+  .message-form__input-wrapper
+    label.message-form__input-label(for="email") Ваш E-mail *
+    input.message-form__input(id="email", type="email", placeholder="Напишите свой email")
+  .message-form__input-wrapper
+    label.message-form__input-label(for="message") Ваше сообщение *
+    input.message-form__input(id="message", type="text", placeholder="Напишите ваше сообщение")
+  button.message-form__submit-btn(type="submit") Отправить #[i.i-form-submit-arrow.i-form-submit-arrow--dim]
+  p.message-form__confidential-info Нажимая на&nbsp;кнопку, я&nbsp;принимаю условия передачи информации и&nbsp;политику конфеденциальности.

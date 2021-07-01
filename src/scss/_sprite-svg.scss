@@ -1,0 +1,64 @@
+%svg-common {
+	background: url("../img/sprite-svg-dc0e9ffc.svg") no-repeat;
+}
+
+.i-cvs-link-arrow {
+	@extend %svg-common;
+	background-position: 85.48387096774194% 45.45454545454545%;
+}
+
+.i-cvs-link-arrow--dim {
+	width: 16px;
+	height: 8px;
+}
+
+.i-footer-telegram {
+	@extend %svg-common;
+	background-position: 100% 0;
+}
+
+.i-footer-telegram--dim {
+	width: 60px;
+	height: 60px;
+}
+
+.i-footer-viber {
+	@extend %svg-common;
+	background-position: 0 100%;
+}
+
+.i-footer-viber--dim {
+	width: 60px;
+	height: 60px;
+}
+
+.i-footer-whatsapp {
+	@extend %svg-common;
+	background-position: 75% 100%;
+}
+
+.i-footer-whatsapp--dim {
+	width: 60px;
+	height: 60px;
+}
+
+.i-form-submit-arrow {
+	@extend %svg-common;
+	background-position: 70.17543859649123% 46.875%;
+}
+
+.i-form-submit-arrow--dim {
+	width: 26px;
+	height: 12px;
+}
+
+.i-up-btn {
+	@extend %svg-common;
+	background-position: 0 0;
+}
+
+.i-up-btn--dim {
+	width: 80px;
+	height: 80px;
+}
+

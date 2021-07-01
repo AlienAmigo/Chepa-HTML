@@ -1,0 +1,10 @@
+.up-btn {
+  @include hover();
+  display: flex;
+  z-index: $zIndexUpBtn;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  /* stylelint-disable-next-line */
+  @extend .i-up-btn;
+}
