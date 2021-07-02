@@ -1,0 +1,33 @@
+.statistic {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  border-radius: 10px;
+  padding: 52px 34px 0 0;
+  background-color: $orange-color;
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 30px;
+  }
+
+  &__number {
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-size: 120px;
+    line-height: 104px;
+    letter-spacing: 5px;
+    color: $white-color;
+    text-align: right;
+  }
+
+  &__fact {
+    max-width: 215px;
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 110%;
+    text-align: right;
+    color: $white-color;
+  }
+}

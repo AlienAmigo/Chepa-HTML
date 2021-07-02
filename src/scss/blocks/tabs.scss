@@ -1,0 +1,10 @@
+.tabs {
+
+  &__item {
+    display: none;
+
+    &.active {
+      display: flex;
+    }
+  }
+}

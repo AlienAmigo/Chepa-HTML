@@ -11,15 +11,27 @@ block header
 block content
   h1.page__title ИТОГИ РАБОТЫ АЛЕКСЕЯ ЧЕПЫ
 
+
+  - let startSlide = 4
   .results-tabs
-    .results-tabs__buttons
-      - for(item in routes[myPageId].tabs)
-        .results-tabs__buttons(data-tab=`${routes[myPageId].tabs[item].id}`)= routes[myPageId].tabs[item].name
-      .results-tabs__tabs-wrapper
+    .submenu.results-tabs__buttons
+      ul.submenu__list
         - for(item in routes[myPageId].tabs)
-          .result-tabs__tab
-            //- - switch item.id
-            //-     - case 1:
-            //-         include ../pug/blocks/results-tab-1.pug
-            //-     - default:
-            //-         include ../pug/blocks/results-tab-0.pug
+          li.submenu__item
+            .submenu__link.tabs__button(data-tab=`${routes[myPageId].tabs[item].id}`, class=`${routes[myPageId].tabs[item].id == startSlide ? 'active' : ''}`)= routes[myPageId].tabs[item].name
+    .results-tabs__tabs-wrapper()
+      - for(item in routes[myPageId].tabs)
+        .result-tabs__tab.tabs__item(data-tab=`${routes[myPageId].tabs[item].id}`, class=`${routes[myPageId].tabs[item].id == startSlide ? 'active' : ''}`)
+          case routes[myPageId].tabs[item].id
+            when 0
+              include ../pug/blocks/results/results-tab-laws.pug
+            when 1
+              include ../pug/blocks/results/results-tab-international.pug
+            when 2
+              include ../pug/blocks/results/results-tab-common.pug
+            when 3
+              include ../pug/blocks/results/results-tab-charity.pug
+            when 4
+              include ../pug/blocks/results/results-tab-reward.pug
+            default
+              - break

@@ -1,10 +1,10 @@
 %svg-common {
-	background: url("../img/sprite-svg-dc0e9ffc.svg") no-repeat;
+	background: url("../img/sprite-svg-f1b48fe5.svg") no-repeat;
 }
 
 .i-cvs-link-arrow {
 	@extend %svg-common;
-	background-position: 85.48387096774194% 45.45454545454545%;
+	background-position: 73.04785894206549% 60.51779935275081%;
 }
 
 .i-cvs-link-arrow--dim {
@@ -14,7 +14,7 @@
 
 .i-footer-telegram {
 	@extend %svg-common;
-	background-position: 100% 0;
+	background-position: 65.15580736543909% 68.09338521400778%;
 }
 
 .i-footer-telegram--dim {
@@ -34,7 +34,7 @@
 
 .i-footer-whatsapp {
 	@extend %svg-common;
-	background-position: 75% 100%;
+	background-position: 16.997167138810198% 100%;
 }
 
 .i-footer-whatsapp--dim {
@@ -44,7 +44,7 @@
 
 .i-form-submit-arrow {
 	@extend %svg-common;
-	background-position: 70.17543859649123% 46.875%;
+	background-position: 74.93540051679587% 57.377049180327866%;
 }
 
 .i-form-submit-arrow--dim {
@@ -52,9 +52,39 @@
 	height: 12px;
 }
 
-.i-up-btn {
+.i-laurel-left {
+	@extend %svg-common;
+	background-position: 71.42857142857143% 0;
+}
+
+.i-laurel-left--dim {
+	width: 91px;
+	height: 175px;
+}
+
+.i-laurel-right {
+	@extend %svg-common;
+	background-position: 100% 0;
+}
+
+.i-laurel-right--dim {
+	width: 92px;
+	height: 175px;
+}
+
+.i-medal {
 	@extend %svg-common;
 	background-position: 0 0;
+}
+
+.i-medal--dim {
+	width: 230px;
+	height: 257px;
+}
+
+.i-up-btn {
+	@extend %svg-common;
+	background-position: 96.3963963963964% 73.83966244725738%;
 }
 
 .i-up-btn--dim {

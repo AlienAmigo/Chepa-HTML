@@ -3,13 +3,24 @@
 @import 'variables';
 @import 'mixins';
 @import 'sprite-svg';
-// @import 'sprite-png';
+@import 'sprite-png';
+@include sprites($spritesheet-sprites);
 
 @import 'blocks/page';
 @import 'blocks/popup';
+@import 'blocks/tabs';
 @import 'blocks/up-btn';
 @import 'blocks/header';
 @import 'blocks/footer';
 @import 'blocks/message-form';
 @import 'blocks/main-menu';
+@import 'blocks/submenu';
+@import 'blocks/statistic';
+
+// стр. Главная
 @import 'blocks/chepa-banner';
+
+// стр. Результаты работы
+@import 'blocks/results';
+@import 'blocks/results-laws';
+@import 'blocks/results-reward';

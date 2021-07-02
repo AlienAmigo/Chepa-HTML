@@ -1,0 +1,96 @@
+.results-reward {
+  display: flex;
+  gap: $gap-lg;
+  width: $container-lg;
+  margin: 0 auto 360px;
+
+  &__data-wrapper {
+    width: $cols-9-lg;
+    padding: 0 0 0 108px;
+  }
+
+  &__title {
+    width: 360px;
+    margin: 47px 0 100px;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 24px;
+    letter-spacing: 0.25px;
+    text-transform: uppercase;
+  }
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 90px 210px;
+    list-style: none;
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+
+    &::before {
+      @include pseudo();
+      /* stylelint-disable-next-line */
+      @extend .i-laurel-left;
+      position: absolute;
+      top: -22px;
+      left: -71px;
+      z-index: -1;
+      width: 91px;
+      height: 175px;
+    }
+
+    &::after {
+      @include pseudo();
+      /* stylelint-disable-next-line */
+      @extend .i-laurel-right;
+      position: absolute;
+      top: -22px;
+      right: -71px;
+      z-index: -1;
+      width: 91px;
+      height: 175px;
+    }
+
+    &--medal {
+
+      &::before {
+        @include pseudo();
+        /* stylelint-disable-next-line */
+        @extend .i-medal;
+        position: absolute;
+        top: -80px;
+        left: 50%;
+        z-index: -1;
+        width: 230px;
+        height: 257px;
+        transform: translateX(-50%);
+      }
+
+      &::after {
+        display: none;
+      }
+    }
+  }
+
+  &__item-text {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 135px;
+    width: 240px;
+    margin-bottom: 12px;
+    text-align: center;
+  }
+
+  &__item-year {
+    font-family: $ff-bebas-neue;
+    font-size: 60px;
+    line-height: 99.5%;
+  }
+}

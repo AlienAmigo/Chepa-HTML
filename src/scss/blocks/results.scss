@@ -1,0 +1,15 @@
+.results {
+
+  &__first-col {
+    width: $cols-4-lg;
+  }
+
+  &__second-col {
+    width: $cols-5-lg;
+  }
+
+  &__statistic-col {
+    width: $cols-3-lg;
+    margin-top: 42px;
+  }
+}
