@@ -11,13 +11,12 @@
     display: flex;
     flex-direction: row;
     margin: 0 auto;
-    width: $cols-12-lg;
+    width: $container-lg;
   }
 
   &__join-btn {
     display: flex;
-    position: absolute;
-    top: 22px;
+    margin: 20px 0 0 45px;
     right: calc((100vw - #{$container-lg}) / 2);
     height: max-content;
     padding: 6px 11px;

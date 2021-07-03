@@ -172,9 +172,10 @@ exports.copyFonts = copyFonts;
 // конфигуратор настроек: https://svg-sprite.github.io/svg-sprite/#gulp
 
 function generateSVGSprite() {
-  if (fileExist(`${dir.src}img/sprite-svg*.svg`)) {
-    del(`${dir.src}img/sprite-svg*.svg`);
-  }
+  // if (!fileExist(`${dir.src}img/sprite-svg*.svg`)) {
+  //   console.log(`${dir.src}img/sprite-svg*.svg`);
+  //   del(`${dir.src}img/sprite-svg*.svg`);
+  // }
   let spriteSVGPath = `${dir.src}sprite-svg/`; // <-- Set to your SVG base directory
   let svgGlob = "**/*.svg"; // <-- Glob to match your SVG files
   let outDir = dir.src; // <-- Main output directory
@@ -251,7 +252,7 @@ function serve() {
     [dir.src + "scss/*.scss", dir.src + "scss/blocks/*.scss"],
     compileStyles
   );
-  watch([dir.src + "pages/*.pug", dir.src + "pug/**/*.pug"], compilePug);
+  watch([dir.src + "pages/**/*.pug", dir.src + "pug/**/*.pug"], compilePug);
   watch(dir.src + "js/**/*.js", processJs);
   watch(dir.src + "sprite-svg/**/*.svg", series(generateSVGSprite, copyImages, compileStyles));
   watch(dir.src + "sprite-png/**/*.{jpg,jpeg,png,webp,gif}", generatePngSprite);

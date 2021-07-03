@@ -1,0 +1,108 @@
+.chepa-bio {
+  @include polygonBackground($bioShape, $yellow-color);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  min-height: 3900px;
+
+  &__wrapper {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    width: $container-lg;
+    margin: 0 auto;
+  }
+
+  &__title {
+    display: flex;
+    margin: 150px auto 60px;
+    padding-left: calc(#{$cols-1-lg} + #{$gap-lg});
+    text-align-last: left;
+  }
+
+  &__left-column {
+    padding-left: calc(#{$cols-1-lg} + #{$gap-lg});
+    width: $cols-6-lg;
+  }
+
+  &__right-column {
+    padding-left: calc(#{$cols-1-lg} + #{$gap-lg});
+    width: $cols-6-lg;
+  }
+
+  &__subtitle {
+    margin: 72px 0 36px;
+    font-weight: 600;
+    font-size: 30px;
+    line-height: 40px;
+    letter-spacing: -0.01em;
+  }
+
+  &__text {
+    width: $cols-4-lg;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: 0.25px;
+
+    b {
+      font-weight: 600;
+    }
+
+    &--bottom-indent {
+      margin-bottom: 1.5em;
+    }
+  }
+
+  &__quotes {
+    position: relative;
+    margin: 66px 0;
+    font-weight: 600;
+    font-size: 30px;
+    line-height: 40px;
+    letter-spacing: -0.01em;
+
+    &::before {
+      @include pseudo();
+      top: -66px;
+      left: 0;
+      z-index: 2;
+      width: 100px;
+      height: 10px;
+      background-color: $text-color;
+    }
+  }
+
+  &__img-wrapper {
+    margin-bottom: 32px;
+  }
+
+  &__img {
+
+    img {
+      width: $cols-5-lg;
+      height: auto;
+      margin-bottom: 68px;
+      border-radius: 6px;
+      object-fit: cover;
+      object-position: center;
+      overflow: hidden;
+    }
+  }
+
+  &__bottom-row {
+    display: flex;
+    width: 100%;
+    gap: $gap-lg;
+
+    img {
+      width: $cols-6-lg;
+      height: auto;
+      margin-bottom: 68px;
+      border-radius: 6px;
+      object-fit: cover;
+      object-position: center;
+      overflow: hidden;
+    }
+  }
+}

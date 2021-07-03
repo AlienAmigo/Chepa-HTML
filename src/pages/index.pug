@@ -3,11 +3,11 @@ extends ../pug/layout.pug
 block meta
   - let myPageId = 'home';
   - let myPageTitle = routes[myPageId].name
-  title= createTitle(myPageTitle)
-  meta(name='description', content='')
+  title= createPageTitle()
+    meta(name='description', content='')
 
 block header
-  include ../pug/blocks/chepa-banner.pug
+  include ../pug/blocks/main-banner.pug
 
 block content
   p Контент

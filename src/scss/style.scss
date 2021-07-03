@@ -18,9 +18,14 @@
 @import 'blocks/statistic';
 
 // стр. Главная
+@import 'blocks/main-banner';
+
+// стр. Алексей Чепа
 @import 'blocks/chepa-banner';
+@import 'blocks/chepa-bio';
 
 // стр. Результаты работы
 @import 'blocks/results';
 @import 'blocks/results-laws';
 @import 'blocks/results-reward';
+@import 'blocks/results-international';

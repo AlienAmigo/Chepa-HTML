@@ -3,7 +3,7 @@ extends ../pug/layout.pug
 block meta
   - let myPageId = 'results';
   - let myPageTitle = routes[myPageId].name
-  title= createTitle(myPageTitle)
+  title= createPageTitle()
   meta(name='description', content='')
 
 block header
@@ -11,8 +11,7 @@ block header
 block content
   h1.page__title ИТОГИ РАБОТЫ АЛЕКСЕЯ ЧЕПЫ
 
-
-  - let startSlide = 4
+  - let startSlide = 1
   .results-tabs
     .submenu.results-tabs__buttons
       ul.submenu__list

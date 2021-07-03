@@ -37,18 +37,18 @@ $screen-lg:           1440px;
 // Columns
 $cols-lg: 12;
 $gap-lg: 32px;
-$cols-1-lg: calc((100% - (#{$gap-lg} * (#{$cols-lg} - 1))) / #{$cols-lg});
-$cols-2-lg: calc((100% - (#{$gap-lg} * (#{$cols-lg} - 1))) / #{$cols-lg} * 2 + #{$gap-lg});
-$cols-3-lg: calc(((100% - (#{$gap-lg} * (#{$cols-lg} - 1))) / #{$cols-lg}) * 3 + (#{$gap-lg} * 2));
-$cols-4-lg: calc(((100% - (#{$gap-lg} * (#{$cols-lg} - 1))) / #{$cols-lg}) * 4 + (#{$gap-lg} * 3));
-$cols-5-lg: calc(((100% - (#{$gap-lg} * (#{$cols-lg} - 1))) / #{$cols-lg}) * 5 + (#{$gap-lg} * 4));
-$cols-6-lg: calc(((100% - (#{$gap-lg} * (#{$cols-lg} - 1))) / #{$cols-lg}) * 6 + (#{$gap-lg} * 5));
-$cols-7-lg: calc(((100% - (#{$gap-lg} * (#{$cols-lg} - 1))) / #{$cols-lg}) * 7 + (#{$gap-lg} * 6));
-$cols-8-lg: calc(((100% - (#{$gap-lg} * (#{$cols-lg} - 1))) / #{$cols-lg}) * 8 + (#{$gap-lg} * 7));
-$cols-9-lg: calc(((100% - (#{$gap-lg} * (#{$cols-lg} - 1))) / #{$cols-lg}) * 9 + (#{$gap-lg} * 8));
-$cols-10-lg: calc(((100% - (#{$gap-lg} * (#{$cols-lg} - 1))) / #{$cols-lg} * 10 + (#{$gap-lg} * 9)));
-$cols-11-lg: calc(((100% - (#{$gap-lg} * (#{$cols-lg} - 1))) / #{$cols-lg} * 11 + (#{$gap-lg} * 10)));
-$cols-12-lg: 100%;
+$cols-1-lg: calc((#{$container-lg} - (#{$gap-lg} * (#{$cols-lg} - 1))) / #{$cols-lg});
+$cols-2-lg: calc((#{$container-lg} - (#{$gap-lg} * (#{$cols-lg} - 1))) / #{$cols-lg} * 2 + #{$gap-lg});
+$cols-3-lg: calc(((#{$container-lg} - (#{$gap-lg} * (#{$cols-lg} - 1))) / #{$cols-lg}) * 3 + (#{$gap-lg} * 2));
+$cols-4-lg: calc(((#{$container-lg} - (#{$gap-lg} * (#{$cols-lg} - 1))) / #{$cols-lg}) * 4 + (#{$gap-lg} * 3));
+$cols-5-lg: calc(((#{$container-lg} - (#{$gap-lg} * (#{$cols-lg} - 1))) / #{$cols-lg}) * 5 + (#{$gap-lg} * 4));
+$cols-6-lg: calc(((#{$container-lg} - (#{$gap-lg} * (#{$cols-lg} - 1))) / #{$cols-lg}) * 6 + (#{$gap-lg} * 5));
+$cols-7-lg: calc(((#{$container-lg} - (#{$gap-lg} * (#{$cols-lg} - 1))) / #{$cols-lg}) * 7 + (#{$gap-lg} * 6));
+$cols-8-lg: calc(((#{$container-lg} - (#{$gap-lg} * (#{$cols-lg} - 1))) / #{$cols-lg}) * 8 + (#{$gap-lg} * 7));
+$cols-9-lg: calc(((#{$container-lg} - (#{$gap-lg} * (#{$cols-lg} - 1))) / #{$cols-lg}) * 9 + (#{$gap-lg} * 8));
+$cols-10-lg: calc(((#{$container-lg} - (#{$gap-lg} * (#{$cols-lg} - 1))) / #{$cols-lg} * 10 + (#{$gap-lg} * 9)));
+$cols-11-lg: calc(((#{$container-lg} - (#{$gap-lg} * (#{$cols-lg} - 1))) / #{$cols-lg} * 11 + (#{$gap-lg} * 10)));
+$cols-12-lg: #{$container-lg};
 
 // 4. z-index
 $zIndexUpBtn: 50;
@@ -56,3 +56,4 @@ $zIndexMenu: 100;
 
 // 5. фоновые фигуры блоков
 $footerShape: polygon(0 210px, 100% 0, 100% 100%, 0 100%);
+$bioShape: polygon(0 0, 100% 0, 100% calc(100% - 210px), 0 100%);

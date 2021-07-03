@@ -3,13 +3,31 @@
 
   const routes = {
     home: {
-            name: 'Алексей Чепа',
+            name: 'Главная',
             link: '/',
-            subPages: [
-              {
-                name: '',
-              }
-            ]
+          },
+
+    chepa: {
+            name: 'Алексей Чепа',
+            link: '/chepa-bio.html',
+            subPages: {
+              bio: {
+                name: 'Биография',
+                link: '/chepa-bio.html',
+              },
+              team: {
+                name: 'Наша команда',
+                link: '#',
+              },
+              review: {
+                name: 'Отзывы',
+                link: '#',
+              },
+              galery: {
+                name: 'Галерея',
+                link: '#',
+              },
+            }
           },
 
     results: {
@@ -70,8 +88,8 @@
     whatsapp: ''
   }
 
-  const createTitle = (pageTitle) => {
-    console.log(pageTitle == myPageLabel);
+  const createPageTitle = (pageTitle) => {
+    //- console.log(pageTitle == myPageLabel);
     return (
       `Алексей Чепа | ${(pageTitle == myPageLabel) ? 'Главная' : pageTitle}`
       );
