@@ -16,8 +16,9 @@
 
   &__title {
     display: flex;
+    width: $cols-12-lg;
     margin: 150px auto 60px;
-    padding-left: calc(#{$cols-1-lg} + #{$gap-lg});
+    padding-left: 116px;
     text-align-last: left;
   }
 

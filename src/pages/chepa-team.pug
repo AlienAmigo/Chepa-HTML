@@ -1,0 +1,27 @@
+extends ../pug/layout.pug
+
+block meta
+  - let myPageId = 'chepa';
+  - let mySubPageId = 'team';
+  - let myPageTitle = routes[myPageId].name;
+  - let mySubPageTitle = routes[myPageId].subPages[mySubPageId].name
+  title= createPageTitle()
+  meta(name='description', content='')
+
+block header
+  include ../pug/blocks/chepa/chepa-banner.pug
+  +submenu(routes[myPageId].subPages, mySubPageTitle)(class="submenu--chepa")
+
+block content
+  main.chepa-team
+    h1.page__title.chepa-team__title Наша команда
+    ul.chepa-team__wrapper
+      include ../pug/blocks/chepa/data.pug
+      - for(item in chepaTeam)
+        li.chepa-team__item
+          img(src=`/img/${chepaTeam[item].img}`, alt=`${chepaTeam[item].name}`)
+          .chepa-team__text-wrapper
+            .chepa-team__head= chepaTeam[item].name
+            ul.chepa-team__positions-list
+              - for(el in chepaTeam[item].positions)
+                li.chepa-team__position= chepaTeam[item].positions[el]

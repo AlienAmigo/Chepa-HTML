@@ -73,6 +73,40 @@
     }
   }
 
+  &--home {
+    margin: -55px auto -25px;
+    background-color: $gray-dark-color;
+
+    .submenu {
+
+      &__list {
+        gap: 24px;
+      }
+
+      &__item {
+        color: $white-color;
+      }
+
+      &__link {
+        color: $white-color;
+
+        &::selection {
+          color: $white-color;
+          background-color: $transparent-color;
+        }
+
+        &,
+        &:visited {
+          color: $white-color;
+        }
+
+        &:active {
+          color: $main-color;
+        }
+      }
+    }
+  }
+
   &--chepa {
     max-width: $container-lg;
     width: max-content;

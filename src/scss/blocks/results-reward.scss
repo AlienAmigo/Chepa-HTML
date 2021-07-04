@@ -38,9 +38,9 @@
       /* stylelint-disable-next-line */
       @extend .i-laurel-left;
       position: absolute;
+      z-index: -1;
       top: -22px;
       left: -71px;
-      z-index: -1;
       width: 91px;
       height: 175px;
     }
@@ -50,9 +50,9 @@
       /* stylelint-disable-next-line */
       @extend .i-laurel-right;
       position: absolute;
+      z-index: -1;
       top: -22px;
       right: -71px;
-      z-index: -1;
       width: 91px;
       height: 175px;
     }
@@ -64,9 +64,9 @@
         /* stylelint-disable-next-line */
         @extend .i-medal;
         position: absolute;
+        z-index: -1;
         top: -80px;
         left: 50%;
-        z-index: -1;
         width: 230px;
         height: 257px;
         transform: translateX(-50%);
@@ -82,8 +82,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 135px;
     width: 240px;
+    height: 135px;
     margin-bottom: 12px;
     text-align: center;
   }

@@ -3,6 +3,14 @@ nav.main-menu
     - for (item in routes)
       - if (routes[item].name != myPageTitle)
         li.main-menu__item
-          a.main-menu__link(href=`${routes[item].link}`)= routes[item].name
+          a.main-menu__link(href=`${routes[item].link}`)
+           - if (routes[item].link == '/')
+              i.i-menu-home-item.i-menu-home-item--dim.main-menu__home-link(title="Главная")
+           - else
+            = routes[item].name
       -else
-        li.main-menu__item.main-menu__item--active= routes[item].name
+        li.main-menu__item.active
+          - if (routes[item].link == '/')
+            i.i-menu-home-item-active.i-menu-home-item-active--dim.main-menu__home-link
+          - else
+            = routes[item].name

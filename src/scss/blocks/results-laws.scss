@@ -1,23 +1,20 @@
 .results-laws {
+  display: flex;
+  flex-direction: row;
+  gap: $gap-lg;
+  position: relative;
+  width: $container-lg;
+  margin: 0 auto;
+  min-height: 500px;
 
-  &__tab {
-    display: flex;
-    flex-direction: row;
-    gap: $gap-lg;
-    position: relative;
-    width: $container-lg;
-    margin: 0 auto;
-    min-height: 500px;
-
-    &::before {
-      @include pseudo();
-      top: -38px;
-      left: calc((#{$container-lg} - 100vw) / 2);
-      z-index: -2;
-      width: 100vw;
-      height: 866px;
-      background-color: $gray-light-color;
-    }
+  &::before {
+    @include pseudo();
+    top: -38px;
+    left: calc((#{$container-lg} - 100vw) / 2);
+    z-index: -2;
+    width: 100vw;
+    height: 866px;
+    background-color: $gray-light-color;
   }
 
   &__list-wrapper {
@@ -80,6 +77,10 @@
 
   &__sliders {
     position: relative;
+  }
+
+  &__slider {
+    list-style: none;
   }
 
   &__slider1 {

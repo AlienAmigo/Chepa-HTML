@@ -4,10 +4,17 @@ block meta
   - let myPageId = 'home';
   - let myPageTitle = routes[myPageId].name
   title= createPageTitle()
-    meta(name='description', content='')
+  meta(name='description', content='')
 
 block header
   include ../pug/blocks/main-banner.pug
+  .submenu.submenu--home(id="index-sections")
+    ul.submenu__list
+      - for(item in routes.home.sections)
+        li.submenu__item
+          a.submenu__link.tabs__button(href=`${routes.home.sections[item].link}`)= routes.home.sections[item].name
 
 block content
-  p Контент
+  include ../pug/blocks/index/index-appeal.pug
+  include ../pug/blocks/index/index-bio.pug
+  include ../pug/blocks/index/index-results.pug

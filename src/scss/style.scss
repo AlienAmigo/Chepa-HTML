@@ -1,3 +1,6 @@
+@import 'glide/variables';
+@import 'glide/glide.core';
+
 @import 'animate';
 @import 'fonts';
 @import 'variables';
@@ -18,11 +21,14 @@
 @import 'blocks/statistic';
 
 // стр. Главная
+@import 'blocks/main-page';
 @import 'blocks/main-banner';
+@import 'blocks/appeal';
 
 // стр. Алексей Чепа
 @import 'blocks/chepa-banner';
 @import 'blocks/chepa-bio';
+@import 'blocks/chepa-team';
 
 // стр. Результаты работы
 @import 'blocks/results';

@@ -15,8 +15,9 @@
   }
 
   &__join-btn {
+    @include hover();
     display: flex;
-    margin: 20px 0 0 45px;
+    margin: 20px 0 0 30px;
     right: calc((100vw - #{$container-lg}) / 2);
     height: max-content;
     padding: 6px 11px;

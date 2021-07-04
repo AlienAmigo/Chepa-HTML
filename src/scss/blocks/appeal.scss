@@ -1,0 +1,44 @@
+.appeal {
+  position: relative;
+  margin: 0 auto;
+  width: $cols-10-lg;
+  border-radius: 0 6px;
+  padding: 144px 236px 67px;
+  background-color: $white-color;
+
+  &__title {
+    width: $cols-6-lg;
+    margin-bottom: 12px;
+    text-align: left;
+  }
+
+  &__text {
+    width: $cols-6-lg;
+    margin: 0 auto;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: 0.25px;
+  }
+
+  &__view-full-btn {
+    @include hover();
+    display: flex;
+    align-self: flex-start;
+    margin-top: 34px;
+    width: max-content;
+    border: none;
+    background-color: $transparent-color;
+    color: $orange-color;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 30px;
+    text-decoration-line: underline;
+    cursor: pointer;
+  }
+
+  &__up-btn {
+    position: absolute;
+    bottom: 36px;
+    right: 22px;
+  }
+}

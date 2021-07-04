@@ -1,0 +1,56 @@
+.chepa-team {
+  display: flex;
+  flex-direction: column;
+
+  &__title {
+    margin: 90px auto 60px;
+  }
+
+  &__wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: space-between;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    width: $cols-12-lg;
+    height: 1700px;
+    margin: 0 auto;
+  }
+
+  &__item {
+    display: flex;
+    margin-bottom: 70px;
+    list-style: none;
+
+    img {
+      width: 163px;
+      height: 163px;
+      margin-right: 20px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      overflow: hidden;
+    }
+  }
+
+  &__text-wrapper {
+    width: 394px;
+  }
+
+  &__head {
+    margin-bottom: 32px;
+    font-weight: 600;
+    font-size: 28px;
+    line-height: 36px;
+    letter-spacing: -0.01em;
+  }
+
+  &__position {
+    width: 292px;
+    margin-left: 18px;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: 0.25px;
+    list-style: disc;
+  }
+}

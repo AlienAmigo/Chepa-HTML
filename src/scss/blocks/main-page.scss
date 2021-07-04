@@ -1,0 +1,125 @@
+.main-page {
+
+  &__bio {
+    @include polygonBackground($mainBioShape, $yellow-color);
+    position: relative;
+    min-height: 2520px;
+
+    &::before {
+      top: -305px;
+    }
+  }
+
+  &__bio-title.page__title {
+    margin-left: 0;
+    padding-left: 0;
+  }
+
+  &__view-full-bio-link {
+    @include hover();
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 250px;
+    height: 74px;
+    margin: 50px auto 0;
+    border-radius: 6px;
+    color: $text-color;
+    font-size: 16px;
+    line-height: 24px;
+    background-color: $white-color;
+    text-decoration: none;
+
+    &:active {
+      color: $main-color;
+    }
+
+    &:visited {
+      color: $text-color;
+    }
+  }
+
+  &__bio-up-btn {
+    position: absolute;
+    bottom: 535px;
+    right: calc((100vw - #{$container-lg}) / 2 + #{$cols-1-lg} + #{$gap-lg});
+  }
+
+  &__bio-right-column {
+    margin-top: 295px;
+  }
+
+  &__results {
+    @include polygonBackground($mainResultsShape, $gray-light-color);
+    min-height: 1780px;
+    margin-top: -155px;
+
+    &::before {
+      top: -160px;
+    }
+  }
+
+  &__results-wrapper {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    position: relative;
+    width: $container-lg;
+    margin: 0 auto;
+    background-color: $transparent-color;
+  }
+
+  &__results-title {
+    width: 100%;
+    padding-left: 118px;
+    text-align: left;
+  }
+
+  &__results-about-wrapper {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    padding: 80px 118px;
+
+    &::before {
+      @include pseudo();
+      z-index: -1;
+      top: 0;
+      left: 0;
+      width: $cols-10-lg;
+      height: 100%;
+      border-radius: 6px;
+      background-color: $white-color;
+    }
+  }
+
+  &__results-about-text {
+    margin-bottom: 1.4em;
+    font-size: 16px;
+    line-height: 30px;
+    letter-spacing: 0.25px;
+
+    & b {
+      font-weight: 600;
+    }
+  }
+
+  &__view-all-results-link {
+    @include hover();
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 30px;
+    letter-spacing: 0.25px;
+    color: $orange-color;
+    text-decoration: none;
+
+    &,
+    &:visited {
+      color: $orange-color;
+    }
+
+    &:active {
+      color: $main-color;
+    }
+  }
+}

@@ -1,10 +1,10 @@
 %svg-common {
-	background: url("../img/sprite-svg-f1b48fe5.svg") no-repeat;
+	background: url("../img/sprite-svg-eb369992.svg") no-repeat;
 }
 
 .i-cvs-link-arrow {
 	@extend %svg-common;
-	background-position: 73.04785894206549% 60.51779935275081%;
+	background-position: 57.9345088161209% 76.05177993527508%;
 }
 
 .i-cvs-link-arrow--dim {
@@ -80,6 +80,26 @@
 .i-medal--dim {
 	width: 230px;
 	height: 257px;
+}
+
+.i-menu-home-item {
+	@extend %svg-common;
+	background-position: 74.55012853470437% 63.822525597269625%;
+}
+
+.i-menu-home-item--dim {
+	width: 24px;
+	height: 24px;
+}
+
+.i-menu-home-item-active {
+	@extend %svg-common;
+	background-position: 74.55012853470437% 72.0136518771331%;
+}
+
+.i-menu-home-item-active--dim {
+	width: 24px;
+	height: 24px;
 }
 
 .i-up-btn {

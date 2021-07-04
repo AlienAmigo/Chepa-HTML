@@ -1,12 +1,16 @@
 function ready(fn) {
-  if (document.attachEvent ? document.readyState === "complete" : document.readyState !== "loading"){
+  if (
+    document.attachEvent
+      ? document.readyState === "complete"
+      : document.readyState !== "loading"
+  ) {
     fn();
   } else {
-    document.addEventListener('DOMContentLoaded', fn);
+    document.addEventListener("DOMContentLoaded", fn);
   }
 }
 
-ready(function(){
+ready(function () {
   // Кнопка «Наверх»
   function trackScroll() {
     let scrolled = window.pageYOffset;
@@ -24,51 +28,86 @@ ready(function(){
     if (window.pageYOffset > 0) {
       window.scrollTo({
         top: 0,
-        behavior: 'smooth'
+        behavior: "smooth",
       });
       setTimeout(backToTop, 0);
     }
   }
 
-  const goTopBtn = document.querySelectorAll('.up-btn');
-  console.log(goTopBtn);
-  // window.addEventListener('scroll', trackScroll);
+  const goTopBtn = document.querySelectorAll(".up-btn");
+// window.addEventListener('scroll', trackScroll);
 
-  goTopBtn.forEach(item => {
-    item.addEventListener('click', backToTop);
+  goTopBtn.forEach((item) => {
+    item.addEventListener("click", backToTop);
   });
 
   //
-    // Табы на страницах
-    const myTabs = document.querySelectorAll('.tabs__item');
-    const myTabsButtons = document.querySelectorAll('.tabs__button');
-    const myTabActiveClass = 'active';
-    const myTabButtonActiveClass = 'active';
+  // Табы на страницах
+  const myTabs = document.querySelectorAll(".tabs__item");
+  const myTabsButtons = document.querySelectorAll(".tabs__button");
+  const myTabActiveClass = "active";
+  const myTabButtonActiveClass = "active";
 
-    if (myTabs && myTabsButtons) {
-      const showTab = (index) => {
-        myTabs.forEach(el => {
-          el.classList.remove(myTabActiveClass);
-          if (el.getAttribute('data-tab') === index) {
-            el.classList.add(myTabActiveClass);
-          }
+  if (myTabs && myTabsButtons) {
+    const showTab = (index) => {
+      myTabs.forEach((el) => {
+        el.classList.remove(myTabActiveClass);
+        if (el.getAttribute("data-tab") === index) {
+          el.classList.add(myTabActiveClass);
+        }
+      });
+    };
+
+    myTabsButtons.forEach((el) => {
+      el.addEventListener("click", (ev) => {
+        let myActiveButton = ev.target;
+        if (myActiveButton.classList.contains(myTabButtonActiveClass)) {
+          return;
+        }
+        myTabsButtons.forEach((el) => {
+          el.classList.remove(myTabButtonActiveClass);
         });
-      };
+        myActiveButton.classList.add(myTabButtonActiveClass);
+        let myTabIndex = myActiveButton.getAttribute("data-tab");
+        showTab(myTabIndex);
+      });
+    });
+  }
 
-      myTabsButtons.forEach( el => {
-        el.addEventListener('click', ev => {
-          let myActiveButton = ev.target;
-          if (myActiveButton.classList.contains(myTabButtonActiveClass)) {
-            return
-          };
-          myTabsButtons.forEach(el => {
-            el.classList.remove(myTabButtonActiveClass);
-          });
-          myActiveButton.classList.add(myTabButtonActiveClass);
-          let myTabIndex = myActiveButton.getAttribute('data-tab');
-          showTab(myTabIndex);
+    // Плавная прокрутка
+
+    const anchors = document.querySelectorAll('a[href*="#"]')
+
+    for (let item of anchors) {
+      item.addEventListener('click', function (e) {
+        e.preventDefault();
+
+        const blockID = item.getAttribute('href').substr(1);
+        const targetElem = document.getElementById(blockID);
+
+        document.getElementById(blockID).scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+
+        let targetCoordinates = targetElem.getBoundingClientRect().top;
+        console.log(targetElem);
+
+        window.scrollBy({
+          top: targetCoordinates - 170,
+          left: 0,
+          behavior: 'smooth'
         });
       });
     }
 
+  // слайдер на стр. «Результаты работы»
+  const myResultsLawsSlider = document.querySelector("#results-laws-slider");
+  if (myResultsLawsSlider) {
+    new Glide('#results-laws-slider', {
+      type: 'carousel',
+      startAt: 0,
+      perView: 3
+    })
+  }
 });

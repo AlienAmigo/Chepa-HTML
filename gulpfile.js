@@ -22,6 +22,7 @@ const spritesmith = require("gulp.spritesmith");
 const merge = require("merge-stream");
 const buffer = require("vinyl-buffer");
 const svgSprite = require("gulp-svg-sprite");
+const globby = require("globby");
 
 const nth = {};
 nth.config = require("./config.js");
@@ -143,15 +144,21 @@ function processJs() {
 exports.processJs = processJs;
 
 function copyJsVendors() {
-  return src(["node_modules/svg4everybody/dist/svg4everybody.min.js"])
+  return src(
+    globby.sync([
+      "node_modules/svg4everybody/dist/svg4everybody.min.js",
+      "node_modules/@glidejs/glide/dist/glide.min.js",
+    ]),
+    { base: "build" }
+  )
     .pipe(concat("vendors.min.js"))
     .pipe(dest(dir.build + "js/"));
 }
 
 function copyImages() {
-  return src(dir.src + "img/**/*.{jpg,jpeg,png,svg,webp,gif,webmanifest}").pipe(
-    dest(dir.build + "img/")
-  );
+  return src(
+    dir.src + "img/**/*.{jpg,jpeg,png,svg,webp,gif,ico,xml,webmanifest}"
+  ).pipe(dest(dir.build + "img/"));
 }
 exports.copyImages = copyImages;
 
@@ -254,9 +261,15 @@ function serve() {
   );
   watch([dir.src + "pages/**/*.pug", dir.src + "pug/**/*.pug"], compilePug);
   watch(dir.src + "js/**/*.js", processJs);
-  watch(dir.src + "sprite-svg/**/*.svg", series(generateSVGSprite, copyImages, compileStyles));
+  watch(
+    dir.src + "sprite-svg/**/*.svg",
+    series(generateSVGSprite, copyImages, compileStyles)
+  );
   watch(dir.src + "sprite-png/**/*.{jpg,jpeg,png,webp,gif}", generatePngSprite);
-  watch(dir.src + "img/**/*.{jpg,jpeg,png,svg,webp,gif,webmanifest}", copyImages);
+  watch(
+    dir.src + "img/**/*.{jpg,jpeg,png,svg,webp,gif,webmanifest}",
+    copyImages
+  );
   watch([
     dir.build + "*.html",
     dir.build + "js/*.js",

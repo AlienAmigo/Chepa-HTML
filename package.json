@@ -52,7 +52,9 @@
     "stylelint-selector-bem-pattern": "^2.0.0"
   },
   "dependencies": {
+    "@glidejs/glide": "^3.4.1",
     "cpy": "^8.1.2",
+    "globby": "^6.1.0",
     "gulp-svg-sprite": "^1.5.0",
     "gulp.spritesmith": "^6.12.1",
     "merge-stream": "^1.0.1",
