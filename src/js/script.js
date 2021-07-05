@@ -35,7 +35,7 @@ ready(function () {
   }
 
   const goTopBtn = document.querySelectorAll(".up-btn");
-// window.addEventListener('scroll', trackScroll);
+  // window.addEventListener('scroll', trackScroll);
 
   goTopBtn.forEach((item) => {
     item.addEventListener("click", backToTop);
@@ -74,40 +74,43 @@ ready(function () {
     });
   }
 
-    // Плавная прокрутка
+  // Плавная прокрутка
 
-    const anchors = document.querySelectorAll('a[href*="#"]')
+  const anchors = document.querySelectorAll('a[href*="#"]');
 
-    for (let item of anchors) {
-      item.addEventListener('click', function (e) {
-        e.preventDefault();
+  for (let item of anchors) {
+    item.addEventListener("click", function (e) {
+      e.preventDefault();
 
-        const blockID = item.getAttribute('href').substr(1);
-        const targetElem = document.getElementById(blockID);
+      const blockID = item.getAttribute("href").substr(1);
+      const targetElem = document.getElementById(blockID);
 
-        document.getElementById(blockID).scrollIntoView({
-          behavior: 'smooth',
-          block: 'start'
-        });
-
-        let targetCoordinates = targetElem.getBoundingClientRect().top;
-        console.log(targetElem);
-
-        window.scrollBy({
-          top: targetCoordinates - 170,
-          left: 0,
-          behavior: 'smooth'
-        });
+      document.getElementById(blockID).scrollIntoView({
+        behavior: "smooth",
+        block: "start",
       });
-    }
+
+      let targetCoordinates = targetElem.getBoundingClientRect().top;
+      console.log(targetElem);
+
+      window.scrollBy({
+        top: targetCoordinates - 170,
+        left: 0,
+        behavior: "smooth",
+      });
+    });
+  }
 
   // слайдер на стр. «Результаты работы»
   const myResultsLawsSlider = document.querySelector("#results-laws-slider");
   if (myResultsLawsSlider) {
-    new Glide('#results-laws-slider', {
-      type: 'carousel',
+    let myLawsGlideSlider = new Glide(myResultsLawsSlider, {
+      type: "carousel",
       startAt: 0,
-      perView: 3
-    })
+      perView: 1,
+      animationDuration: 0,
+    });
+    myLawsGlideSlider.mount();
   }
+  //======= end of ready() function
 });

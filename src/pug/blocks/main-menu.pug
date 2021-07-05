@@ -11,6 +11,6 @@ nav.main-menu
       -else
         li.main-menu__item.active
           - if (routes[item].link == '/')
-            i.i-menu-home-item-active.i-menu-home-item-active--dim.main-menu__home-link
+            i.i-menu-home-item-active.i-menu-home-item-active--dim.main-menu__home-link(title="Главная")
           - else
             = routes[item].name

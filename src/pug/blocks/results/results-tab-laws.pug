@@ -9,20 +9,21 @@ section.results-laws
       .results-laws__info-title #[span >&thinsp;8000] депутатских запросов
       .results-laws__info-text С&nbsp;начала работы седьмого созыва Государственной Думы Федерального Собрания Российской Федерации Алексеем Васильевичем в&nbsp;целях обеспечения прав и&nbsp;свобод граждан России было направлено более восьми тысяч депутатских запросов.
 
-    ul.results-laws__sliders(id="results-laws-slider")
-      li.results-laws__slider
-        .results-laws__slider1
-          .results-laws__slide1
-            .results-laws__slide1-date 07.06.2021
-            .results-laws__slide1-text 3.2 Рассмотрение Советом Государственной Думы законопроекта, представленного ответственным комитетом внести законопроект на рассмотрение Государственной Думы
-        .results-laws__slider2
-          .results-laws__slide2
-            .results-laws__slide2-number 663958- 7
-            .results-laws__slide2-date Зарегистрирован 12.03.2019
-            .results-laws__slide2-text О&nbsp;внесении изменений в&nbsp;Федеральный закон «О&nbsp;введении в&nbsp;действие Градостроительного кодекса Российской Федерации» в&nbsp;части установления особенностей размещения средств компенсационного фонда саморегулируемых организаций, находящихся в&nbsp;кредитных организациях, чьи лицензии были отозваны
-      .results-laws__slider-buttons-wrapper
-        .results-laws__slider-button.results-laws__slider-button--disable НАЗАД
-        .results-laws__slider-button ВПЕРЕД
+    .glide.results-laws__slider(id="results-laws-slider")
+      .glide__track(data-glide-el="track")
+        ul.glide__slides
+          - for(item in lawsSlider)
+            li.glide__slide.results-laws__slide
+              .results-laws__slide-block1
+                .results-laws__slide-block1-date= lawsSlider[item].statusDate
+                .results-laws__slide-block1-text= lawsSlider[item].status
+              .results-laws__slide-block2
+                  .results-laws__slide-block2-number= lawsSlider[item].id
+                  .results-laws__slide-block2-date= lawsSlider[item].statusDate
+                  .results-laws__slide-block2-text= lawsSlider[item].title
+      .results-laws__slider-buttons-wrapper(data-glide-el="controls")
+        .results-laws__slider-button.results-laws__slider-button--back(data-glide-dir="<") НАЗАД
+        .results-laws__slider-button.results-laws__slider-button--forward(data-glide-dir=">") ВПЕРЕД
 
     .results-laws__bio-wrapper
       p.results-laws__bio-text Алексей Васильевич Чепа был избран депутатом Государственной Думы Федерального Собрания Российской Федерации по&nbsp;списку Политической партии СПРАВЕДЛИВАЯ РОССИЯ в&nbsp;декабре 2011&nbsp;года. В&nbsp;шестом созыве Государственной Думы Федерального Собрания Российской Федерации работал на&nbsp;посту заместителя председателя Комитета Государственной Думы по&nbsp;науке и&nbsp;наукоемким технологиям, занимал пост заместителя руководителя фракции СПРАВЕДЛИВАЯ РОССИЯ в&nbsp;Государственной Думе.
