@@ -118,9 +118,18 @@
     whatsapp: ''
   }
 
+  const setParent = function(o){
+    if(o.nodes != undefined){
+      for(n in o.nodes){
+        o.nodes[n].parent = o;
+        setParent(o.nodes[n]);
+      }
+    }
+  }
+
   const createPageTitle = (pageTitle) => {
-    //- console.log(pageTitle == myPageLabel);
-    return (
-      `Алексей Чепа | ${(pageTitle == myPageLabel) ? 'Главная' : pageTitle}`
-      );
+    //- setParent(routes);
+    //- return (
+    //-   `Алексей Чепа | `${setParent(routes[pageTitle].name) ? routes[pageTitle].name : pageTitle}}`
+    //-   );
     }

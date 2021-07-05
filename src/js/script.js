@@ -91,7 +91,6 @@ ready(function () {
       });
 
       let targetCoordinates = targetElem.getBoundingClientRect().top;
-      console.log(targetElem);
 
       window.scrollBy({
         top: targetCoordinates - 170,
@@ -102,6 +101,7 @@ ready(function () {
   }
 
   // слайдер на стр. «Результаты работы»
+  // слайдер «Законотворчество»
   const myResultsLawsSlider = document.querySelector("#results-laws-slider");
   if (myResultsLawsSlider) {
     let myLawsGlideSlider = new Glide(myResultsLawsSlider, {
@@ -111,6 +111,13 @@ ready(function () {
       animationDuration: 0,
     });
     myLawsGlideSlider.mount();
+  }
+
+  // слайдер «Благотворительность»
+  const myResultsCharitySlider = document.querySelector(
+    "#results-charity-slider"
+  );
+  if (myResultsLawsSlider) {
   }
   //======= end of ready() function
 });
