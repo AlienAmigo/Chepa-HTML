@@ -113,11 +113,27 @@ ready(function () {
     myLawsGlideSlider.mount();
   }
 
+  // слайдер Общественные дела»
+  const myResultsCommonSlider = document.querySelector(
+    "#results-common-slider"
+  );
+
+  if (myResultsCommonSlider) {
+    let myCommonGlideSlider = new Glide(myResultsCommonSlider, {
+      type: "carousel",
+      startAt: 0,
+      perView: 2,
+      animationDuration: 0,
+    });
+    myCommonGlideSlider.mount();
+    console.log(myCommonGlideSlider);
+  }
+
   // слайдер «Благотворительность»
   const myResultsCharitySlider = document.querySelector(
     "#results-charity-slider"
   );
-  if (myResultsLawsSlider) {
+  if (myResultsCharitySlider) {
   }
   //======= end of ready() function
 });

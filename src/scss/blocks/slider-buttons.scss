@@ -1,0 +1,46 @@
+.slider-buttons {
+
+  &__wrapper {
+    display: flex;
+    gap: 16px;
+    position: absolute;
+    top: 262px;
+    left: 36px;
+    z-index: 3;
+  }
+
+  &__button {
+    @include hover();
+    display: flex;
+    border-radius: 5px;
+    padding: 9px 24px 8px;
+    background-color: $gray-light-color;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+    letter-spacing: 0.25px;
+    text-transform: uppercase;
+
+    &--forward {
+      border: 1px solid $party-color;
+      color: $party-color;
+      cursor: pointer;
+
+      &::selection {
+        color: $party-color;
+        background-color: $transparent-color;
+      }
+    }
+
+    &--back {
+      border: 1px solid rgba(5, 5, 5, 0.2);
+      color: $text-color;
+      cursor: pointer;
+
+      &::selection {
+        color: $text-color;
+        background-color: $transparent-color;
+      }
+    }
+  }
+}

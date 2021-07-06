@@ -12,16 +12,16 @@ block content
   include ../pug/blocks/results/data.pug
   h1.page__title ИТОГИ РАБОТЫ АЛЕКСЕЯ ЧЕПЫ
 
-  - let startSlide = 0
+  - let startTab = 0
   .results-tabs
     .submenu.results-tabs__buttons
       ul.submenu__list
         - for(item in routes[myPageId].tabs)
           li.submenu__item
-            .submenu__link.tabs__button(data-tab=`${routes[myPageId].tabs[item].id}`, class=`${routes[myPageId].tabs[item].id == startSlide ? 'active' : ''}`)= routes[myPageId].tabs[item].name
+            .submenu__link.tabs__button(data-tab=`${routes[myPageId].tabs[item].id}`, class=`${routes[myPageId].tabs[item].id == startTab ? 'active' : ''}`)= routes[myPageId].tabs[item].name
     .results-tabs__tabs-wrapper()
       - for(item in routes[myPageId].tabs)
-        .result-tabs__tab.tabs__item(data-tab=`${routes[myPageId].tabs[item].id}`, class=`${routes[myPageId].tabs[item].id == startSlide ? 'active' : ''}`)
+        .result-tabs__tab.tabs__item(data-tab=`${routes[myPageId].tabs[item].id}`, class=`${routes[myPageId].tabs[item].id == startTab ? 'active' : ''}`)
           case routes[myPageId].tabs[item].id
             when 0
               include ../pug/blocks/results/results-tab-laws.pug

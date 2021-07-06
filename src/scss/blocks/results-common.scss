@@ -1,0 +1,106 @@
+.results-common {
+  display: flex;
+  gap: $gap-lg;
+  width: $container-lg;
+  margin: 0 auto 85px;
+  background:
+    url('../img/common-circle-bg.svg') no-repeat left 378px top 86px,
+    url('../img/common-bg.svg') no-repeat left 287px top 86px;
+
+  &__wrapper {
+    width: $cols-9-lg;
+    margin-top: 100px;
+  }
+
+  &__statistic-wrapper {
+    z-index: 5;
+    width: $cols-3-lg;
+    margin-top: 42px;
+  }
+
+  &__slider {
+    position: relative;
+    width: 940px;
+    z-index: 2;
+
+    .glide__track {
+      overflow-y: visible;
+    }
+  }
+
+  &__slides {
+    display: flex;
+    justify-content: space-between;
+    width: 940px;
+    position: relative;
+    list-style: none;
+    overflow-y: visible;
+  }
+
+  &__slide-point-wrapper {
+    display: flex;
+    flex-direction: column;
+    width: 380px;
+    border-radius: 6px;
+    padding: 40px 30px;
+    background-color: $white-color;
+  }
+
+  &__slide-top-row {
+    display: flex;
+    gap: 25px;
+    padding-bottom: 10px;
+  }
+
+  &__slide-applicant-label {
+    font-size: 14px;
+    line-height: 150%;
+  }
+
+  &__slide-date {
+    font-size: 14px;
+    line-height: 150%;
+    color: $party-color;
+  }
+
+  &__slide-applicant {
+    margin-bottom: 18px;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 150%;
+  }
+
+  &__slide-point {
+    font-size: 14px;
+    line-height: 150%;
+  }
+
+  &__slide-result-wrapper {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    margin-top: 168px;
+    margin-right: 0;
+    width: 402px;
+  }
+
+  &__slide-result-label {
+    margin-bottom: 15px;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 150%;
+    color: $white-color;
+  }
+
+  &__slide-result {
+    font-size: 14px;
+    line-height: 150%;
+    color: $white-color;
+  }
+
+  &__slider-buttons-wrapper {
+    display: flex;
+    flex-direction: row;
+    position: absolute;
+  }
+}

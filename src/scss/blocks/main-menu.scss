@@ -2,21 +2,23 @@
   display: flex;
   justify-content: center;
   margin-left: calc(50vw - (#{$container-lg} / 2) + 110px);
-  margin-top: 25px;
+  margin-top: 30px;
 
   &__list {
     display: flex;
     flex-wrap: wrap;
     flex-direction: row;
+    align-self: stretch;
     gap: 22px;
     list-style: none;
-    height: max-content;
+    // height: max-content;
   }
 
   &__item {
+    display: inline-flex;
     position: relative;
     width: max-content;
-    height: 1em;
+    height: 100%;
     color: $white-color;
     font-size: 18px;
     line-height: 22px;
@@ -30,10 +32,10 @@
 
       &::before {
         @include pseudo();
-        bottom: -10px;
+        bottom: 0;
         left: 0;
         width: 100%;
-        height: 3px;
+        height: 5px;
         background-color: $main-color;
       }
     }
