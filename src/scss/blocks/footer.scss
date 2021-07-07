@@ -1,5 +1,5 @@
 .footer {
-  @include polygonBackground($footerShape, $party-color);
+  @include polygonBackground($footerShape, $party-color, -2);
   display: flex;
   flex-direction: row;
   width: 100%;

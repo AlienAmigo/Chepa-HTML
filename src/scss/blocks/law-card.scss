@@ -1,0 +1,61 @@
+.law-card {
+  display: flex;
+  flex-direction: column;
+  width: 307px;
+  height: 458px;
+  border-radius: 4px;
+  padding: 9px 8px 9px 7px;
+  background-color: $white-color;
+
+  &__number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-end;
+    width: 82px;
+    height: 24px;
+    margin-bottom: 10px;
+    border-radius: 30px;
+    background-color: $orange-color;
+    font-weight: 600;
+    font-size: 12px;
+    line-height: 1.4em;
+    text-align: center;
+    letter-spacing: 0.25px;
+    color: $white-color;
+  }
+
+  &__title {
+    display: flex;
+    width: 100%;
+    margin-bottom: 18px;
+    font-size: 13px;
+    line-height: 18px;
+    letter-spacing: 0.25px;
+    color: #78909C;
+  }
+
+  &__slogan {
+    font-weight: bold;
+    font-size: 20px;
+    line-height: 110%;
+  }
+
+  &__descr {
+    flex: 1;
+    align-self: stretch;
+    margin-bottom: 18px;
+    font-size: 14px;
+    line-height: 22px;
+    letter-spacing: 0.25px;
+  }
+
+  &__read-more-btn {
+    font-weight: 600;
+    font-size: 13px;
+    line-height: 24px;
+    letter-spacing: 0.25px;
+    text-decoration: none;
+    color: $orange-color;
+  }
+}

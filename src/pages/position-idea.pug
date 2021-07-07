@@ -1,0 +1,38 @@
+extends ../pug/layout.pug
+
+block meta
+  - let myPageId = 'position';
+  - let mySubPageId = 'idea';
+  - let myPageTitle = routes[myPageId].name;
+  - let mySubPageTitle = routes[myPageId].subPages[mySubPageId].name
+  title= createPageTitle()
+  meta(name='description', content='')
+
+block header
+  .position-banner
+  +submenu(routes[myPageId].subPages, mySubPageTitle)(class="submenu--chepa")
+
+block content
+  .position-idea
+    .position-idea__wrapper
+      .position-idea__column
+        h1.page__title.position-idea__title Российская Национальная идея
+        ul.position-idea__question-list
+          li.position-idea__question В&nbsp;чём цивилизационные особенности России?
+          li.position-idea__question В&nbsp;какое будущее движется наш многонациональный народ?
+          li.position-idea__question Куда уходят наши корни?
+        a.position-idea__view-full-vers-link(href="#") Читать полную версию
+        a.position-idea__download-full-vers-link(href="#") скачть полную версию
+      .position-idea__column
+        .position-idea__chepa-img-wrapper
+          picture
+            img.position-idea__chepa-img(src="/img/position-chepa.png", alt="Алексей Чепа")
+        .position-idea__text-wrapper
+          .position-idea__text На&nbsp;наших глазах мир как будто сходит с&nbsp;ума. Экономические кризисы и&nbsp;смертельные эпидемии, войны и&nbsp;цветные революции, нетерпимость и&nbsp;погромы охватывают целые страны. Народы отказываются от&nbsp;своей истории, нравственности и&nbsp;культуры. Ненасытное потребительство становится новой религией. В&nbsp;международной политике побеждает «закон джунглей».
+          .position-idea__text Все это напрямую угрожает и&nbsp;нашей Родине, нашему народу, нашей культуре. Как&nbsp;мы&nbsp;можем преодолеть жестокие вызовы и&nbsp;создать справедливое общество для&nbsp;всех? Какое будущее ждёт русскую цивилизацию? Какую Россию мы&nbsp;строим? Есть&nbsp;ли&nbsp;у&nbsp;нас&nbsp;объединяющая национальная идея?
+          .position-idea__text Без осознания своего прошлого, без&nbsp;ясного проекта своего будущего, мы&nbsp;станем лишь сырьём для чужих планов. Мы&nbsp;должны, наконец, чётко заявить сами себе&nbsp;— кто мы&nbsp;и&nbsp;во&nbsp;имя чего мы&nbsp;живём.
+          .position-idea__text Именно об&nbsp;этом наше этно-историческое, социально-политическое исследование. Оно&nbsp;адресовано всем неравнодушным людям.
+          .position-idea__text-sign С уважением, Алексей Чепа
+    .position-idea__slogan-wrapper
+      .position-idea__slogan Мы&nbsp;должны, наконец, чётко&nbsp;заявить сами себе&nbsp;— кто&nbsp;мы&nbsp;и&nbsp;во&nbsp;имя чего мы&nbsp;живём.
+      a.position-idea__join-btn(href="#") присоединиться к команде

@@ -57,7 +57,7 @@
                 name: 'Галерея',
                 link: '#',
               },
-            }
+            },
           },
 
     results: {
@@ -89,7 +89,21 @@
 
     position: {
       name: 'Позиция по актуальным вопросам',
-      link: '#'
+      link: '/position-appeal.html',
+      subPages: {
+        appeal: {
+          name: 'Обращение',
+          link: '/position-appeal.html',
+        },
+        laws: {
+          name: '23 закона',
+          link: '/position-laws.html',
+        },
+        idea: {
+          name: 'Национальная идея',
+          link: '/position-idea.html',
+        },
+      },
     },
 
     plan: {
@@ -127,9 +141,8 @@
     }
   }
 
-  const createPageTitle = (pageTitle) => {
-    //- setParent(routes);
-    //- return (
-    //-   `Алексей Чепа | `${setParent(routes[pageTitle].name) ? routes[pageTitle].name : pageTitle}}`
-    //-   );
+  const createPageTitle = () => {
+    return (
+      `Алексей Чепа | ${mySubPageTitle ? mySubPageTitle : myPageTitle}`
+      );
     }

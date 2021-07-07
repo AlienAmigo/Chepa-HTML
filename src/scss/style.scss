@@ -20,6 +20,7 @@
 @import 'blocks/main-menu';
 @import 'blocks/submenu';
 @import 'blocks/statistic';
+@import 'blocks/law-card';
 
 // стр. Главная
 @import 'blocks/main-page';
@@ -38,3 +39,9 @@
 @import 'blocks/results-international';
 @import 'blocks/results-charity';
 @import 'blocks/results-common';
+
+// стр. Позиция по актуальным вопросам
+@import 'blocks/position-banner';
+@import 'blocks/position-appeal';
+@import 'blocks/position-laws';
+@import 'blocks/position-idea';
