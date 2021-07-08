@@ -13,5 +13,7 @@ footer.footer
       a.footer__contacts-phone(href=`${contacts.tel.link}`)= contacts.tel.title
 
     .footer__messager-form-wrapper
-      include message-form.pug
+      .message-form
+        .message-form__title оставьте сообщение
+        +message-form()
     .up-btn.footer__up-btn

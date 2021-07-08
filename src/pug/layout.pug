@@ -51,11 +51,14 @@ html(class='page  no-js', lang='ru')
 
       include blocks/footer.pug
 
-    .popup
-      .popup-body
-        .popup-close
-        .popup-inner
-
+    +popup
+    template(id="tmp-message-form")
+      .message-form.message-form--popup
+        .message-form__popup-head Мы рады что вы решили присоединиться!
+        .message-form__popup-subhead Заполните форму и пришлите нам
+        +message-form('popup-message-form')
     block page-bottom
+
+    block page-scripts
       script(src='js/vendors.min.js')
       script(src='js/script.min.js')

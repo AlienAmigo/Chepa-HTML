@@ -16,7 +16,7 @@
     border-radius: 0 0 6px 6px;
     padding: 107px 108px 123px;
     background-color: $white-color;
-    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 
     &::before {
       @include pseudo();

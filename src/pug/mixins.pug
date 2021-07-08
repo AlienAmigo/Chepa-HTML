@@ -19,3 +19,24 @@ mixin submenu(arr, startItem, linkClass)
             a.submenu__link(href=`${arr[item].link}`, class=`${arr[item].name == startItem ? 'active' : ''}${linkClass ? '' + linkClass : ''}`)= arr[item].name
           - if (arr[item].name == myPageTitle)
             .submenu__link(class=`${arr[item].name == startItem ? 'active' : ''}${linkClass ? '' + linkClass : ''}`)= arr[item].name
+
+//- форма отправки сообщения
+mixin message-form(formID="message-form")
+
+    form(method="POST", id=formID)
+      .message-form__input-wrapper
+        label.message-form__input-label(for="email") Ваш E-mail *
+        input.message-form__input(id="email", type="email", placeholder="Напишите свой email")
+      .message-form__input-wrapper
+        label.message-form__input-label(for="message") Ваше сообщение *
+        input.message-form__input(id="message", type="text", placeholder="Напишите ваше сообщение")
+      button.message-form__submit-btn(type="submit") Отправить #[i.i-form-submit-arrow.i-form-submit-arrow--dim]
+      p.message-form__confidential-info Нажимая на&nbsp;кнопку, я&nbsp;принимаю условия передачи информации и&nbsp;политику конфеденциальности.
+
+
+mixin popup
+  .popup
+    .popup-body
+      .popup-close
+        .i-close-modal.i-close-modal--dim
+      .popup-inner

@@ -10,7 +10,93 @@ function ready(fn) {
   }
 }
 
+// ==================== READY function ===================
 ready(function () {
+
+  // библиотека popup
+  const popupLibrary = {
+    popUp: null,
+    trigger: null,
+    popupClose: null,
+    isActive: false,
+
+    // инициализация popup
+    init(trig) {
+      this.popUp = document.querySelector('.popup');
+      this.popUpWindow = document.querySelector('.popup-body');
+      const that = this;
+
+      this.popUp.addEventListener('click', function(e) { that.close(e); });
+      this.popUpWindow.addEventListener('click', function(e) { e.stopPropagation(); } );
+
+      this.popUpClose = document.querySelector('.popup-close');
+      this.popUpClose.addEventListener('click', function(e) {
+        that.close(e);
+      });
+
+      if (trig) {
+        this.trigger = trig;
+        this.trigger.addEventListener('click', function(e) {
+          that.open(e, popupHTML);
+        });
+      }
+
+      window.addEventListener("keyup", function(e) {
+        if (e.key === 'Escape') {
+          that.close();
+        }
+      }, true);
+    },
+
+    // открытие popup
+    open(someHTML) {
+      if (someHTML) {
+        this.popUp
+          .querySelector('.popup-inner')
+          .innerHTML = someHTML;
+      }
+
+      this.popUp.style.display = 'block';
+      this.isActive = true;
+    },
+
+    // закрытие popup
+    close() {
+      this.popUp.style.display = 'none';
+      this.isActive = false;
+    },
+
+    // сброс popup
+    reset() {
+      this.popUp = null;
+      this.trigger.removeEventListener('click', this.open);
+      this.trigger = null;
+    }
+
+  };
+
+  popupLibrary.init();
+
+  // кнопка «Присоединиться» в главном меню
+  function joinBtnPopup() {
+    let joinFormInnerHTML = document.querySelector('template#tmp-message-form');
+    popupLibrary.open(joinFormInnerHTML.innerHTML);
+  }
+
+ // поведение меню второго уровня
+  const mySubmenu = document.querySelector('.submenu');
+  if (mySubmenu) {
+    // window.addEventListener();
+  }
+
+  const myJoinBtn = document.querySelector('#header-join-btn');
+
+  if(myJoinBtn) {
+    myJoinBtn.addEventListener('click', () => {
+      joinBtnPopup();
+    });
+  }
+
   // Кнопка «Наверх»
   function trackScroll() {
     let scrolled = window.pageYOffset;
@@ -76,29 +162,29 @@ ready(function () {
 
   // Плавная прокрутка
 
-  const anchors = document.querySelectorAll('a[href*="#"]');
+  // const anchors = document.querySelectorAll('a[href*="#"]');
 
-  for (let item of anchors) {
-    item.addEventListener("click", function (e) {
-      e.preventDefault();
+  // for (let item of anchors) {
+  //   item.addEventListener("click", function (e) {
+  //     e.preventDefault();
 
-      const blockID = item.getAttribute("href").substr(1);
-      const targetElem = document.getElementById(blockID);
+  //     const blockID = item.getAttribute("href").substr(1);
+  //     const targetElem = document.getElementById(blockID);
 
-      document.getElementById(blockID).scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
+  //     document.getElementById(blockID).scrollIntoView({
+  //       behavior: "smooth",
+  //       block: "start",
+  //     });
 
-      let targetCoordinates = targetElem.getBoundingClientRect().top;
+  //     let targetCoordinates = targetElem.getBoundingClientRect().top;
 
-      window.scrollBy({
-        top: targetCoordinates - 170,
-        left: 0,
-        behavior: "smooth",
-      });
-    });
-  }
+  //     window.scrollBy({
+  //       top: targetCoordinates - 170,
+  //       left: 0,
+  //       behavior: "smooth",
+  //     });
+  //   });
+  // }
 
 
   // Аккордион

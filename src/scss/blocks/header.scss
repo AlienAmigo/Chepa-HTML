@@ -24,11 +24,14 @@
     padding: 6px 11px;
     background-color: $main-color;
     border-radius: 5px;
+    border: none;
+    outline: 0;
     font-weight: 600;
     font-size: 14px;
     line-height: 17px;
     color: $white-color;
     text-decoration: none;
+    cursor: pointer;
 
     &:active,
     &:visited {

@@ -1,5 +1,5 @@
 %svg-common {
-	background: url("../img/sprite-svg-293a1878.svg") no-repeat;
+	background: url("../img/sprite-svg-6d9f3f5f.svg") no-repeat;
 }
 
 .i-accordion-close {
@@ -10,6 +10,16 @@
 .i-accordion-close--dim {
 	width: 20px;
 	height: 21px;
+}
+
+.i-close-modal {
+	@extend %svg-common;
+	background-position: 30.075187969924812% 84.81848184818482%;
+}
+
+.i-close-modal--dim {
+	width: 14px;
+	height: 14px;
 }
 
 .i-cvs-link-arrow {

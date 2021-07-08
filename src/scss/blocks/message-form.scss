@@ -5,6 +5,30 @@
   padding: 90px 88px 78px 76px;
   background-color: $white-color;
 
+  &--popup {
+    width: 430px;
+    padding: 0;
+  }
+
+  &__popup-head {
+    margin-bottom: 25px;
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 30px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  &__popup-subhead {
+    font-weight: 600;
+    margin-bottom: 41px;
+    font-size: 14px;
+    line-height: 24px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #89CAFF;
+  }
+
   &__title {
     margin-bottom: 84px;
     font-weight: 600;
