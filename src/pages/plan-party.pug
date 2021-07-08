@@ -1,0 +1,35 @@
+extends ../pug/layout.pug
+
+block meta
+  - let myPageId = 'plan';
+  - let mySubPageId = 'party';
+  - let myPageTitle = routes[myPageId].name;
+  - let mySubPageTitle = routes[myPageId].subPages[mySubPageId].name
+  title= createPageTitle()
+  meta(name='description', content='')
+
+block header
+  .plan-banner
+  +submenu(routes[myPageId].subPages, mySubPageTitle)(class="submenu--plan")
+
+block content
+  include ../pug/blocks/plan/data.pug
+  section.plan-party
+    .plan-party__wrapper
+      h1.page__title.plan-party__title Партийный план действий
+      .plan-party__subtitle Развитие российской государственности
+      h3.plan-party__cot-title СОДЕРЖАНИЕ
+      .plan-party__cot-wrapper
+        - for(item in partyPlan)
+          - if (!partyPlan[item].subPages)
+            a.plan-party__cot-item(href=`${partyPlan[item].link}`)= partyPlan[item].name
+          - else
+            .accordion
+              .plan-party__cot-item.accordion__head(data-accordion=`${item}`)= partyPlan[item].name
+              .accordion__content-wrapper.plan-party__content-wrapper(data-accordion=`${item}`)
+                .plan-party__cot-close-btn.accordion__close-btn.i-accordion-close.i-accordion-close--dim(data-accordion=`${item}`)
+                ul.plan-party__cot-subitem-wrapper
+                  - for(subitem in partyPlan[item].subPages)
+                    a.plan-party__cot-subitem(href=`${partyPlan[item].subPages[subitem].link}`)= partyPlan[item].subPages[subitem].name
+      a.btn.btn--view-full.plan-party__view-full-btn Читать полную версию
+      a.btn.btn--download-full.plan-party__download-full-btn(href="/assets/PartyScenario.pdf", target="_blank") Скачать полную версию

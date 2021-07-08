@@ -1,0 +1,9 @@
+.accordion {
+
+  & &__content-wrapper {
+    
+    &--closed {
+      display: none;
+    }
+  }
+}

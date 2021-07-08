@@ -11,9 +11,13 @@
 
 @import 'blocks/page';
 @import 'blocks/popup';
+@import 'blocks/btn';
 @import 'blocks/tabs';
 @import 'blocks/up-btn';
 @import 'blocks/slider-buttons';
+@import 'blocks/accordion';
+@import 'blocks/calendar';
+@import 'blocks/action-card';
 @import 'blocks/header';
 @import 'blocks/footer';
 @import 'blocks/message-form';
@@ -45,3 +49,10 @@
 @import 'blocks/position-appeal';
 @import 'blocks/position-laws';
 @import 'blocks/position-idea';
+
+// стр. План действий
+@import 'blocks/plan-banner';
+@import 'blocks/plan-project';
+@import 'blocks/plan-action';
+@import 'blocks/plan-party';
+@import 'blocks/plan-notarial';

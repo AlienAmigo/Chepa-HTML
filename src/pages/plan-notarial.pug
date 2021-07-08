@@ -1,0 +1,27 @@
+extends ../pug/layout.pug
+
+block meta
+  - let myPageId = 'plan';
+  - let mySubPageId = 'notarial';
+  - let myPageTitle = routes[myPageId].name;
+  - let mySubPageTitle = routes[myPageId].subPages[mySubPageId].name
+  title= createPageTitle()
+  meta(name='description', content='')
+
+block header
+  .plan-banner
+  +submenu(routes[myPageId].subPages, mySubPageTitle)(class="submenu--plan")
+
+block content
+  section.plan-notarial
+    .plan-notarial__wrapper
+      .plan-notarial__column
+        .plan-notarial__certificate-wrapper
+          picture
+            img.plan-notarial__certificate-wrapper-img(src="/img/plan-notarial-certificate.png", alt="Сертификат")
+        .plan-notarial__certificate-wrapper
+          picture
+            img.plan-notarial__evidence-wrapper-img(src="/img/plan-notarial-evidence.png", alt="Токен")
+      .plan-notarial__column
+        .plan-notarial__text На&nbsp;основе данного пакета будущих законов Алексей Чепа подготовил «План действий депутата Алексея Чепы», который был помещён в&nbsp;январе 2021&nbsp;года в&nbsp;российский «Национальный реестр интеллектуальной собственности» и&nbsp;в&nbsp;цифровой депозитарий WIPO&nbsp;— Всемирной организации интеллектуальной собственности. Теперь отступать некуда!
+        a.plan-notarial__view-all-btn #[i.i-plan-view-all-docs.i-plan-view-all-docs--dim] Посмотреть документы

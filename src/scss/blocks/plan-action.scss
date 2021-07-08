@@ -1,0 +1,41 @@
+.plan-action {
+  @include polygonBackground($simpleRectangleShape, $gray-light-color);
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  margin-bottom: -20px;
+  padding-bottom: 100px;
+
+  &__wrapper {
+    display: flex;
+    flex-direction: column;
+    width: $container-lg;
+    margin: 0 auto;
+  }
+
+  &__title {
+    margin: 120px auto 80px;
+    text-align: center;
+  }
+
+  &__calendar-wrapper {
+    display: flex;
+    width: 100%;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  }
+
+  &__calendar-month-wrapper {
+    width: calc(100% / 3);
+
+    &:not(:last-of-type) {
+      border-right: 1px solid rgba(0, 0, 0, 0.1);
+    }
+  }
+
+  &__actions-cards-wrapper {
+    display: flex;
+    gap: $gap-lg;
+    margin-top: 24px;
+  }
+}

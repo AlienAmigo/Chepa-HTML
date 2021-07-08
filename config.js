@@ -5,7 +5,7 @@ let config = {
 
   // флаги, если нужно отключить какую-то часть сборки (например, в случае полной ненадобности js или сторонних модулей (Vendors))
   options: {
-    copyAssets: false,
+    copyAssets: true,
     processJs: true,
     copyJsVendors: true,
   },
@@ -20,7 +20,8 @@ let config = {
 
   // дополнительные файлы проекта
   addAssets: {
-  },
+    'src/assets/PartyScenario.pdf' : 'assets/',
+  }
 };
 
 module.exports = config;

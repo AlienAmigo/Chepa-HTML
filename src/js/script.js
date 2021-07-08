@@ -28,7 +28,7 @@ ready(function () {
     if (window.pageYOffset > 0) {
       window.scrollTo({
         top: 0,
-        behavior: "smooth",
+        // behavior: "smooth",
       });
       setTimeout(backToTop, 0);
     }
@@ -96,6 +96,23 @@ ready(function () {
         top: targetCoordinates - 170,
         left: 0,
         behavior: "smooth",
+      });
+    });
+  }
+
+
+  // Аккордион
+  const myAccordions = document.querySelectorAll('.accordion');
+  if (myAccordions) {
+    myAccordions.forEach(item => {
+      const myAcordionTrigger = item.querySelector('.accordion__head');
+      const myAcordionCloseBtn = item.querySelector('.accordion__close-btn');
+      const myAcordionContentWrapper = item.querySelector('.accordion__content-wrapper');
+      myAcordionTrigger.addEventListener('click', () => {
+        myAcordionContentWrapper.classList.toggle('accordion__content-wrapper--closed');
+      });
+      myAcordionCloseBtn.addEventListener('click', () => {
+        myAcordionContentWrapper.classList.toggle('accordion__content-wrapper--closed');
       });
     });
   }

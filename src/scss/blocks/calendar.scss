@@ -1,0 +1,59 @@
+.calendar {
+  
+  &__month {
+    display: flex;
+    flex-direction: column;
+    padding: 45px 30px;
+  }
+
+  &__month-title {
+    margin-bottom: 24px;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 24px;
+    text-align: center;
+  }
+
+  &__days-of-week-wrapper {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  &__day-of-week {
+    display: flex;
+    justify-content: center;
+    width: 45px;
+    font-weight: 600;
+    font-size: 12px;
+    line-height: 18px;
+    letter-spacing: 0.1px;
+    color: #6B6B6B;
+  }
+
+  &__days-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  &__day {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    border: none;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 22px;
+    letter-spacing: 0.3px;
+
+    &--active {
+      @include hover();
+      border-radius: 8px;
+      border: 1px solid $orange-color;
+      cursor: pointer;
+    }
+  }
+}

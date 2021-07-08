@@ -1,0 +1,20 @@
+extends ../pug/layout.pug
+
+block meta
+  - let myPageId = 'plan';
+  - let mySubPageId = 'project';
+  - let myPageTitle = routes[myPageId].name;
+  - let mySubPageTitle = routes[myPageId].subPages[mySubPageId].name
+  title= createPageTitle()
+  meta(name='description', content='')
+
+block header
+  .plan-banner
+  +submenu(routes[myPageId].subPages, mySubPageTitle)(class="submenu--plan")
+
+block content
+  .plan-projects
+    .plan-projects__wrapper
+      h1.page__title.plan-projects__title текущие проекты
+      .plan-projects__items-wrapper
+        .project-item

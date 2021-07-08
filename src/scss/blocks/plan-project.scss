@@ -1,0 +1,24 @@
+.plan-projects {
+  @include polygonBackground($simpleRectangleShape, $gray-light-color);
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  margin-bottom: -20px;
+  padding-bottom: 150px;
+
+  &__wrapper {
+    display: flex;
+    flex-direction: column;
+    width: $container-lg;
+    margin: 0 auto;
+  }
+
+  &__title {
+    margin: 120px auto 80px;
+    text-align: center;
+  }
+
+  &__items-wrapper {
+    display: flex;
+  }
+}

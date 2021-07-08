@@ -1,0 +1,49 @@
+.btn {
+  @include hover();
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: max-content;
+  cursor: pointer;
+
+  &--view-full {
+    width: 323px;
+    min-height: 74px;
+    border: none;
+    background-color: $orange-color;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.87);
+
+    &,
+    &:visited {
+      color: rgba(255, 255, 255, 0.87);
+    }
+
+    &:active {
+      color: $main-color;
+    }
+  }
+
+  &--download-full {
+    width: 323px;
+    min-height: 74px;
+    border: 1px solid $orange-color;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    background-color: $white-color;
+
+    &,
+    &:visited {
+      color: $orange-color;
+    }
+
+    &:active {
+      color: $main-color;
+    }
+  }
+}

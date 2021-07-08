@@ -1,0 +1,80 @@
+.action-card {
+  display: flex;
+  flex-direction: column;
+  width: $cols-3-lg;
+
+  &__pic-wrapper {
+    position: relative;
+    width: 100%;
+    height: 279px;
+    margin-bottom: 24px;
+    border-radius: 12px;
+    overflow: hidden;
+
+    & img {
+      height: 100%;
+      width: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+  }
+
+  &__pic-bullets-wrapper {
+    display: flex;
+    gap: 5px;
+    position: absolute;
+    left: 50%;
+    bottom: 16px;
+    width: max-content;
+    transform: translateX(-50%);
+  }
+
+  &__pic-bullet {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    opacity: 0.6;
+    cursor: pointer;
+
+    &--active {
+      opacity: 1;
+    }
+  }
+
+
+  &__title {
+    margin-bottom: 4px;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: 0.3px;
+  }
+
+  &__date {
+    margin-bottom: 4px;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  &__geopoint {
+    display: flex;
+    align-items: center;
+    margin-bottom: 4px;
+
+    & i {
+      display: inline-block;
+      margin-right: 6px;
+    }
+  }
+
+  &__more-btn {
+    @include hover();
+    font-size: 14px;
+    line-height: 21px;
+    letter-spacing: 0.2px;
+    text-decoration-line: underline;
+    color: #f65362;
+  }
+}

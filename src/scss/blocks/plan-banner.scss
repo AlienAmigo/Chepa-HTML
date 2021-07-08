@@ -1,0 +1,7 @@
+.plan-banner {
+  width: 100vw;
+  height: 514px;
+  background:
+    url('../img/position-arms.png') no-repeat left calc(((100vw - #{$container-lg}) / 2) + 141px) top 227px,
+    url('../img/position-banner-flag.png') no-repeat center top -111px / 100% auto;
+}

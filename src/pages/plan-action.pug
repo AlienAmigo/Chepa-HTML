@@ -1,0 +1,216 @@
+extends ../pug/layout.pug
+
+block meta
+  - let myPageId = 'plan';
+  - let mySubPageId = 'action';
+  - let myPageTitle = routes[myPageId].name;
+  - let mySubPageTitle = routes[myPageId].subPages[mySubPageId].name
+  title= createPageTitle()
+  meta(name='description', content='')
+
+block header
+  .plan-banner
+  +submenu(routes[myPageId].subPages, mySubPageTitle)(class="submenu--plan")
+
+block content
+  section.plan-action
+    .plan-action__wrapper
+      h1.page__title.plan-action__title мероприятия
+      .plan-action__calendar-wrapper
+        .plan-action__calendar-month-wrapper
+          .calendar__month
+            .calendar__month-title май 2021 г.
+            .calendar__days-of-week-wrapper
+              .calendar__day-of-week пн
+              .calendar__day-of-week вт
+              .calendar__day-of-week ср
+              .calendar__day-of-week чт
+              .calendar__day-of-week пт
+              .calendar__day-of-week сб
+              .calendar__day-of-week вс
+            .calendar__days-wrapper
+              .calendar__day.calendar__day--empty
+              .calendar__day.calendar__day--empty
+              .calendar__day.calendar__day--empty
+              .calendar__day 1
+              .calendar__day 2
+              .calendar__day 3
+              .calendar__day 4
+              .calendar__day 5
+              .calendar__day 6
+              .calendar__day 7
+              .calendar__day.calendar__day--active 8
+              .calendar__day 9
+              .calendar__day 10
+              .calendar__day 11
+              .calendar__day 12
+              .calendar__day 13
+              .calendar__day 14
+              .calendar__day.calendar__day--active 15
+              .calendar__day.calendar__day--active 16
+              .calendar__day 17
+              .calendar__day 18
+              .calendar__day 19
+              .calendar__day.calendar__day--active 20
+              .calendar__day 21
+              .calendar__day 22
+              .calendar__day 23
+              .calendar__day 24
+              .calendar__day 25
+              .calendar__day 26
+              .calendar__day 27
+              .calendar__day 28
+              .calendar__day 29
+              .calendar__day 30
+              .calendar__day.calendar__day--empty
+              .calendar__day.calendar__day--empty
+
+        .plan-action__calendar-month-wrapper
+          .calendar__month
+            .calendar__month-title июнь 2021 г.
+            .calendar__days-of-week-wrapper
+              .calendar__day-of-week пн
+              .calendar__day-of-week вт
+              .calendar__day-of-week ср
+              .calendar__day-of-week чт
+              .calendar__day-of-week пт
+              .calendar__day-of-week сб
+              .calendar__day-of-week вс
+            .calendar__days-wrapper
+              .calendar__day.calendar__day--empty
+              .calendar__day.calendar__day--empty
+              .calendar__day.calendar__day--empty
+              .calendar__day 1
+              .calendar__day 2
+              .calendar__day 3
+              .calendar__day 4
+              .calendar__day 5
+              .calendar__day 6
+              .calendar__day 7
+              .calendar__day.calendar__day--active 8
+              .calendar__day 9
+              .calendar__day 10
+              .calendar__day 11
+              .calendar__day 12
+              .calendar__day 13
+              .calendar__day 14
+              .calendar__day.calendar__day--active 15
+              .calendar__day.calendar__day--active 16
+              .calendar__day 17
+              .calendar__day 18
+              .calendar__day 19
+              .calendar__day.calendar__day--active 20
+              .calendar__day 21
+              .calendar__day 22
+              .calendar__day 23
+              .calendar__day 24
+              .calendar__day 25
+              .calendar__day 26
+              .calendar__day 27
+              .calendar__day 28
+              .calendar__day 29
+              .calendar__day 30
+              .calendar__day.calendar__day--empty
+              .calendar__day.calendar__day--empty
+
+        .plan-action__calendar-month-wrapper
+          .calendar__month
+            .calendar__month-title июль 2021 г.
+            .calendar__days-of-week-wrapper
+              .calendar__day-of-week пн
+              .calendar__day-of-week вт
+              .calendar__day-of-week ср
+              .calendar__day-of-week чт
+              .calendar__day-of-week пт
+              .calendar__day-of-week сб
+              .calendar__day-of-week вс
+            .calendar__days-wrapper
+              .calendar__day.calendar__day--empty
+              .calendar__day.calendar__day--empty
+              .calendar__day.calendar__day--empty
+              .calendar__day 1
+              .calendar__day 2
+              .calendar__day 3
+              .calendar__day 4
+              .calendar__day 5
+              .calendar__day 6
+              .calendar__day 7
+              .calendar__day.calendar__day--active 8
+              .calendar__day 9
+              .calendar__day 10
+              .calendar__day 11
+              .calendar__day 12
+              .calendar__day 13
+              .calendar__day 14
+              .calendar__day.calendar__day--active 15
+              .calendar__day.calendar__day--active 16
+              .calendar__day 17
+              .calendar__day 18
+              .calendar__day 19
+              .calendar__day.calendar__day--active 20
+              .calendar__day 21
+              .calendar__day 22
+              .calendar__day 23
+              .calendar__day 24
+              .calendar__day 25
+              .calendar__day 26
+              .calendar__day 27
+              .calendar__day 28
+              .calendar__day 29
+              .calendar__day 30
+              .calendar__day.calendar__day--empty
+              .calendar__day.calendar__day--empty
+
+      .plan-action__actions-cards-wrapper
+        .action-card
+          .action-card__pic-wrapper
+            img(src='/img/action-card-01.png', alt='')
+            .action-card__pic-bullets-wrapper
+              .action-card__pic-bullet.action-card__pic-bullet--active
+              .action-card__pic-bullet
+              .action-card__pic-bullet
+              .action-card__pic-bullet
+              .action-card__pic-bullet
+              .action-card__pic-bullet
+          .action-card__title Акция "Свеча памяти"
+          .action-card__date 22 июня 2021
+          a.action-card__more-btn(href="#") Подробнее
+        .action-card
+          .action-card__pic-wrapper
+            img(src='/img/action-card-02.png', alt='')
+            .action-card__pic-bullets-wrapper
+              .action-card__pic-bullet.action-card__pic-bullet--active
+              .action-card__pic-bullet
+              .action-card__pic-bullet
+              .action-card__pic-bullet
+              .action-card__pic-bullet
+              .action-card__pic-bullet
+          .action-card__title СЪЕЗД ПАРТИИ
+          .action-card__geopoint #[i.i-geopoint-marker.i-geopoint-marker--dim]"Крокус Экспо"
+          .action-card__date 26 июня 2021
+        .action-card
+          .action-card__pic-wrapper
+            img(src='/img/action-card-03.png', alt='')
+            .action-card__pic-bullets-wrapper
+              .action-card__pic-bullet.action-card__pic-bullet--active
+              .action-card__pic-bullet
+              .action-card__pic-bullet
+              .action-card__pic-bullet
+              .action-card__pic-bullet
+              .action-card__pic-bullet
+          .action-card__title Субботник “Чистые берега”
+          .action-card__date 15 августа 2021
+          a.action-card__more-btn(href="#") Подробнее
+        .action-card
+          .action-card__pic-wrapper
+            img(src='/img/action-card-04.png', alt='')
+            .action-card__pic-bullets-wrapper
+              .action-card__pic-bullet.action-card__pic-bullet--active
+              .action-card__pic-bullet
+              .action-card__pic-bullet
+              .action-card__pic-bullet
+              .action-card__pic-bullet
+              .action-card__pic-bullet
+          .action-card__title Круглый стол “Национальная идея”
+          .action-card__date 22 августа 2021
+          //- a.action-card__more-btn(href="#") Подробнее

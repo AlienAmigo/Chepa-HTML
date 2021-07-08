@@ -1,0 +1,54 @@
+.plan-notarial {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  margin-bottom: 138px;
+
+  &__wrapper {
+    display: flex;
+    gap: $gap-lg;
+    margin: 0 auto;
+  }
+
+  &__column {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    margin-top: 80px;
+    padding-left: 118px;
+  }
+
+  &__certificate-wrapper {
+    width: $cols-5-lg;
+    height: auto;
+    margin-bottom: 57px;
+  }
+
+  &__text {
+    width: $cols-3-lg;
+    font-size: 14px;
+    line-height: 22px;
+    letter-spacing: 0.25px;
+  }
+
+  &__view-all-btn {
+    @include hover();
+    display: inline-flex;
+    align-items: center;
+    width: max-content;
+    margin-top: 35px;
+    border: 1px solid #1f73b7;
+    border-radius: 4px;
+    padding: 6px 9px 4px 12px;
+    font-size: 14px;
+    line-height: 22px;
+    letter-spacing: 0.25px;
+    color: #1f73b7;
+    cursor: pointer;
+
+    i {
+      display: inline-block;
+      margin-right: 8px;
+    }
+  }
+}

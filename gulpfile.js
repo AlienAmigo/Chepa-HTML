@@ -288,22 +288,24 @@ exports.build = series(
     generatePngSprite,
     copyImages,
     copyVideo,
-    copyFonts
-  )
-);
+    copyFonts,
+    copyAssets
+    )
+    );
 
-exports.default = series(
-  clean,
-  parallel(
-    compileStyles,
-    compilePug,
-    processJs,
-    copyJsVendors,
-    generateSVGSprite,
-    generatePngSprite,
-    copyImages,
-    copyVideo,
-    copyFonts
+    exports.default = series(
+      clean,
+      parallel(
+        compileStyles,
+        compilePug,
+        processJs,
+        copyJsVendors,
+        generateSVGSprite,
+        generatePngSprite,
+        copyImages,
+        copyVideo,
+        copyFonts,
+        copyAssets
   ),
   serve
 );
