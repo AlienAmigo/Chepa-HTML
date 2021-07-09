@@ -17,7 +17,7 @@ $text-color:          $black-color;
 
 // 2. Типографика
 
-$ff-motserrat:        'Montserrat', Arial, Helvetica, sans-serif; /* stylelint-disable-line value-keyword-case */
+$ff-montserrat:        'Montserrat', Arial, Helvetica, sans-serif; /* stylelint-disable-line value-keyword-case */
 $ff-bebas-neue:       'BebasNeue', Arial, Helvetica, sans-serif; /* stylelint-disable-line value-keyword-case */
 $font-size:           14px;
 $line-height:         1.4;
@@ -51,7 +51,7 @@ $cols-11-lg: calc(((#{$container-lg} - (#{$gap-lg} * (#{$cols-lg} - 1))) / #{$co
 $cols-12-lg: #{$container-lg};
 
 // 4. z-index
-$zIndexUpBtn: 50;
+$zIndexUpBtn: 250;
 $zIndexMenu: 100;
 
 // 5. фоновые фигуры блоков

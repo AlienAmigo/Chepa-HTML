@@ -42,8 +42,6 @@
     font-weight: 600;
     font-size: 32px;
     line-height: 1.25em;
-    // font-size: 43px;
-    // line-height: 45px;
     color: $white-color;
   }
 
@@ -89,11 +87,5 @@
 
   &__messager-form-wrapper {
     margin-top: 15px;
-  }
-
-  &__up-btn {
-    position: absolute;
-    right: calc(#{$cols-1-lg} + #{$gap-lg});
-    bottom: 150px;
   }
 }

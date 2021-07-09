@@ -39,12 +39,6 @@
     }
   }
 
-  &__bio-up-btn {
-    position: absolute;
-    bottom: 535px;
-    right: calc((100vw - #{$container-lg}) / 2 + #{$cols-1-lg} + #{$gap-lg});
-  }
-
   &__bio-right-column {
     margin-top: 295px;
   }

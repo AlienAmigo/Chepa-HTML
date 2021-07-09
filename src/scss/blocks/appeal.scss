@@ -15,9 +15,13 @@
   &__text {
     width: $cols-6-lg;
     margin: 0 auto;
-    font-size: 16px;
+    font-size: 14px;
     line-height: 24px;
     letter-spacing: 0.25px;
+
+    &:not(:last-of-type) {
+      margin-bottom: 1.7em;
+    }
   }
 
   &__view-full-btn {
@@ -34,11 +38,5 @@
     line-height: 30px;
     text-decoration-line: underline;
     cursor: pointer;
-  }
-
-  &__up-btn {
-    position: absolute;
-    bottom: 36px;
-    right: 22px;
   }
 }

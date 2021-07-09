@@ -6,10 +6,15 @@
   top: 80px;
   z-index: $zIndexMenu;
   width: $container-lg;
-  margin: 0 auto;
+  margin: -27px auto;
   background: $white-color;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   border-radius: 6px;
+
+  &--pinned.submenu {
+    width: 100vw;
+    border-radius: 0;
+  }
 
   &__list {
     display: flex;
@@ -19,10 +24,14 @@
     align-self: stretch;
     flex-wrap: wrap;
     max-width: $container-lg;
-    width: max-content;
-    gap: 18px;
-    list-style: none;
+    width: $container-lg;
+    gap: 36px;
     margin: 0 auto;
+    padding: 0 96px;
+    list-style: none;
+    transition:
+      width 1s ease-in,
+      border-radius 1.5s ease-in;
   }
 
   &__item {
@@ -30,8 +39,8 @@
     align-items: center;
     align-self: stretch;
     position: relative;
-    height: 80px;
-    font-size: 18px;
+    height: 54px;
+    font-size: 16px;
     line-height: 24px;
     letter-spacing: 0.25px;
 
@@ -60,7 +69,6 @@
     }
 
     &.active {
-      font-weight: 600;
 
       &::after {
         @include pseudo();
@@ -74,14 +82,9 @@
   }
 
   &--home {
-    margin: -55px auto -25px;
     background-color: $gray-dark-color;
 
     .submenu {
-
-      &__list {
-        gap: 24px;
-      }
 
       &__item {
         color: $white-color;
@@ -105,20 +108,5 @@
         }
       }
     }
-  }
-
-  &--chepa {
-    max-width: $container-lg;
-    width: max-content;
-    margin: -40px auto;
-
-    .submenu__list {
-      padding: 0 133px;
-      gap: 40px;
-    }
-  }
-
-  &--plan {
-    margin: -40px auto;
   }
 }

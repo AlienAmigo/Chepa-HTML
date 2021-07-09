@@ -1,4 +1,9 @@
 .results {
+  &__title {
+    width: $container-lg;
+    margin: 97px auto 18px;
+    text-align: left;
+  }
 
   &__first-col {
     width: $cols-4-lg;
@@ -9,7 +14,7 @@
   }
 
   &__statistic-col {
-    width: $cols-3-lg;
+    width: $cols-3-lg ;
     margin-top: 42px;
   }
 }

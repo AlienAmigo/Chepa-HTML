@@ -1,11 +1,21 @@
 .up-btn {
-  @include hover();
-  display: flex;
+  /* stylelint-disable-next-line */
+  @extend .i-up-btn;
+  display: none;
   z-index: $zIndexUpBtn;
+  position: fixed;
   width: 80px;
   height: 80px;
   border-radius: 50%;
   cursor: pointer;
-  /* stylelint-disable-next-line */
-  @extend .i-up-btn;
+  right: calc(#{$cols-2-lg} + #{$gap-lg});
+  bottom: 32px;
+  visibility: hidden;
+
+  &.active {
+    @include hover();
+    display: flex;
+    visibility: visible;
+    animation: fadeInUp 0.5s ease;
+  }
 }

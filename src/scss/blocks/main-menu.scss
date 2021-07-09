@@ -1,7 +1,6 @@
 .main-menu {
   display: flex;
   justify-content: center;
-  margin-left: calc(50vw - (#{$container-lg} / 2) + 110px);
   margin-top: 30px;
 
   &__list {
@@ -9,9 +8,8 @@
     flex-wrap: wrap;
     flex-direction: row;
     align-self: stretch;
-    gap: 22px;
+    gap: 38px;
     list-style: none;
-    // height: max-content;
   }
 
   &__item {

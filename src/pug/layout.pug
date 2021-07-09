@@ -9,23 +9,23 @@ html(class='page  no-js', lang='ru')
     meta(charset='utf-8')
     meta(http-equiv='X-UA-Compatible', content='IE=edge')
     meta(name='viewport', content='width=device-width, initial-scale=1')
-    meta(name="format-detection", content="telephone=no")
+    meta(name='format-detection', content='telephone=no')
     meta(name='format-detection', content='date=no')
     meta(name='format-detection', content='address=no')
     meta(name='format-detection', content='email=no')
     meta(content='notranslate', name='google')
     //- favicons
-    link(rel="apple-touch-icon", sizes="180x180", href="/img/favicon/apple-touch-icon.png")
-    link(rel="icon", type="image/png", sizes="32x32", href="/img/favicon/favicon-32x32.png")
-    link(rel="icon", type="image/png", sizes="16x16", href="/img/favicon/favicon-16x16.png")
-    link(rel="manifest", href="/img/favicon/site.webmanifest")
-    link(rel="mask-icon", href="/img/favicon/safari-pinned-tab.svg" color="#5bbad5")
-    meta(name="msapplication-TileColor", content="#ffc40d")
-    meta(name="theme-color", content="#ffffff")
+    link(rel='apple-touch-icon', sizes='180x180', href='/img/favicon/apple-touch-icon.png')
+    link(rel='icon', type='image/png', sizes='32x32', href='/img/favicon/favicon-32x32.png')
+    link(rel='icon', type='image/png', sizes='16x16', href='/img/favicon/favicon-16x16.png')
+    link(rel='manifest', href='/img/favicon/site.webmanifest')
+    link(rel='mask-icon', href='/img/favicon/safari-pinned-tab.svg' color='#5bbad5')
+    meta(name='msapplication-TileColor', content='#ffc40d')
+    meta(name='theme-color', content='#ffffff')
 
-    //- link(rel="preload", href="/fonts/Montserrat-Regular.woff2", as="font" crossorigin="anonymous")
-    //- link(rel="preload", href="/fonts/Montserrat-Bold.woff", as="font", crossorigin="anonymous")
-    //- link(rel="preload", href="/fonts/BebasNeueBold.woff", as="font", crossorigin="anonymous")
+    //- link(rel='preload', href='/fonts/Montserrat-Regular.woff2', as='font' crossorigin='anonymous')
+    //- link(rel='preload', href='/fonts/Montserrat-Bold.woff', as='font', crossorigin='anonymous')
+    //- link(rel='preload', href='/fonts/BebasNeueBold.woff', as='font', crossorigin='anonymous')
 
     block meta
       meta(name='description', content='')
@@ -52,12 +52,13 @@ html(class='page  no-js', lang='ru')
       include blocks/footer.pug
 
     +popup
-    template(id="tmp-message-form")
+    template(id='tmp-message-form')
       .message-form.message-form--popup
         .message-form__popup-head Мы рады что вы решили присоединиться!
         .message-form__popup-subhead Заполните форму и пришлите нам
         +message-form('popup-message-form')
     block page-bottom
+      .up-btn(id='up-btn')
 
     block page-scripts
       script(src='js/vendors.min.js')

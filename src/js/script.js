@@ -86,7 +86,28 @@ ready(function () {
  // поведение меню второго уровня
   const mySubmenu = document.querySelector('.submenu');
   if (mySubmenu) {
-    // window.addEventListener();
+    // получение координаты Y меню относительно документа
+    const mySubmenuTopCoordinate = mySubmenu.getBoundingClientRect().y + pageYOffset;
+    const extendSubmenu = () => {
+      if (window.pageYOffset >= mySubmenuTopCoordinate - 54) {
+        mySubmenu.classList.add('submenu--pinned');
+      }
+      else {
+        mySubmenu.classList.remove('submenu--pinned');
+      };
+    }
+    window.addEventListener('scroll', extendSubmenu);
+
+    const moveSubmenuAtTop = () => {
+      window.scrollTo(0, mySubmenuTopCoordinate);
+    };
+    moveSubmenuAtTop();
+    const mySubmenuLinks = mySubmenu.querySelectorAll('.submenu__link');
+
+    // mySubmenuLinks.forEach((el, index) => {
+    //   (index > 0) &&
+    //   el.addEventListener('click', moveSubmenuAtTop),
+    // });
   }
 
   const myJoinBtn = document.querySelector('#header-join-btn');
@@ -98,36 +119,29 @@ ready(function () {
   }
 
   // Кнопка «Наверх»
-  function trackScroll() {
-    let scrolled = window.pageYOffset;
-    let coords = document.documentElement.clientHeight;
+  const scrollToTop = () => {
+    window.scrollTo(0, 0);
+  };
 
-    // if (scrolled > coords) {
-    //   goTopBtn.classList.add('upbtn--show');
-    // }
-    // if (scrolled < coords) {
-    //   goTopBtn.classList.remove('upbtn--show');
-    // }
-  }
+  console.log(window.innerHeight);
 
-  function backToTop() {
-    if (window.pageYOffset > 0) {
-      window.scrollTo({
-        top: 0,
-        // behavior: "smooth",
-      });
-      setTimeout(backToTop, 0);
+  const showUpBtn = () => {
+    if (window.pageYOffset > 120) {
+      myUpBtn.classList.add('active');
+    }
+    else {
+      myUpBtn.classList.remove('active');
     }
   }
 
-  const goTopBtn = document.querySelectorAll(".up-btn");
-  // window.addEventListener('scroll', trackScroll);
+  const myUpBtn = document.querySelector('#up-btn');
+  if (myUpBtn) {
+    console.log(myUpBtn);
+    myUpBtn.addEventListener('click', scrollToTop);
+    window.addEventListener('scroll', showUpBtn);
+  }
 
-  goTopBtn.forEach((item) => {
-    item.addEventListener("click", backToTop);
-  });
 
-  //
   // Табы на страницах
   const myTabs = document.querySelectorAll(".tabs__item");
   const myTabsButtons = document.querySelectorAll(".tabs__button");

@@ -17,16 +17,6 @@
     padding: 107px 108px 123px;
     background-color: $white-color;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-
-    &::before {
-      @include pseudo();
-      top: calc(100% + 35px);
-      left: 93px;
-      z-index: 2;
-      width: 189px;
-      height: 213px;
-      background: url('../img/position-arms.png');
-    }
   }
 
   &__column {

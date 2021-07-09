@@ -1,7 +1,7 @@
 .plan-notarial {
   display: flex;
   flex-direction: column;
-  width: 100vw;
+  width: 100%;
   margin-bottom: 138px;
 
   &__wrapper {
@@ -14,8 +14,6 @@
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
-    margin-top: 80px;
-    padding-left: 118px;
   }
 
   &__certificate-wrapper {

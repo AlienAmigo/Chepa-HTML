@@ -30,15 +30,16 @@
   }
 
   &__subtitle {
-    margin: 0 0 74px;
-    font-size: 40px;
-    line-height: 40px;
+    margin: 0 0 90px;
+    font-size: 24px;
+    line-height: 24px;
     font-family: $ff-bebas-neue;
     color: #9B9B9B;
   }
 
   &__cot-title {
     margin-bottom: 21px;
+    padding-left: 10px;
     color: $orange-color;
     font-weight: 600;
     font-size: 16px;
@@ -114,7 +115,7 @@
     flex-direction: column;
     position: relative;
     margin: 20px 0 31px;
-    padding-left: 118px;
+    padding-left: 38px;
   }
 
   &__cot-subitem {

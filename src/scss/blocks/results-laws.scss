@@ -26,9 +26,9 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 135px;
-    height: 135px;
-    margin: 42px 0 0 40px;
+    width: 101px;
+    height: 101px;
+    margin: 42px 0 0;
     border-radius: 50%;
     background-color: $white-color;
     overflow: hidden;
@@ -36,7 +36,7 @@
 
   &__subtitle {
     width: 366px;
-    margin: 48px 0 42px 40px;
+    margin: 48px 0 42px;
     font-weight: 300;
     font-size: 16px;
     line-height: 24px;
