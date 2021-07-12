@@ -1,7 +1,7 @@
 .results {
   &__title {
     width: $container-lg;
-    margin: 97px auto 18px;
+    margin: 97px auto 72px;
     text-align: left;
   }
 
@@ -14,7 +14,8 @@
   }
 
   &__statistic-col {
-    width: $cols-3-lg ;
-    margin-top: 42px;
+    margin-left: auto;
+    width: calc(#{$cols-3-lg} + #{$gap-lg});
+    margin-top: 74px;
   }
 }

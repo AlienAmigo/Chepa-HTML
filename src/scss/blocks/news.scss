@@ -1,0 +1,89 @@
+.news {
+  @include polygonBackground($newsShape, $gray-light-color);
+  width: 100vw;
+  margin-bottom: -20px;
+  padding-bottom: 100px;
+
+  &__wrapper {
+    width: $container-lg;
+    margin: 0 auto;
+  }
+
+  &__title {
+    text-align: left;
+  }
+
+  &__subtitle {
+    margin: 16px 12px;
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 110%;
+    color: $main-color;
+  }
+
+  &__videos-wrapper {
+    display: flex;
+    gap: $gap-lg;
+    height: max-content;
+  }
+
+  &__big-video-item {
+    height: 535px;
+    width: $cols-8-lg;
+  }
+
+  &__small-video-items {
+    height: 285px;
+    width: $cols-4-lg;
+  }
+
+  &__video-caption {
+    margin: 12px 0 30px;
+    font-size: 14px;
+    line-height: 22px;
+    letter-spacing: 0.25px;
+  }
+
+  &__articles-wrapper {
+    display: flex;
+    gap: $gap-lg;
+  }
+
+  &__article-item {
+    display: flex;
+    flex-direction: column;
+    width: $cols-4-lg;
+  }
+
+  &__article-pic {
+    width: 100%;
+    height: 216px;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  &__article-title {
+    margin-top: 28px;
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 25px;
+  }
+
+  &__load-more-btn {
+    @include hover();
+    display: flex;
+    width: max-content;
+    margin: 100px auto 70px;
+    border-radius: 0;
+    border: 1px solid $main-color;
+    background-color: $transparent-color;
+    padding: 12px 28px;
+    font-size: 16px;
+    line-height: 24px;
+    text-align: center;
+    letter-spacing: 0.25px;
+    color: $main-color;
+    outline: 0;
+    cursor: pointer;
+  }
+}

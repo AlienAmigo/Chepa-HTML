@@ -1,20 +1,36 @@
+include ../results/data.pug
 section.main-page__results
   .main-page__results-wrapper
     h2.page__title.main-page__results-title(id="index-results") ИТОГИ РАБОТЫ АЛЕКСЕЯ ЧЕПЫ
-    .results-law__left-column
-      .results-laws__list-wrapper
-        .results-laws__gd-logo
-          .duma-logo
-        .results-laws__subt
-        h3.results-laws__subtitle С&nbsp;начала работы седьмого созыва Государственной Думы Федерального Собрания Российской Федерации Алексеем Васильевичем в&nbsp;целях обеспечения прав и&nbsp;свобод граждан России было направлено более восьми тысяч депутатских запросов.
+    .results-laws__list-wrapper
+      .results-laws__gd-logo
+        .duma-logo
+      .results-laws__subt
+      h3.results-laws__subtitle Перечень объектов законотворчества (проекты федеральных конституционных законов, федеральных законов и проекты постановлений) депутата Чепы&nbsp;А.В.
 
-        .results-laws__info-wrapper
-          .results-laws__info-title #[span >&thinsp;8000] депутатских запросов
-        .main-page__results-about-wrapper
-          p.main-page__results-about-text Алексей Васильевич Чепа был избран депутатом Государственной Думы Федерального Собрания Российской Федерации по&nbsp;списку Политической партии СПРАВЕДЛИВАЯ РОССИЯ в&nbsp;декабре 2011&nbsp;года. В&nbsp;шестом созыве Государственной Думы Федерального Собрания Российской Федерации работал на&nbsp;посту заместителя председателя Комитета Государственной Думы по&nbsp;науке и&nbsp;наукоемким технологиям, занимал пост заместителя руководителя фракции СПРАВЕДЛИВАЯ РОССИЯ в&nbsp;Государственной Думе.
-          p.main-page__results-about-text В&nbsp;сентябре 2016&nbsp;года А.В.&nbsp;Чепа был вновь избран депутатом Государственной Думы Федерального Собрания Российской Федерации седьмого созыва по&nbsp;списку Политической партии СПРАВЕДЛИВАЯ РОССИЯ. В&nbsp;настоящее время Алексей Васильевич является #[b заместителем председателя Комитета Государственной Думы по&nbsp;международным делам, а&nbsp;также заместителем руководителя фракции] Политической партии СПРАВЕДЛИВАЯ РОССИЯ в&nbsp;Государственной Думе.
+      .results-laws__info-wrapper
+        .results-laws__info-title #[span >&thinsp;8000] депутатских запросов
+        .results-laws__info-text С&nbsp;начала работы седьмого созыва Государственной Думы Федерального Собрания Российской Федерации Алексеем Васильевичем в&nbsp;целях обеспечения прав и&nbsp;свобод граждан России было направлено более восьми тысяч депутатских запросов.
 
-          a.main-page__view-all-results-link(href=`${routes.results.link}`) ЧИТАТЬ ПОЛНОСТЬЮ
+      .glide.results-laws__slider(id="main-laws-slider")
+        .glide__track(data-glide-el="track")
+          ul.glide__slides
+            - for(item in lawsSlider)
+              li.glide__slide.results-laws__slide
+                .results-laws__slide-block1
+                  .results-laws__slide-block1-date= lawsSlider[item].statusDate
+                  .results-laws__slide-block1-text= lawsSlider[item].status
+                .results-laws__slide-block2
+                    .results-laws__slide-block2-number= lawsSlider[item].id
+                    .results-laws__slide-block2-date= lawsSlider[item].statusDate
+                    .results-laws__slide-block2-text= lawsSlider[item].title
+        .results-laws__slider-buttons-wrapper(data-glide-el="controls")
+          .results-laws__slider-button.results-laws__slider-button--back(data-glide-dir="<") НАЗАД
+          .results-laws__slider-button.results-laws__slider-button--forward(data-glide-dir=">") ВПЕРЕД
 
+      .results-laws__bio-wrapper.main-page__results-bio-wrapper
+        p.results-laws__bio-text Алексей Васильевич Чепа был избран депутатом Государственной Думы Федерального Собрания Российской Федерации по&nbsp;списку Политической партии СПРАВЕДЛИВАЯ РОССИЯ в&nbsp;декабре 2011&nbsp;года. В&nbsp;шестом созыве Государственной Думы Федерального Собрания Российской Федерации работал на&nbsp;посту заместителя председателя Комитета Государственной Думы по&nbsp;науке и&nbsp;наукоемким технологиям, занимал пост заместителя руководителя фракции СПРАВЕДЛИВАЯ РОССИЯ в&nbsp;Государственной Думе.
+        p.results-laws__bio-text В сентябре 2016 года А.В. Чепа был вновь избран депутатом Государственной Думы Федерального Собрания Российской Федерации седьмого созыва по списку Политической партии СПРАВЕДЛИВАЯ РОССИЯ.
+        a.p.results-laws__bio-view-all-link(href=`${routes.results.link}`) ЧИТАТЬ ПОЛНОСТЬЮ
     .results__statistic-col
       include ../results/results-statistic.pug

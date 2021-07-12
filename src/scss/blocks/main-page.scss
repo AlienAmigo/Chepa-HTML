@@ -45,8 +45,9 @@
 
   &__results {
     @include polygonBackground($mainResultsShape, $gray-light-color);
-    min-height: 1780px;
-    margin-top: -155px;
+    min-height: 1950px;
+    margin-top: -455px;
+    margin-bottom: -370px;
 
     &::before {
       top: -160px;
@@ -98,6 +99,13 @@
     }
   }
 
+  &__results-bio-wrapper {
+    width: $cols-9-lg;
+    padding: 70px 100px 68px 93px;
+    border-radius: 6px;
+    background-color: $white-color;
+  }
+
   &__view-all-results-link {
     @include hover();
     font-weight: 600;
@@ -115,5 +123,40 @@
     &:active {
       color: $main-color;
     }
+  }
+
+  &__join {
+    @include polygonBackground($simpleRombusShape, $yellow-color);
+    min-height: unset;
+    height: 868px;
+    margin-bottom: 0;
+  }
+
+  &__news {
+    @include polygonBackground($simpleRombusShape, $gray-light-color);
+    width: 100vw;
+    margin: 0 auto -15px;
+
+    &::before {
+      top: -215px;
+      height: calc(100% + 220px);
+    }
+  }
+
+  &__23laws {
+    margin-top: 200px;
+  }
+
+  &__23laws-title {
+    width: $container-lg;
+    margin-bottom: 45px;
+    padding-left: $cols-1-lg;
+    text-align: left;
+  }
+
+  &__news-wrapper {
+    width: $container-lg;
+    padding-bottom: 200px;
+    margin: 0 auto;
   }
 }

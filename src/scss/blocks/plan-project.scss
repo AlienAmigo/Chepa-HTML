@@ -14,11 +14,16 @@
   }
 
   &__title {
-    margin: 120px auto 80px;
+    margin: 110px auto 80px;
     text-align: center;
   }
 
   &__items-wrapper {
     display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: $gap-lg;
+    width: $cols-12-lg;
+    margin: 0 auto;
   }
 }

@@ -8,7 +8,7 @@
 
   &::before {
     @include pseudo();
-    top: 222px;
+    top: 250px;
     left: calc((#{$container-lg} - 100vw) / 2);
     z-index: -1;
     width: 100vw;
@@ -17,13 +17,12 @@
   }
 
   &__content-wrapper {
-    width: $cols-9-lg;
-    padding-left: 108px;
+    width: $cols-8-lg;
   }
 
   &__intro-text {
     width: 547px;
-    margin-top: 47px;
+    margin-top: 74px;
     font-size: 16px;
     line-height: 24px;
     letter-spacing: 0.25px;
@@ -46,23 +45,22 @@
     justify-content: flex-start;
     position: relative;
     list-style: none;
-    gap: 48px 65px;
+    gap: 76px 32px;
     height: 1212px;
-    padding-right: 83px;
   }
 
   &__position {
     display: flex;
     position: relative;
-    width: 342px;
+    width: $cols-4-lg;
     border-radius: 10px;
-    padding: 54px 21px 44px;
+    padding: 54px 24px 40px;
     background-color: $white-color;
 
     &:last-of-type {
       position: absolute;
       top: 800px;
-      right: -320px;
+      left: calc(#{$cols-8-lg} + #{$gap-lg});
     }
   }
 

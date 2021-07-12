@@ -174,6 +174,60 @@ ready(function () {
     });
   }
 
+    // Ленивая загрузка видео с YouTube
+    function findVideos() {
+      let videos = document.querySelectorAll('.yt-video');
+
+      for (let i = 0; i < videos.length; i++) {
+        setupVideo(videos[i]);
+      }
+    }
+
+    function setupVideo(video) {
+      let link = video.querySelector('.yt-video__link');
+      let media = video.querySelector('.yt-video__media');
+      let button = video.querySelector('.yt-video__button');
+      let id = parseMediaURL(media);
+
+      video.addEventListener('click', () => {
+        let iframe = createIframe(id);
+
+        link.remove();
+        button.remove();
+        video.appendChild(iframe);
+      });
+
+      link.removeAttribute('href');
+      video.classList.add('yt-video--enabled');
+    }
+
+    function parseMediaURL(media) {
+      let regexp = /https:\/\/i\.ytimg\.com\/vi\/([a-zA-Z0-9_-]+)\/maxresdefault\.jpg/i;
+      let url = media.src;
+      let match = url.match(regexp);
+
+      return match[1];
+    }
+
+    function createIframe(id) {
+      let iframe = document.createElement('iframe');
+
+      iframe.setAttribute('allowfullscreen', '');
+      iframe.setAttribute('allow', 'autoplay');
+      iframe.setAttribute('src', generateURL(id));
+      iframe.classList.add('yt-video__media');
+
+      return iframe;
+    }
+
+    function generateURL(id) {
+      let query = '?rel=0&showinfo=0&autoplay=1';
+
+      return 'https://www.youtube.com/embed/' + id + query;
+    }
+
+    findVideos();
+
   // Плавная прокрутка
 
   // const anchors = document.querySelectorAll('a[href*="#"]');
@@ -215,6 +269,19 @@ ready(function () {
         myAcordionContentWrapper.classList.toggle('accordion__content-wrapper--closed');
       });
     });
+  }
+
+  // слайдер на стр. «Результаты работы»
+  // слайдер «Законотворчество»
+  const myMainLawsSlider = document.querySelector("#main-laws-slider");
+  if (myMainLawsSlider) {
+    let myMainGlideSlider = new Glide(myMainLawsSlider, {
+      type: "carousel",
+      startAt: 0,
+      perView: 1,
+      animationDuration: 0,
+    });
+    myMainGlideSlider.mount();
   }
 
   // слайдер на стр. «Результаты работы»
