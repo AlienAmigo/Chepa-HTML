@@ -20,25 +20,27 @@
 
   &__slider {
     position: relative;
-    width: 940px;
-    max-width: 940px;
+    // width: 940px;
+    // max-width: 940px;
 
     .glide__track {
+      // width: 940px;
       overflow-y: visible;
-      overflow-x: hidden;
+      // overflow-x: hidden;
     }
   }
 
   &__slides {
-    overflow-x: hidden;
+    // width: 940px !important;
+    // overflow-x: hidden;
   }
 
   &__slide {
     display: flex;
     justify-content: space-between;
     position: relative;
-    width: 940px;
-    min-width: 940px;
+    width: 100%;
+    // min-width: 940px;
     position: relative;
     list-style: none;
     overflow-y: visible;

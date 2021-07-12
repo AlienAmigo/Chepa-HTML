@@ -106,7 +106,7 @@ ready(function () {
       window.scrollTo(0, mySubmenuTopCoordinate - 80);
     };
 
-    if (mySubmenu.getAttribute("data-main-page") == 0) {
+    if (mySubmenu.hasAttribute("data-main-page") && mySubmenu.getAttribute("data-main-page") == 0) {
       moveSubmenuAtTop();
     }
 
@@ -223,12 +223,17 @@ ready(function () {
   }
 
   function parseMediaURL(media) {
-    let regexp =
-      /https:\/\/i\.ytimg\.com\/vi\/([a-zA-Z0-9_-]+)\/maxresdefault\.jpg/i;
-    let url = media.src;
-    let match = url.match(regexp);
+    if (media.hasAttribute('data-video-id')) {
+      return media.getAttribute('data-video-id');
+    }
+    else {
+      let regexp =
+        /https:\/\/i\.ytimg\.com\/vi\/([a-zA-Z0-9_-]+)\/maxresdefault\.jpg/i;
+      let url = media.src;
+      let match = url.match(regexp);
 
-    return match[1];
+      return match[1];
+    }
   }
 
   function createIframe(id) {
@@ -305,7 +310,7 @@ ready(function () {
 
   if (myResultsCommonSlider) {
     let myCommonGlideSlider = new Glide(myResultsCommonSlider, {
-      type: "carousel",
+      type: "slider",
       startAt: 0,
       perView: 1,
       animationDuration: 0,
