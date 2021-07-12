@@ -112,7 +112,10 @@ ready(function () {
 
     const mySubmenuLinks = mySubmenu.querySelectorAll(".submenu__link");
     mySubmenuLinks.forEach((el, index) => {
-      if ((el.classList.contains('tabs__button')) || (index == 0)) {
+      if (
+        el.classList.contains('tabs__button') ||
+        el.classList.contains('active') ||
+        index == 0) {
         el.addEventListener("click", () => {
           moveSubmenuAtTop();
         });
@@ -304,19 +307,19 @@ ready(function () {
   }
 
   // слайдер Общественные дела»
-  const myResultsCommonSlider = document.querySelector(
-    "#results-common-slider"
-  );
+  // const myResultsCommonSlider = document.querySelector(
+  //   "#results-common-slider"
+  // );
 
-  if (myResultsCommonSlider) {
-    let myCommonGlideSlider = new Glide(myResultsCommonSlider, {
-      type: "slider",
-      startAt: 0,
-      perView: 1,
-      animationDuration: 0,
-    });
-    myCommonGlideSlider.mount();
-  }
+  // if (myResultsCommonSlider) {
+  //   let myCommonGlideSlider = new Glide(myResultsCommonSlider, {
+  //     type: "slider",
+  //     startAt: 0,
+  //     perView: 1,
+  //     animationDuration: 0,
+  //   });
+  //   myCommonGlideSlider.mount();
+  // }
 
   // слайдер «Благотворительность»
   const myResultsCharitySlider = document.querySelector(

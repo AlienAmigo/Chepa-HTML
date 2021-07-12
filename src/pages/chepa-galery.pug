@@ -1,0 +1,26 @@
+extends ../pug/layout.pug
+
+block meta
+  - let myPageId = 'chepa';
+  - let mySubPageId = 'galery';
+  - let myPageTitle = routes[myPageId].name;
+  - let mySubPageTitle = routes[myPageId].subPages[mySubPageId].name
+  title= createPageTitle()
+  meta(name='description', content='')
+
+block header
+  include ../pug/blocks/chepa/chepa-banner.pug
+  +submenu(routes[myPageId].subPages, mySubPageTitle)(class="submenu--chepa")
+
+block content
+  main.chepa-galery
+    h1.page__title.chepa-galery__title Галлерея
+    .chepa-galery__top-wrapper
+      .chepa-galery__top-left-block
+        picture
+          img.chepa-galery__top-left-block-img(src='/img/galery-main-01.jpg', alt='')
+        picture
+          img.chepa-galery__top-left-block-img(src='/img/galery-main-02.jpg', alt='')
+      .chepa-galery__top-right-block
+        picture
+          img.chepa-galery__top-right-block-img(src='/img/galery-main-03.jpg', alt='')
