@@ -12,7 +12,6 @@ function ready(fn) {
 
 // ==================== READY function ===================
 ready(function () {
-
   // библиотека popup
   const popupLibrary = {
     popUp: null,
@@ -22,98 +21,121 @@ ready(function () {
 
     // инициализация popup
     init(trig) {
-      this.popUp = document.querySelector('.popup');
-      this.popUpWindow = document.querySelector('.popup-body');
+      this.popUp = document.querySelector(".popup");
+      this.popUpWindow = document.querySelector(".popup-body");
       const that = this;
 
-      this.popUp.addEventListener('click', function(e) { that.close(e); });
-      this.popUpWindow.addEventListener('click', function(e) { e.stopPropagation(); } );
+      this.popUp.addEventListener("click", function (e) {
+        that.close(e);
+      });
+      this.popUpWindow.addEventListener("click", function (e) {
+        e.stopPropagation();
+      });
 
-      this.popUpClose = document.querySelector('.popup-close');
-      this.popUpClose.addEventListener('click', function(e) {
+      this.popUpClose = document.querySelector(".popup-close");
+      this.popUpClose.addEventListener("click", function (e) {
         that.close(e);
       });
 
       if (trig) {
         this.trigger = trig;
-        this.trigger.addEventListener('click', function(e) {
+        this.trigger.addEventListener("click", function (e) {
           that.open(e, popupHTML);
         });
       }
 
-      window.addEventListener("keyup", function(e) {
-        if (e.key === 'Escape') {
-          that.close();
-        }
-      }, true);
+      window.addEventListener(
+        "keyup",
+        function (e) {
+          if (e.key === "Escape") {
+            that.close();
+          }
+        },
+        true
+      );
     },
 
     // открытие popup
     open(someHTML) {
       if (someHTML) {
-        this.popUp
-          .querySelector('.popup-inner')
-          .innerHTML = someHTML;
+        this.popUp.querySelector(".popup-inner").innerHTML = someHTML;
       }
 
-      this.popUp.style.display = 'block';
+      this.popUp.style.display = "block";
       this.isActive = true;
     },
 
     // закрытие popup
     close() {
-      this.popUp.style.display = 'none';
+      this.popUp.style.display = "none";
       this.isActive = false;
     },
 
     // сброс popup
     reset() {
       this.popUp = null;
-      this.trigger.removeEventListener('click', this.open);
+      this.trigger.removeEventListener("click", this.open);
       this.trigger = null;
-    }
-
+    },
   };
 
   popupLibrary.init();
 
   // кнопка «Присоединиться» в главном меню
   function joinBtnPopup() {
-    let joinFormInnerHTML = document.querySelector('template#tmp-message-form');
+    let joinFormInnerHTML = document.querySelector("template#tmp-message-form");
     popupLibrary.open(joinFormInnerHTML.innerHTML);
   }
 
- // поведение меню второго уровня
-  const mySubmenu = document.querySelector('.submenu');
+  // поведение меню второго уровня
+  const mySubmenu = document.querySelector(".submenu");
   if (mySubmenu) {
     // получение координаты Y меню относительно документа
-    const mySubmenuTopCoordinate = mySubmenu.getBoundingClientRect().y + pageYOffset;
+    const mySubmenuTopCoordinate =
+      mySubmenu.getBoundingClientRect().y + pageYOffset;
     const extendSubmenu = () => {
-      if (window.pageYOffset >= mySubmenuTopCoordinate - 54) {
-        mySubmenu.classList.add('submenu--pinned');
+      if (window.pageYOffset >= mySubmenuTopCoordinate - 80) {
+        mySubmenu.classList.add("submenu--pinned");
+      } else {
+        mySubmenu.classList.remove("submenu--pinned");
       }
-      else {
-        mySubmenu.classList.remove('submenu--pinned');
-      };
-    }
-    window.addEventListener('scroll', extendSubmenu);
+    };
+    window.addEventListener("scroll", extendSubmenu);
 
     const moveSubmenuAtTop = () => {
-      window.scrollTo(0, mySubmenuTopCoordinate);
+      window.scrollTo(0, mySubmenuTopCoordinate - 80);
     };
-    moveSubmenuAtTop();
-    const mySubmenuLinks = mySubmenu.querySelectorAll('.submenu__link');
 
-    // mySubmenuLinks.forEach((el, index) => {
-    //   (index > 0) &&
-    //   el.addEventListener('click', moveSubmenuAtTop),
-    // });
+    if (mySubmenu.getAttribute("data-main-page") == 0) {
+      moveSubmenuAtTop();
+    }
+
+    const mySubmenuLinks = mySubmenu.querySelectorAll(".submenu__link");
+    mySubmenuLinks[0].addEventListener("click", () => {
+      moveSubmenuAtTop();
+    });
+
+    const mySubmenuAnchorLinks = mySubmenu.querySelectorAll(
+      '.submenu__link[href*="#"]'
+    );
+
+    mySubmenuAnchorLinks.forEach((el) => {
+      const blockID = el.getAttribute("href").substr(1);
+      const targetElem = document.getElementById(blockID);
+      let targetCoordinates =
+        targetElem.getBoundingClientRect().y + pageYOffset;
+
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
+        window.scrollTo(0, targetCoordinates - 140);
+      });
+    });
   }
 
-  const myJoinBtn = document.querySelector('#header-join-btn');
+  const myJoinBtn = document.querySelector("#header-join-btn");
 
-  if(myJoinBtn) {
-    myJoinBtn.addEventListener('click', () => {
+  if (myJoinBtn) {
+    myJoinBtn.addEventListener("click", () => {
       joinBtnPopup();
     });
   }
@@ -123,24 +145,19 @@ ready(function () {
     window.scrollTo(0, 0);
   };
 
-  console.log(window.innerHeight);
-
   const showUpBtn = () => {
     if (window.pageYOffset > 120) {
-      myUpBtn.classList.add('active');
+      myUpBtn.classList.add("active");
+    } else {
+      myUpBtn.classList.remove("active");
     }
-    else {
-      myUpBtn.classList.remove('active');
-    }
-  }
+  };
 
-  const myUpBtn = document.querySelector('#up-btn');
+  const myUpBtn = document.querySelector("#up-btn");
   if (myUpBtn) {
-    console.log(myUpBtn);
-    myUpBtn.addEventListener('click', scrollToTop);
-    window.addEventListener('scroll', showUpBtn);
+    myUpBtn.addEventListener("click", scrollToTop);
+    window.addEventListener("scroll", showUpBtn);
   }
-
 
   // Табы на страницах
   const myTabs = document.querySelectorAll(".tabs__item");
@@ -174,59 +191,60 @@ ready(function () {
     });
   }
 
-    // Ленивая загрузка видео с YouTube
-    function findVideos() {
-      let videos = document.querySelectorAll('.yt-video');
+  // Ленивая загрузка видео с YouTube
+  function findVideos() {
+    let videos = document.querySelectorAll(".yt-video");
 
-      for (let i = 0; i < videos.length; i++) {
-        setupVideo(videos[i]);
-      }
+    for (let i = 0; i < videos.length; i++) {
+      setupVideo(videos[i]);
     }
+  }
 
-    function setupVideo(video) {
-      let link = video.querySelector('.yt-video__link');
-      let media = video.querySelector('.yt-video__media');
-      let button = video.querySelector('.yt-video__button');
-      let id = parseMediaURL(media);
+  function setupVideo(video) {
+    let link = video.querySelector(".yt-video__link");
+    let media = video.querySelector(".yt-video__media");
+    let button = video.querySelector(".yt-video__button");
+    let id = parseMediaURL(media);
 
-      video.addEventListener('click', () => {
-        let iframe = createIframe(id);
+    video.addEventListener("click", () => {
+      let iframe = createIframe(id);
 
-        link.remove();
-        button.remove();
-        video.appendChild(iframe);
-      });
+      link.remove();
+      button.remove();
+      video.appendChild(iframe);
+    });
 
-      link.removeAttribute('href');
-      video.classList.add('yt-video--enabled');
-    }
+    link.removeAttribute("href");
+    video.classList.add("yt-video--enabled");
+  }
 
-    function parseMediaURL(media) {
-      let regexp = /https:\/\/i\.ytimg\.com\/vi\/([a-zA-Z0-9_-]+)\/maxresdefault\.jpg/i;
-      let url = media.src;
-      let match = url.match(regexp);
+  function parseMediaURL(media) {
+    let regexp =
+      /https:\/\/i\.ytimg\.com\/vi\/([a-zA-Z0-9_-]+)\/maxresdefault\.jpg/i;
+    let url = media.src;
+    let match = url.match(regexp);
 
-      return match[1];
-    }
+    return match[1];
+  }
 
-    function createIframe(id) {
-      let iframe = document.createElement('iframe');
+  function createIframe(id) {
+    let iframe = document.createElement("iframe");
 
-      iframe.setAttribute('allowfullscreen', '');
-      iframe.setAttribute('allow', 'autoplay');
-      iframe.setAttribute('src', generateURL(id));
-      iframe.classList.add('yt-video__media');
+    iframe.setAttribute("allowfullscreen", "");
+    iframe.setAttribute("allow", "autoplay");
+    iframe.setAttribute("src", generateURL(id));
+    iframe.classList.add("yt-video__media");
 
-      return iframe;
-    }
+    return iframe;
+  }
 
-    function generateURL(id) {
-      let query = '?rel=0&showinfo=0&autoplay=1';
+  function generateURL(id) {
+    let query = "?rel=0&showinfo=0&autoplay=1";
 
-      return 'https://www.youtube.com/embed/' + id + query;
-    }
+    return "https://www.youtube.com/embed/" + id + query;
+  }
 
-    findVideos();
+  findVideos();
 
   // Плавная прокрутка
 
@@ -240,33 +258,36 @@ ready(function () {
   //     const targetElem = document.getElementById(blockID);
 
   //     document.getElementById(blockID).scrollIntoView({
-  //       behavior: "smooth",
   //       block: "start",
   //     });
 
   //     let targetCoordinates = targetElem.getBoundingClientRect().top;
 
   //     window.scrollBy({
-  //       top: targetCoordinates - 170,
+  //       top: targetCoordinates - 205,
   //       left: 0,
-  //       behavior: "smooth",
   //     });
   //   });
   // }
 
-
   // Аккордион
-  const myAccordions = document.querySelectorAll('.accordion');
+  const myAccordions = document.querySelectorAll(".accordion");
   if (myAccordions) {
-    myAccordions.forEach(item => {
-      const myAcordionTrigger = item.querySelector('.accordion__head');
-      const myAcordionCloseBtn = item.querySelector('.accordion__close-btn');
-      const myAcordionContentWrapper = item.querySelector('.accordion__content-wrapper');
-      myAcordionTrigger.addEventListener('click', () => {
-        myAcordionContentWrapper.classList.toggle('accordion__content-wrapper--closed');
+    myAccordions.forEach((item) => {
+      const myAcordionTrigger = item.querySelector(".accordion__head");
+      const myAcordionCloseBtn = item.querySelector(".accordion__close-btn");
+      const myAcordionContentWrapper = item.querySelector(
+        ".accordion__content-wrapper"
+      );
+      myAcordionTrigger.addEventListener("click", () => {
+        myAcordionContentWrapper.classList.toggle(
+          "accordion__content-wrapper--closed"
+        );
       });
-      myAcordionCloseBtn.addEventListener('click', () => {
-        myAcordionContentWrapper.classList.toggle('accordion__content-wrapper--closed');
+      myAcordionCloseBtn.addEventListener("click", () => {
+        myAcordionContentWrapper.classList.toggle(
+          "accordion__content-wrapper--closed"
+        );
       });
     });
   }
@@ -310,7 +331,6 @@ ready(function () {
       animationDuration: 0,
     });
     myCommonGlideSlider.mount();
-    console.log(myCommonGlideSlider);
   }
 
   // слайдер «Благотворительность»

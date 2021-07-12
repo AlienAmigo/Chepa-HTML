@@ -14,14 +14,14 @@ mixin ytvideo(id, img)
 
 //- меню (submenu) второго уровня
 mixin submenu(arr, startItem, linkClass)
-  .submenu&attributes(attributes)
+  .submenu(data-main-page =`${routes[myPageId].subPages[mySubPageId].link == routes[myPageId].link  ? 1 : 0}`)&attributes(attributes)
     ul.submenu__list
       - for(item in arr)
         li.submenu__item
-          - if (arr[item].name != myPageTitle)
-            a.submenu__link(href=`${arr[item].link}`, class=`${arr[item].name == startItem ? 'active' : ''}${linkClass ? '' + linkClass : ''}`)= arr[item].name
-          - if (arr[item].name == myPageTitle)
-            .submenu__link(class=`${arr[item].name == startItem ? 'active' : ''}${linkClass ? '' + linkClass : ''}`)= arr[item].name
+          - if (arr[item].name != startItem)
+            a.submenu__link(href=`${arr[item].link}`, class=`${linkClass ? '' + linkClass : ''}`)= arr[item].name
+          - if (arr[item].name == startItem)
+            .submenu__link.active(class=`${linkClass ? '' + linkClass : ''}`)= arr[item].name
 
 //- форма отправки сообщения
 mixin message-form(formID="message-form")
