@@ -1,116 +1,102 @@
 .results-common {
-  display: flex;
-  gap: $gap-lg;
-  width: $container-lg;
-  margin: 0 auto 85px;
-  background:
-    url('../img/common-circle-bg.svg') no-repeat left 378px top 86px,
-    url('../img/common-bg.svg') no-repeat left 287px top 86px;
+  width: 100vw;
+  background: $gray-light-color;
 
   &__wrapper {
-    width: $cols-9-lg;
-    margin-top: 100px;
-  }
-
-  &__statistic-wrapper {
-    z-index: 5;
-    width: $cols-3-lg;
-    margin-top: 42px;
-  }
-
-  &__slider {
-    position: relative;
-    // width: 940px;
-    // max-width: 940px;
-
-    .glide__track {
-      // width: 940px;
-      overflow-y: visible;
-      // overflow-x: hidden;
-    }
-  }
-
-  &__slides {
-    // width: 940px !important;
-    // overflow-x: hidden;
-  }
-
-  &__slide {
-    display: flex;
-    justify-content: space-between;
-    position: relative;
-    width: 100%;
-    // min-width: 940px;
-    position: relative;
-    list-style: none;
-    overflow-y: visible;
-  }
-
-  &__slide-point-wrapper {
     display: flex;
     flex-direction: column;
-    width: 380px;
-    border-radius: 6px;
-    padding: 40px 30px;
-    background-color: $white-color;
+    flex-wrap: wrap;
+    gap: $gap-lg;
+    width: $container-lg;
+    height: 1200px;
+    margin: 90px auto 85px;
   }
 
-  &__slide-top-row {
-    display: flex;
-    gap: 25px;
-    padding-bottom: 10px;
-  }
-
-  &__slide-applicant-label {
-    font-size: 14px;
-    line-height: 150%;
-    color: $text-color;
-  }
-
-  &__slide-date {
-    font-size: 14px;
-    line-height: 150%;
-    color: $party-color;
-  }
-
-  &__slide-applicant {
-    margin-bottom: 18px;
-    font-weight: 600;
-    font-size: 14px;
-    line-height: 150%;
-  }
-
-  &__slide-point {
-    font-size: 14px;
-    line-height: 150%;
-  }
-
-  &__slide-result-wrapper {
+  &__item {
     display: flex;
     flex-direction: column;
-    position: absolute;
-    top: 168px;
-    right: 0;
-    width: 402px;
+    position: relative;
+    width: $cols-6-lg;
+    margin-bottom: 75px;
   }
 
-  &__slide-result-label {
-    margin-bottom: 15px;
-    font-weight: 600;
-    font-size: 14px;
-    line-height: 150%;
-    color: $white-color;
-  }
-
-  &__slide-result {
-    font-size: 14px;
-    line-height: 150%;
-    color: $white-color;
-  }
-
-  &__slider-buttons-wrapper {
+  &__item-header {
     display: flex;
     flex-direction: row;
-    position: absolute;
+    align-items: flex-start;
+  }
+
+  &__item-img {
+    display: flex;
+    width: $cols-2-lg;
+    height: $cols-2-lg;
+    margin: 0 $gap-lg 30px 0;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  &__item-top-row {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    margin-bottom: 9px;
+  }
+
+  &__item-point-wrapper {
+    display: flex;
+    flex-direction: column;
+    width: $cols-4-lg;
+    padding-right: $cols-1-lg;
+  }
+
+  &__item-applicant-label {
+    font-size: 14px;
+    line-height: 15px;
+  }
+
+  &__item-date {
+    font-size: 14px;
+    line-height: 15px;
+  }
+
+  &__item-applicant {
+    margin-bottom: 18px;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 22px;
+    margin-bottom: 24px;
+  }
+
+  &__item-point-label {
+    margin-bottom: 8px;
+    font-size: 14px;
+    line-height: 15px;
+    letter-spacing: 0.25px;
+  }
+
+  &__item-point {
+    margin-bottom: 10px;
+    font-size: 14px;
+    line-height: 150%;
+    letter-spacing: 0.25px;
+  }
+
+  &__item-result-wrapper {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__item-result-label {
+    margin-bottom: 10px;
+    font-size: 14px;
+    line-height: 15px;
+  }
+
+  &__item-result {
+    width: 100%;
+    padding-right: $cols-1-lg;
+    font-size: 14px;
+    line-height: 150%;
   }
 }

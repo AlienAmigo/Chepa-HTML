@@ -1,23 +1,16 @@
 section.results-common
   .results-common__wrapper
-    .glide.results-common__slider(id="results-common-slider")
-      .glide__track(data-glide-el="track")
-        ul.glide__slides
-          - for(item in commonSlider)
-            li.glide__slide.results-common__slide
-              .results-common__slide-point-wrapper
-                .results-common__slide-top-row
-                  .results-common__slide-applicant-label Заявитель
-                  .results-common__slide-date= commonSlider[item].date
-                .results-common__slide-applicant= commonSlider[item].applicant
-                .results-common__slide-point= commonSlider[item].point
-              .results-common__slide-result-wrapper
-                .results-common__slide-result-label Результат
-                .results-common__slide-result= commonSlider[item].result
-      .slider-buttons__wrapper.results-common__slider-buttons-wrapper(data-glide-el="controls")
-        .slider-buttons__button.slider-buttons__button--back(data-glide-dir="<") НАЗАД
-        .slider-buttons__button.slider-buttons__button--forward(data-glide-dir=">") ВПЕРЕД
-
-              //- = commonSlider[item].point
-  .results-common__statistic-wrapper
-    include results-statistic.pug
+    - for(item in commonSlider)
+      .results-common__item
+        .results-common__item-header
+          img.results-common__item-img(src=`${commonSlider[item].img}`, alt='')
+          .results-common__item-point-wrapper
+            .results-common__item-top-row
+              .results-common__item-applicant-label Заявитель
+              .results-common__item-date= commonSlider[item].date
+            .results-common__item-applicant= commonSlider[item].applicant
+            .results-common__item-point-label Обращение
+            .results-common__item-point= commonSlider[item].point
+        .results-common__item-result-wrapper
+          .results-common__item-result-label Результат
+          .results-common__item-result= commonSlider[item].result
