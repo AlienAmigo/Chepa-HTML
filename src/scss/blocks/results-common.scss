@@ -21,17 +21,24 @@
   &__slider {
     position: relative;
     width: 940px;
-    z-index: 2;
+    max-width: 940px;
 
     .glide__track {
       overflow-y: visible;
+      overflow-x: hidden;
     }
   }
 
   &__slides {
+    overflow-x: hidden;
+  }
+
+  &__slide {
     display: flex;
     justify-content: space-between;
+    position: relative;
     width: 940px;
+    min-width: 940px;
     position: relative;
     list-style: none;
     overflow-y: visible;
@@ -55,6 +62,7 @@
   &__slide-applicant-label {
     font-size: 14px;
     line-height: 150%;
+    color: $text-color;
   }
 
   &__slide-date {
@@ -78,9 +86,9 @@
   &__slide-result-wrapper {
     display: flex;
     flex-direction: column;
-    position: relative;
-    margin-top: 168px;
-    margin-right: 0;
+    position: absolute;
+    top: 168px;
+    right: 0;
     width: 402px;
   }
 

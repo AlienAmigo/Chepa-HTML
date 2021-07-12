@@ -9,11 +9,11 @@
 
   &::before {
     @include pseudo();
-    top: -38px;
+    top: 0;
     left: calc((#{$container-lg} - 100vw) / 2);
     z-index: -2;
     width: 100vw;
-    height: 866px;
+    height: 805px;
     background-color: $gray-light-color;
   }
 

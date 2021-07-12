@@ -111,8 +111,12 @@ ready(function () {
     }
 
     const mySubmenuLinks = mySubmenu.querySelectorAll(".submenu__link");
-    mySubmenuLinks[0].addEventListener("click", () => {
-      moveSubmenuAtTop();
+    mySubmenuLinks.forEach((el, index) => {
+      if ((el.classList.contains('tabs__button')) || (index == 0)) {
+        el.addEventListener("click", () => {
+          moveSubmenuAtTop();
+        });
+      }
     });
 
     const mySubmenuAnchorLinks = mySubmenu.querySelectorAll(
@@ -171,7 +175,7 @@ ready(function () {
         el.classList.remove(myTabActiveClass);
         if (el.getAttribute("data-tab") === index) {
           el.classList.add(myTabActiveClass);
-        }
+        };
       });
     };
 
@@ -246,30 +250,6 @@ ready(function () {
 
   findVideos();
 
-  // Плавная прокрутка
-
-  // const anchors = document.querySelectorAll('a[href*="#"]');
-
-  // for (let item of anchors) {
-  //   item.addEventListener("click", function (e) {
-  //     e.preventDefault();
-
-  //     const blockID = item.getAttribute("href").substr(1);
-  //     const targetElem = document.getElementById(blockID);
-
-  //     document.getElementById(blockID).scrollIntoView({
-  //       block: "start",
-  //     });
-
-  //     let targetCoordinates = targetElem.getBoundingClientRect().top;
-
-  //     window.scrollBy({
-  //       top: targetCoordinates - 205,
-  //       left: 0,
-  //     });
-  //   });
-  // }
-
   // Аккордион
   const myAccordions = document.querySelectorAll(".accordion");
   if (myAccordions) {
@@ -327,7 +307,7 @@ ready(function () {
     let myCommonGlideSlider = new Glide(myResultsCommonSlider, {
       type: "carousel",
       startAt: 0,
-      perView: 2,
+      perView: 1,
       animationDuration: 0,
     });
     myCommonGlideSlider.mount();
