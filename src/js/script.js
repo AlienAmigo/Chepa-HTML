@@ -139,13 +139,16 @@ ready(function () {
     });
   }
 
-  const myJoinBtn = document.querySelector("#header-join-btn");
+  const myJoinBtn = document.querySelectorAll("#header-join-btn, button.position-idea__join-btn");
 
   if (myJoinBtn) {
-    myJoinBtn.addEventListener("click", () => {
-      joinBtnPopup();
-    });
+    myJoinBtn.forEach(item => {
+      item.addEventListener("click", () => {
+        joinBtnPopup();
+      });
+    })
   }
+
 
   // Кнопка «Наверх»
   const scrollToTop = () => {
@@ -277,6 +280,23 @@ ready(function () {
           "accordion__content-wrapper--closed"
         );
       });
+    });
+  }
+
+
+  // попап «Обращение»
+  const myAppealBlock = document.querySelector("#chepa-appeal");
+
+  const myAppealShowBtn = document.querySelector("#view-full-appeal");
+
+  if (myAppealBlock && myAppealShowBtn) {
+    let myAppealPopupInnerHTML=`
+      <div class="appeal__popup-wrapper">
+        ${myAppealBlock.innerHTML}
+      </div>
+    `;
+    myAppealShowBtn.addEventListener("click", () => {
+      popupLibrary.open(myAppealPopupInnerHTML);
     });
   }
 

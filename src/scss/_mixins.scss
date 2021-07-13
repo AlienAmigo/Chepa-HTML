@@ -55,19 +55,23 @@
 }
 
 // стилизация скролла эл-та
-// @mixin scroll-style($width: 10px, $scrollbar-color: rgba(0, 0, 0, 0)) {
-//   // стилизация скролла
-//   // Mozilla
-//   scrollbar-color: $scrollbar-color rgba(0, 0, 0, 0.4);
-//   scrollbar-width: thin;
-//   // Webkit
-//   &::-webkit-scrollbar
-//     width: $width;
-//     height: $width;
-//     background-color: $scrollbar-color;
-//   &::-webkit-scrollbar-thumb
-//     background-color: rgba(0, 0, 0, 0.4);
-// }
+@mixin scroll-style($width: 7px, $scrollbar-color: #D1D1D1) {
+  // стилизация скролла
+  // Mozilla
+    scrollbar-color: rgba(0, 0, 0, 0.4) $scrollbar-color;
+    scrollbar-width: thin;
+  // Webkit
+  &::-webkit-scrollbar {
+    width: $width;
+    height: $width;
+    background-color: $scrollbar-color;
+  }
+  &::-webkit-scrollbar-thumb {
+    border-radius: 3px;
+    cursor: pointer;
+    background-color: rgba(0, 0, 0, 0.4);
+  }
+}
 
 // адаптивное видео (по умолчанию пропорции для видео с YouTube)
 @mixin adaptive-video($proportion: 56.25%, $bg-color: #000) {

@@ -12,6 +12,10 @@
     text-align: left;
   }
 
+  &__popup-visible-text-wrapper {
+    display: none;
+  }
+
   &__text {
     width: $cols-6-lg;
     margin: 0 auto;
@@ -37,6 +41,25 @@
     font-size: 16px;
     line-height: 30px;
     text-decoration-line: underline;
+    outline: 0;
     cursor: pointer;
+  }
+
+  &__popup-wrapper {
+
+    .appeal {
+      &__title {
+        margin: 0 0 1em;
+        width: 100%;
+      }
+
+      &__text {
+        width: 100%;
+      }
+
+      &__popup-visible-text-wrapper {
+        display: block;
+      }
+    }
   }
 }
