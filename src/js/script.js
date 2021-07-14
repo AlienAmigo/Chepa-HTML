@@ -82,9 +82,20 @@ ready(function () {
   popupLibrary.init();
 
   // кнопка «Присоединиться» в главном меню
+  // и кнопки «Присовединиться к команде»
   function joinBtnPopup() {
     let joinFormInnerHTML = document.querySelector("template#tmp-message-form");
     popupLibrary.open(joinFormInnerHTML.innerHTML);
+  }
+
+  const myJoinBtn = document.querySelectorAll("#header-join-btn, button.position-idea__join-btn");
+
+  if (myJoinBtn) {
+    myJoinBtn.forEach(item => {
+      item.addEventListener("click", () => {
+        joinBtnPopup();
+      });
+    })
   }
 
   // поведение меню второго уровня
@@ -103,7 +114,7 @@ ready(function () {
     window.addEventListener("scroll", extendSubmenu);
 
     const moveSubmenuAtTop = () => {
-      window.scrollTo(0, mySubmenuTopCoordinate - 80);
+      window.scrollTo(0, mySubmenuTopCoordinate - 78);
     };
 
     if (mySubmenu.hasAttribute("data-main-page") && mySubmenu.getAttribute("data-main-page") == 0) {
@@ -138,17 +149,6 @@ ready(function () {
       });
     });
   }
-
-  const myJoinBtn = document.querySelectorAll("#header-join-btn, button.position-idea__join-btn");
-
-  if (myJoinBtn) {
-    myJoinBtn.forEach(item => {
-      item.addEventListener("click", () => {
-        joinBtnPopup();
-      });
-    })
-  }
-
 
   // Кнопка «Наверх»
   const scrollToTop = () => {
@@ -297,6 +297,36 @@ ready(function () {
     `;
     myAppealShowBtn.addEventListener("click", () => {
       popupLibrary.open(myAppealPopupInnerHTML);
+    });
+  }
+
+  // попап закона в разделе «23 закона Алексея Чепы»
+  const myLawCards = document.querySelectorAll('.law-card');
+  const myLawCardsHidden = document.querySelectorAll('.law-card--hidden');
+  const myViewLawBtns = document.querySelectorAll('.law-card__read-more-btn');
+  const myShowLawCardsHiddenBtn = document.querySelector('.position-laws__show-more-btn');
+
+  if (myLawCards && myViewLawBtns) {
+    const showLawPopup = (id) => {
+      let LawPopupInnerHTML = `<div>${id}</div>`;
+      popupLibrary.open(LawPopupInnerHTML);
+    }
+
+    myViewLawBtns.forEach(item => {
+      item.addEventListener('click', ev => {
+        let elem = ev.target;
+        let lawId = elem.getAttribute('data-law-id');
+        showLawPopup(lawId);
+      })
+    });
+  }
+
+  if (myLawCardsHidden && myShowLawCardsHiddenBtn) {
+    myShowLawCardsHiddenBtn.addEventListener("click", ev => {
+      myLawCardsHidden.forEach(el => {
+        el.classList.remove('law-card--hidden');
+      });
+      ev.target.style.display =  'none';
     });
   }
 

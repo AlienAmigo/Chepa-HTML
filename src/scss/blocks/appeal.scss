@@ -46,15 +46,17 @@
   }
 
   &__popup-wrapper {
+    width: 700px;
+    max-width: 100%;
 
     .appeal {
       &__title {
         margin: 0 0 1em;
-        width: 100%;
+        width: auto;
       }
 
       &__text {
-        width: 100%;
+        width: auto;
       }
 
       &__popup-visible-text-wrapper {

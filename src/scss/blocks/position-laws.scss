@@ -6,20 +6,25 @@
   min-height: 2000px;
   margin-bottom: -220px;
   padding-bottom: 230px;
+  background-color: $gray-light-color;
 
   &__title {
     width: $container-lg;
     margin: 195px auto 70px;
-    padding-left: 118px;
-    text-align-last: left;
+    text-align: center;
   }
 
   &__wrapper {
     display: flex;
+    justify-content: center;
     flex-wrap: wrap;
-    gap: 17px 40px;
+    gap: 14px 60px;
     width: $container-lg;
     margin: 0 auto;
-    padding-left: 81px;
+  }
+
+
+  &__show-more-btn {
+    margin: 65px auto 0;
   }
 }
