@@ -359,9 +359,9 @@ ready(function () {
   const myNotarialViewDocsBtn = document.querySelector(
     "#plan-notarial-view-all"
   );
-  const myNotarialPopupInnerHTML = document.querySelector(
-    "#plan-notarial-tmp-popup-slider"
-  ).innerHTML;
+  const myNotarialPopupInnerHTML =
+    document.querySelector("#plan-notarial-tmp-popup-slider") &&
+    document.querySelector("#plan-notarial-tmp-popup-slider").innerHTML;
   if (myNotarialViewDocsBtn && myNotarialPopupInnerHTML) {
     myNotarialViewDocsBtn.addEventListener("click", (ev) => {
       popupLibrary.open(myNotarialPopupInnerHTML);

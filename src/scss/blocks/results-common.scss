@@ -1,6 +1,8 @@
 .results-common {
   width: 100vw;
   background: $gray-light-color;
+  margin-bottom: -30px;
+  padding-bottom: 150px;
 
   &__wrapper {
     display: flex;
@@ -8,7 +10,7 @@
     flex-wrap: wrap;
     gap: $gap-lg;
     width: $container-lg;
-    height: 1200px;
+    height: 1950px;
     margin: 90px auto 85px;
   }
 
