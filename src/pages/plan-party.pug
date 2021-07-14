@@ -26,16 +26,16 @@ block content
           - else
             .accordion
               .plan-party__cot-item.accordion__head(data-accordion=`${item}`)= partyPlan[item].name
-              .accordion__content-wrapper.plan-party__content-wrapper(data-accordion=`${item}`)
                 .plan-party__cot-close-btn.accordion__close-btn.i-accordion-close.i-accordion-close--dim(data-accordion=`${item}`)
+              .accordion__content-wrapper.accordion__content-wrapper--closed.plan-party__content-wrapper(data-accordion=`${item}`)
                 ul.plan-party__cot-subitem-wrapper
                   - for(subitem in partyPlan[item].subPages)
                     a.plan-party__cot-subitem(href=`${partyPlan[item].subPages[subitem].link}`)= partyPlan[item].subPages[subitem].name
 
         .accordion
-          .plan-party__cot-item.accordion__head Нотариальные гарантии
-          .accordion__content-wrapper.plan-party__content-wrapper(data-accordion='notarial')
-            .plan-party__cot-close-btn.accordion__close-btn.i-accordion-close.i-accordion-close--dim(data-accordion='notarial')
+          .plan-party__cot-item.accordion__head Нотариальные гарантии #[.plan-party__cot-close-btn.accordion__close-btn.i-accordion-close.i-accordion-close--dim(data-accordion='notarial')]
+
+          .accordion__content-wrapper.accordion__content-wrapper--closed.plan-party__content-wrapper(data-accordion='notarial')
             section.plan-notarial
               .plan-notarial__wrapper
                 .plan-notarial__column
@@ -47,7 +47,17 @@ block content
                       img.plan-notarial__evidence-wrapper-img(src="/img/plan-notarial-evidence.png", alt="Токен")
                 .plan-notarial__column
                   .plan-notarial__text На&nbsp;основе данного пакета будущих законов Алексей Чепа подготовил «План действий депутата Алексея Чепы», который был помещён в&nbsp;январе 2021&nbsp;года в&nbsp;российский «Национальный реестр интеллектуальной собственности» и&nbsp;в&nbsp;цифровой депозитарий WIPO&nbsp;— Всемирной организации интеллектуальной собственности. Теперь отступать некуда!
-                  a.plan-notarial__view-all-btn #[i.i-plan-view-all-docs.i-plan-view-all-docs--dim] Посмотреть документы
+                  button.plan-notarial__view-all-btn(id="plan-notarial-view-all") #[i.i-plan-view-all-docs.i-plan-view-all-docs--dim] Посмотреть документы
 
-      a.btn.btn--view-full.plan-party__view-full-btn Читать полную версию
+      button.btn.btn--view-full.plan-party__view-full-btn Читать полную версию
       a.btn.btn--download-full.plan-party__download-full-btn(href="/assets/PartyScenario.pdf", target="_blank") Скачать полную версию
+
+block page-bottom
+  template(id='plan-notarial-tmp-popup-slider')
+    .plan-party__popup-docs-wrapper
+      a.plan-party__popup-docs-links(target='_blank', href="/img/nRIS.png")
+        picture
+          img.plan-party__popup-docs-img(loading="lazy", src='/img/nRIS.jpg', alt='nRIS')
+      a.plan-party__popup-docs-links(target='_blank', href="/img/WIPO.png")
+        picture
+          img.plan-party__popup-docs-img(loading="lazy", src='/img/WIPO.jpg', alt='WIPO')

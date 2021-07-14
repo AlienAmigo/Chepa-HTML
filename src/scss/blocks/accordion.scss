@@ -1,5 +1,11 @@
 .accordion {
 
+  & &__close-btn {
+    &--closed {
+      transform: rotate(0);
+    }
+  }
+
   & &__content-wrapper {
 
     &--closed {

@@ -64,14 +64,20 @@
     position: absolute;
     top: 105px;
     right: calc((100vw - #{$container-lg}) / 2);
-    width: 400px;
+    width: 430px;
     height: 150px;
-    font-size: 80px;
-    line-height: 75px;
+    font-size: 57px;
+    line-height: 1em;
     letter-spacing: 0.02em;
     color: $white-color;
     font-family: $ff-bebas-neue;
     text-transform: uppercase;
+
+    span {
+      display: block;
+      font-size: 90px;
+      line-height: 1em;
+    }
   }
 
   &__photo {

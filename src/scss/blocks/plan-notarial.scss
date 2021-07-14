@@ -37,11 +37,14 @@
     margin-top: 35px;
     border: 1px solid #1f73b7;
     border-radius: 4px;
-    padding: 6px 9px 4px 12px;
+    padding: 6px 9px 6px 12px;
+    background-color: $transparent-color;
+    font-family: $ff-montserrat;
     font-size: 14px;
     line-height: 22px;
     letter-spacing: 0.25px;
     color: #1f73b7;
+    outline: 0;
     cursor: pointer;
 
     i {

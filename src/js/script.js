@@ -88,14 +88,16 @@ ready(function () {
     popupLibrary.open(joinFormInnerHTML.innerHTML);
   }
 
-  const myJoinBtn = document.querySelectorAll("#header-join-btn, button.position-idea__join-btn");
+  const myJoinBtn = document.querySelectorAll(
+    "#header-join-btn, button.position-idea__join-btn"
+  );
 
   if (myJoinBtn) {
-    myJoinBtn.forEach(item => {
+    myJoinBtn.forEach((item) => {
       item.addEventListener("click", () => {
         joinBtnPopup();
       });
-    })
+    });
   }
 
   // поведение меню второго уровня
@@ -117,16 +119,20 @@ ready(function () {
       window.scrollTo(0, mySubmenuTopCoordinate - 78);
     };
 
-    if (mySubmenu.hasAttribute("data-main-page") && mySubmenu.getAttribute("data-main-page") == 0) {
+    if (
+      mySubmenu.hasAttribute("data-main-page") &&
+      mySubmenu.getAttribute("data-main-page") == 0
+    ) {
       moveSubmenuAtTop();
     }
 
     const mySubmenuLinks = mySubmenu.querySelectorAll(".submenu__link");
     mySubmenuLinks.forEach((el, index) => {
       if (
-        el.classList.contains('tabs__button') ||
-        el.classList.contains('active') ||
-        index == 0) {
+        el.classList.contains("tabs__button") ||
+        el.classList.contains("active") ||
+        index == 0
+      ) {
         el.addEventListener("click", () => {
           moveSubmenuAtTop();
         });
@@ -181,7 +187,7 @@ ready(function () {
         el.classList.remove(myTabActiveClass);
         if (el.getAttribute("data-tab") === index) {
           el.classList.add(myTabActiveClass);
-        };
+        }
       });
     };
 
@@ -229,10 +235,9 @@ ready(function () {
   }
 
   function parseMediaURL(media) {
-    if (media.hasAttribute('data-video-id')) {
-      return media.getAttribute('data-video-id');
-    }
-    else {
+    if (media.hasAttribute("data-video-id")) {
+      return media.getAttribute("data-video-id");
+    } else {
       let regexp =
         /https:\/\/i\.ytimg\.com\/vi\/([a-zA-Z0-9_-]+)\/maxresdefault\.jpg/i;
       let url = media.src;
@@ -274,15 +279,17 @@ ready(function () {
         myAcordionContentWrapper.classList.toggle(
           "accordion__content-wrapper--closed"
         );
+        myAcordionCloseBtn.classList.toggle("accordion__close-btn--closed");
       });
-      myAcordionCloseBtn.addEventListener("click", () => {
+      myAcordionCloseBtn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
         myAcordionContentWrapper.classList.toggle(
           "accordion__content-wrapper--closed"
         );
+        ev.target.classList.toggle("accordion__close-btn--closed");
       });
     });
   }
-
 
   // попап «Обращение»
   const myAppealBlock = document.querySelector("#chepa-appeal");
@@ -290,7 +297,7 @@ ready(function () {
   const myAppealShowBtn = document.querySelector("#view-full-appeal");
 
   if (myAppealBlock && myAppealShowBtn) {
-    let myAppealPopupInnerHTML=`
+    let myAppealPopupInnerHTML = `
       <div class="appeal__popup-wrapper">
         ${myAppealBlock.innerHTML}
       </div>
@@ -301,34 +308,38 @@ ready(function () {
   }
 
   // попап закона в разделе «23 закона Алексея Чепы»
-  const myLawCards = document.querySelectorAll('.law-card');
-  const myLawCardsHidden = document.querySelectorAll('.law-card--hidden');
-  const myViewLawBtns = document.querySelectorAll('.law-card__read-more-btn');
-  const myShowLawCardsHiddenBtn = document.querySelector('.position-laws__show-more-btn');
+  const myLawCards = document.querySelectorAll(".law-card");
+  const myLawCardsHidden = document.querySelectorAll(".law-card--hidden");
+  const myViewLawBtns = document.querySelectorAll(".law-card__read-more-btn");
+  const myShowLawCardsHiddenBtn = document.querySelector(
+    ".position-laws__show-more-btn"
+  );
 
   if (myLawCards && myViewLawBtns) {
     const showLawPopup = (id) => {
       let LawPopupInnerHTML = `<div>${id}</div>`;
       popupLibrary.open(LawPopupInnerHTML);
-    }
+    };
 
-    myViewLawBtns.forEach(item => {
-      item.addEventListener('click', ev => {
+    myViewLawBtns.forEach((item) => {
+      item.addEventListener("click", (ev) => {
         let elem = ev.target;
-        let lawId = elem.getAttribute('data-law-id');
+        let lawId = elem.getAttribute("data-law-id");
         showLawPopup(lawId);
-      })
+      });
     });
   }
 
   if (myLawCardsHidden && myShowLawCardsHiddenBtn) {
-    myShowLawCardsHiddenBtn.addEventListener("click", ev => {
-      myLawCardsHidden.forEach(el => {
-        el.classList.remove('law-card--hidden');
+    myShowLawCardsHiddenBtn.addEventListener("click", (ev) => {
+      myLawCardsHidden.forEach((el) => {
+        el.classList.remove("law-card--hidden");
       });
-      ev.target.style.display =  'none';
+      ev.target.style.display = "none";
     });
   }
+
+  //
 
   // слайдер на стр. «Результаты работы»
   // слайдер «Законотворчество»
@@ -343,6 +354,20 @@ ready(function () {
     myMainGlideSlider.mount();
   }
 
+  // ПЛАН ДЕЙСТВИЙ
+  // попап Посмотреть документы
+  const myNotarialViewDocsBtn = document.querySelector(
+    "#plan-notarial-view-all"
+  );
+  const myNotarialPopupInnerHTML = document.querySelector(
+    "#plan-notarial-tmp-popup-slider"
+  ).innerHTML;
+  if (myNotarialViewDocsBtn && myNotarialPopupInnerHTML) {
+    myNotarialViewDocsBtn.addEventListener("click", (ev) => {
+      popupLibrary.open(myNotarialPopupInnerHTML);
+    });
+  }
+
   // слайдер на стр. «Результаты работы»
   // слайдер «Законотворчество»
   const myResultsLawsSlider = document.querySelector("#results-laws-slider");
@@ -351,25 +376,10 @@ ready(function () {
       type: "carousel",
       startAt: 0,
       perView: 1,
-      animationDuration: 0,
+      animationDuration: 1100,
     });
     myLawsGlideSlider.mount();
   }
-
-  // слайдер Общественные дела»
-  // const myResultsCommonSlider = document.querySelector(
-  //   "#results-common-slider"
-  // );
-
-  // if (myResultsCommonSlider) {
-  //   let myCommonGlideSlider = new Glide(myResultsCommonSlider, {
-  //     type: "slider",
-  //     startAt: 0,
-  //     perView: 1,
-  //     animationDuration: 0,
-  //   });
-  //   myCommonGlideSlider.mount();
-  // }
 
   // слайдер «Благотворительность»
   const myResultsCharitySlider = document.querySelector(
