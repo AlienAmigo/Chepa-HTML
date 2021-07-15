@@ -151,7 +151,7 @@ ready(function () {
 
       el.addEventListener("click", (e) => {
         e.preventDefault();
-        window.scrollTo(0, targetCoordinates - 140);
+        window.scrollTo(0, targetCoordinates - 200);
       });
     });
   }
@@ -339,7 +339,42 @@ ready(function () {
     });
   }
 
-  //
+  // попап «Национальная идея»
+  const myViewFullNationalIdeaBtn = document.querySelector("#position-idea-full-text-btn");
+  const myViewFullNationalIdeaText = document.querySelector("#position-idea-full-text");
+  if (myViewFullNationalIdeaBtn && myViewFullNationalIdeaText) {
+    myViewFullNationalIdeaBtn.addEventListener('click', ev => {
+      let myNationalIdeaPopupInnerHTML = `<div class="position-idea__idea-popup-wrapper"><h2 class="page__title idea__title">Российская Национальная&nbsp;идея</h2>${myViewFullNationalIdeaText.innerHTML}</div>`;
+      popupLibrary.open(myNationalIdeaPopupInnerHTML);
+    });
+  }
+
+
+  // ПЛАН ДЕЙСТВИЙ
+  // попап Посмотреть документы
+  const myNotarialViewDocsBtn = document.querySelector(
+    "#plan-notarial-view-all"
+    );
+  const myNotarialPopupInnerHTML =
+    document.querySelector("#plan-notarial-tmp-popup-slider") &&
+    document.querySelector("#plan-notarial-tmp-popup-slider").innerHTML;
+  if (myNotarialViewDocsBtn && myNotarialPopupInnerHTML) {
+    myNotarialViewDocsBtn.addEventListener("click", (ev) => {
+      popupLibrary.open(myNotarialPopupInnerHTML);
+    });
+  }
+
+  // карточки проектов
+  const myProjectCards = document.querySelectorAll('.project-item');
+  const myProjectShowBtns = document.querySelectorAll('.project-item__more-btn');
+  if (myProjectCards && myProjectShowBtns) {
+    myProjectShowBtns.forEach(el => {
+      el.addEventListener('click', ev => {
+        let myProjectCard = ev.target.closest(`.project-item`);
+        popupLibrary.open(`<div class="project-item__popup-wrapper">${myProjectCard.innerHTML}</div>`);
+      });
+    });
+  }
 
   // слайдер на стр. «Результаты работы»
   // слайдер «Законотворчество»
@@ -352,20 +387,6 @@ ready(function () {
       animationDuration: 0,
     });
     myMainGlideSlider.mount();
-  }
-
-  // ПЛАН ДЕЙСТВИЙ
-  // попап Посмотреть документы
-  const myNotarialViewDocsBtn = document.querySelector(
-    "#plan-notarial-view-all"
-  );
-  const myNotarialPopupInnerHTML =
-    document.querySelector("#plan-notarial-tmp-popup-slider") &&
-    document.querySelector("#plan-notarial-tmp-popup-slider").innerHTML;
-  if (myNotarialViewDocsBtn && myNotarialPopupInnerHTML) {
-    myNotarialViewDocsBtn.addEventListener("click", (ev) => {
-      popupLibrary.open(myNotarialPopupInnerHTML);
-    });
   }
 
   // слайдер на стр. «Результаты работы»

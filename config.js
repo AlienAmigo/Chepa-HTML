@@ -21,6 +21,7 @@ let config = {
   // дополнительные файлы проекта
   addAssets: {
     'src/assets/PartyScenario.pdf' : 'assets/',
+    'src/assets/NationalIdeaRF.pdf' : 'assets/',
   }
 };
 

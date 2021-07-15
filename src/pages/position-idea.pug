@@ -21,8 +21,8 @@ block content
           li.position-idea__question Куда уходят наши корни?
           li.position-idea__question В&nbsp;чём цивилизационные особенности России?
           li.position-idea__question В&nbsp;какое будущее движется наш многонациональный народ?
-        a.position-idea__view-full-vers-link(href="#") Читать полную версию
-        a.position-idea__download-full-vers-link(href="#") скачть полную версию
+        button.position-idea__view-full-vers-link(id="position-idea-full-text-btn") Читать полную версию
+        a.position-idea__download-full-vers-link(href="/assets/NationalIdeaRF.pdf", target="_blank") Скачать полную версию
       .position-idea__column
         .position-idea__chepa-img-wrapper
           picture
@@ -33,6 +33,8 @@ block content
           .position-idea__text Без осознания своего прошлого, без&nbsp;ясного проекта своего будущего, мы&nbsp;станем лишь сырьём для чужих планов. Мы&nbsp;должны, наконец, чётко заявить сами себе&nbsp;— кто мы&nbsp;и&nbsp;во&nbsp;имя чего мы&nbsp;живём.
           .position-idea__text Именно об&nbsp;этом наше этно-историческое, социально-политическое исследование. Оно&nbsp;адресовано всем неравнодушным людям.
           .position-idea__text-sign С уважением, Алексей Чепа
+    .position-idea__full-text(id='position-idea-full-text')
+      include ../pug/blocks/position/idea.pug
     .position-idea__slogan-wrapper
       .position-idea__slogan Мы&nbsp;должны, наконец, чётко&nbsp;заявить сами себе&nbsp;— кто&nbsp;мы&nbsp;и&nbsp;во&nbsp;имя чего мы&nbsp;живём.
       button.position-idea__join-btn присоединиться к команде

@@ -13,13 +13,21 @@ block header
   +submenu(routes[myPageId].subPages, mySubPageTitle)(class="submenu--plan")
 
 block content
+  include ../pug/blocks/plan/project-data.pug
   .plan-projects
     .plan-projects__wrapper
       h1.page__title.plan-projects__title текущие проекты
       .plan-projects__items-wrapper
-        .project-item.project-item--list
-          img.project-item__pic(src="/img/project-item-01.png", alt="")
-          a.project-item__more-btn(href="#") Подробнее
+        - for(item in projectsData)
+          .project-item(data-project-id=`${item}`)
+            - for (i in projectsData[item].tags)
+              - if (i < 2)
+                .project-item__tag= projectsData[item].tags[i]
+            - for(i in projectsData[item].pic)
+              img.project-item__pic(src=`${projectsData[item].pic[i] ? projectsData[item].pic[i] : ''}`, alt=`${projectsData[item].title}`)
+            .project-item__title= projectsData[item].title
+            button.project-item__more-btn(data-project-id=`${item}`) Подробнее
+
         .project-item
           .project-item__tag благотворительность
           .project-item__tag экология

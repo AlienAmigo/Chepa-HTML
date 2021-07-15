@@ -63,6 +63,7 @@
     width: 323px;
     min-height: 74px;
     margin: 47px 0 23px 118px;
+    border: none;
     background-color: $orange-color;
     font-size: 16px;
     line-height: 24px;
@@ -70,6 +71,8 @@
     text-transform: uppercase;
     text-decoration: none;
     color: rgba(255, 255, 255, 0.87);
+    outline: 0;
+    cursor: pointer;
 
     &,
     &:visited {
@@ -202,5 +205,14 @@
     &:active {
       color: $main-color;
     }
+  }
+
+  &__full-text {
+    display: none;
+  }
+
+  &__idea-popup-wrapper {
+    max-width: 700px;
+    width: calc(100vw - 200px);
   }
 }
