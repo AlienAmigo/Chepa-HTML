@@ -8,9 +8,9 @@
 
   &__wrapper {
     display: flex;
+    flex-wrap: wrap;
     align-items: flex-start;
     justify-content: space-between;
-    flex-wrap: wrap;
     width: $container-lg;
     margin: 0 auto;
   }
@@ -66,9 +66,9 @@
 
     &::before {
       @include pseudo();
+      z-index: 2;
       top: -66px;
       left: 0;
-      z-index: 2;
       width: 100px;
       height: 10px;
       background-color: $text-color;

@@ -11,11 +11,12 @@
     display: none;
   }
 
+  /* stylelint-disable-next-line */
   &__number {
     display: flex;
     align-items: center;
-    justify-content: center;
     align-self: flex-end;
+    justify-content: center;
     width: 82px;
     height: 24px;
     margin-bottom: 10px;
@@ -37,7 +38,7 @@
     font-size: 13px;
     line-height: 18px;
     letter-spacing: 0.25px;
-    color: #78909C;
+    color: #78909c;
   }
 
   &__slogan {

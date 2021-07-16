@@ -56,8 +56,8 @@
 
   &__results-wrapper {
     display: flex;
-    justify-content: space-between;
     flex-wrap: wrap;
+    justify-content: space-between;
     position: relative;
     width: $container-lg;
     margin: 0 auto;
@@ -127,8 +127,8 @@
 
   &__join {
     @include polygonBackground($simpleRombusShape, $yellow-color);
-    min-height: unset;
     height: 868px;
+    min-height: unset;
     margin-bottom: 0;
   }
 

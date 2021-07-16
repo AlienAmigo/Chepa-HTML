@@ -58,14 +58,16 @@
 @mixin scroll-style($width: 7px, $scrollbar-color: #D1D1D1) {
   // стилизация скролла
   // Mozilla
-    scrollbar-color: rgba(0, 0, 0, 0.4) $scrollbar-color;
-    scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.4) $scrollbar-color;
+  scrollbar-width: thin;
   // Webkit
+  /* stylelint-disable-next-line */
   &::-webkit-scrollbar {
     width: $width;
     height: $width;
     background-color: $scrollbar-color;
   }
+  /* stylelint-disable-next-line */
   &::-webkit-scrollbar-thumb {
     border-radius: 3px;
     cursor: pointer;
@@ -108,11 +110,12 @@
 @mixin polygonBackground($polygon, $color, $zIndex: -1, $position: relative) {
   position: $position;
 
+  /* stylelint-disable-next-line */
   &::before {
     @include pseudo();
+    z-index: $zIndex;
     top: 0;
     left: 0;
-    z-index: $zIndex;
     width: 100%;
     height: 100%;
     background-color: $color;
@@ -124,6 +127,7 @@
 @mixin hover($delay: 0.25s) {
   transition: opacity $delay ease-in;
 
+  /* stylelint-disable-next-line plugin/selector-bem-pattern */
   &:hover {
     opacity: 0.65;
   }

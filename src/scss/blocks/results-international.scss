@@ -8,11 +8,11 @@
 
   &::before {
     @include pseudo();
+    z-index: -1;
     top: 250px;
     left: calc((#{$container-lg} - 100vw) / 2);
-    z-index: -1;
     width: 100vw;
-    height: 1455px;
+    height: calc(100% - 120px);
     background: $gray-light-color;
   }
 
@@ -39,14 +39,14 @@
 
   &__positions-list {
     display: flex;
-    flex-direction: column;
     flex-wrap: wrap;
+    flex-direction: column;
     align-items: flex-start;
     justify-content: flex-start;
     position: relative;
     list-style: none;
     gap: 76px 32px;
-    height: 1212px;
+    height: 1220px;
   }
 
   &__position {

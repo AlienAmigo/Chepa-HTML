@@ -5,11 +5,6 @@
   padding: 90px 88px 78px 76px;
   background-color: $white-color;
 
-  &--popup {
-    width: 430px;
-    padding: 0;
-  }
-
   &__popup-head {
     margin-bottom: 25px;
     font-weight: 600;
@@ -26,7 +21,7 @@
     line-height: 24px;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: #89CAFF;
+    color: #89caff;
   }
 
   &__title {
@@ -97,8 +92,8 @@
     display: flex;
     flex-direction: row;
     width: 233px;
-    padding: 25px 0 25px 48px;
     border: 2px solid $cyan-color;
+    padding: 25px 0 25px 48px;
     background-color: $white-color;
     font-weight: 500;
     font-family: $ff-montserrat;
@@ -108,6 +103,7 @@
     color: $cyan-color;
     cursor: pointer;
 
+    /* stylelint-disable-next-line */
     & > i {
       margin: 4px 0 0 18px;
     }
@@ -119,5 +115,10 @@
     font-size: 12px;
     line-height: 17px;
     color: #8a8a8acc;
+  }
+
+  &--popup {
+    width: 430px;
+    padding: 0;
   }
 }

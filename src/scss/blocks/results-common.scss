@@ -6,8 +6,8 @@
 
   &__wrapper {
     display: flex;
-    flex-direction: column;
     flex-wrap: wrap;
+    flex-direction: column;
     gap: $gap-lg;
     width: $container-lg;
     height: 1950px;
@@ -63,11 +63,10 @@
   }
 
   &__item-applicant {
-    margin-bottom: 18px;
+    margin-bottom: 24px;
     font-weight: 600;
     font-size: 16px;
     line-height: 22px;
-    margin-bottom: 24px;
   }
 
   &__item-point-label {

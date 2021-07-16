@@ -1,7 +1,7 @@
 .appeal {
   position: relative;
-  margin: 0 auto;
   width: $cols-10-lg;
+  margin: 0 auto;
   border-radius: 0 6px;
   padding: 144px 236px 67px;
   background-color: $white-color;
@@ -72,9 +72,10 @@
     max-width: 100%;
 
     .appeal {
+
       &__title {
-        margin: 0 0 1em;
         width: auto;
+        margin: 0 0 1em;
       }
 
       &__text {

@@ -20,8 +20,8 @@
 
   &__items-wrapper {
     display: flex;
-    justify-content: center;
     flex-wrap: wrap;
+    justify-content: center;
     gap: $gap-lg;
     width: $cols-12-lg;
     margin: 0 auto;

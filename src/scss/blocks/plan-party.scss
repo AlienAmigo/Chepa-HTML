@@ -8,9 +8,9 @@
 
   &::after {
     @include pseudo();
+    z-index: -1;
     bottom: -12px;
     right: -10px;
-    z-index: -1;
     width: 417px;
     height: 339px;
     background: url('../img/party-sr-flag.png') no-repeat center center;
@@ -34,7 +34,7 @@
     font-size: 24px;
     line-height: 24px;
     font-family: $ff-bebas-neue;
-    color: #9B9B9B;
+    color: #9b9b9b;
   }
 
   &__cot-title {
@@ -132,8 +132,8 @@
 
     &::before {
       @include pseudo();
-      left: -26px;
       top: 50%;
+      left: -26px;
       width: 6px;
       height: 6px;
       border-radius: 50%;
