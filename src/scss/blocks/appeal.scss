@@ -6,14 +6,31 @@
   padding: 144px 236px 67px;
   background-color: $white-color;
 
+  &__popup-visible-text-wrapper {
+    display: none;
+  }
+
   &__title {
     width: $cols-6-lg;
     margin-bottom: 12px;
     text-align: left;
   }
 
-  &__popup-visible-text-wrapper {
-    display: none;
+  &__list {
+    display: flex;
+    flex-direction: column;
+    padding-inline-start: 1em;
+    margin-block-start: 0;
+    margin-block-end: 0;
+  }
+
+  &__list-item {
+    width: $cols-6-lg;
+    margin: 0 0 1.7em 10px;
+    padding-left: 0.5em;
+    font-size: 14px;
+    line-height: 24px;
+    letter-spacing: 0.25px;
   }
 
   &__text {
@@ -25,6 +42,11 @@
 
     &:not(:last-of-type) {
       margin-bottom: 1.7em;
+    }
+
+    em {
+      font-style: normal;
+      font-weight: 600;
     }
   }
 
