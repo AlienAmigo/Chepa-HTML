@@ -55,10 +55,14 @@
 @import 'blocks/plan-project';
 @import 'blocks/plan-action';
 @import 'blocks/plan-party';
+@import 'blocks/plan-text';
 @import 'blocks/plan-notarial';
 
 // стр. Новость
 @import 'blocks/news';
+
+// стр. Партийный план (полностью)
+@import 'blocks/party-plan-full';
 
 // стр. Главная
 @import 'blocks/main-page';

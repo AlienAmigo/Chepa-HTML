@@ -129,6 +129,7 @@
     line-height: 38px;
     list-style: none;
     text-decoration: none;
+    cursor: pointer;
 
     &::before {
       @include pseudo();
@@ -173,5 +174,9 @@
     height: auto;
     object-fit: contain;
     object-position: center;
+  }
+
+  &__text-popup-wrapper {
+    width: 700px;
   }
 }

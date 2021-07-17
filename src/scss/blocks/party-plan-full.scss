@@ -1,0 +1,8 @@
+.party-plan-full {
+  &__wrapper {
+    width: $container-lg;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+  }
+}

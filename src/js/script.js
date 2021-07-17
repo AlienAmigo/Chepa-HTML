@@ -354,6 +354,22 @@ ready(function () {
   }
 
   // ПЛАН ДЕЙСТВИЙ
+  // попап с полным текстом плана
+  const showPartyPlanPopupBtns = document.querySelectorAll('[data-patry-plan-text-id*="-"]');
+  const partyPlanPopupTmp = document.querySelector('template#plan-party-tmp-full-text');
+  if (showPartyPlanPopupBtns && partyPlanPopupTmp) {
+    showPartyPlanPopupBtns.forEach(el => {
+      el.addEventListener('click', ev => {
+        ev.stopPropagation;
+        let textID = ev.target.getAttribute('data-patry-plan-text-id');
+        let textFragment = partyPlanPopupTmp.content.querySelector(`section[id=${textID}]`);
+        textFragment && popupLibrary.open(`<div class="plan-party__text-popup-wrapper">${textFragment.innerHTML}</div>`);
+        let popupWrapper = document.querySelector('.plan-party__text-popup-wrapper');
+        popupWrapper.offsetTop=0;
+      });
+    });
+  }
+
   // попап Посмотреть документы
   const myNotarialViewDocsBtn = document.querySelector(
     "#plan-notarial-view-all"

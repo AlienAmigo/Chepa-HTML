@@ -1,0 +1,22 @@
+
+extends ../pug/layout.pug
+
+block meta
+  - let myPageId = 'plan';
+  //- - let myPageTitle = Партийный план действий;
+  title= 'Партийный план действий';
+  meta(name='description', content='')
+
+block header
+
+
+block content
+  .party-plan-full__wrapper
+    //- small ПАРТИЙНЫЙ ПЛАН ДЕЙСТВИЙ
+    //- small Член Центрального совета Партии СПРАВЕДЛИВАЯ РОССИЯ
+    //- small Алексей Чепа
+    //- small 2021
+
+    //- h2 Содержание
+    h1.page__title.party-plan-full__title РАЗВИТИЕ РОССИЙСКОЙ ГОСУДАРСТВЕННОСТИ
+    include ../pug/blocks/plan/plan-text.pug
