@@ -60,9 +60,9 @@ ready(function () {
       if (someHTML) {
         this.popUp.querySelector(".popup-inner").innerHTML = someHTML;
       }
-
       this.popUp.style.display = "block";
       this.isActive = true;
+      this.popUp.querySelector(".popup-inner").scrollTop = 0;
     },
 
     // закрытие popup
@@ -364,8 +364,7 @@ ready(function () {
         let textID = ev.target.getAttribute('data-patry-plan-text-id');
         let textFragment = partyPlanPopupTmp.content.querySelector(`section[id=${textID}]`);
         textFragment && popupLibrary.open(`<div class="plan-party__text-popup-wrapper">${textFragment.innerHTML}</div>`);
-        let popupWrapper = document.querySelector('.plan-party__text-popup-wrapper');
-        popupWrapper.offsetTop=0;
+
       });
     });
   }
