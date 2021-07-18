@@ -53,13 +53,13 @@ html(class='page  no-js', lang='ru')
         block content
         - if (data23Laws[lawID].pic)
           img.law__pic(src=`${data23Laws[lawID].pic}`, alt=`Закон «${data23Laws[lawID].title}»`)
-        - if (data23Laws[lawID].problems)
-          h2.law__subhead Проблемы, которые призван решить новый закон:
-          +splitParagraphs(data23Laws[lawID].problems, 'law__text', 'law__text law__text--list')
         - if (data23Laws[lawID].idea)
           h2.law__subhead Суть нового закона:
           +splitParagraphs(data23Laws[lawID].idea, 'law__text', 'law__text law__text--list')
         - if (data23Laws[lawID].problems)
+          h2.law__subhead Проблемы, которые призван решить новый закон:
+          +splitParagraphs(data23Laws[lawID].problems, 'law__text', 'law__text law__text--list')
+        - if (data23Laws[lawID].positions)
           h2.law__subhead Основные положения нового закона:
           +splitParagraphs(data23Laws[lawID].positions, 'law__text', 'law__text law__text--list')
         block post-content

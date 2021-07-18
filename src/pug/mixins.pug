@@ -40,7 +40,7 @@ mixin splitParagraphs(str, cl, listCl)
   - let myParagraphs = str.split('\n')
   - for (p in myParagraphs)
     - let myStr = myParagraphs[p].trim()
-    - let myRegExp = /(^\d+\.)|(^[\-–—•])/
+    - let myRegExp = /(^(\d+\.)+\)?)|(^[\-–—•])|(^[a-zA-Zа-яА-Я][\.\)])/
     - let myNum = myStr.match(myRegExp)
     - if (myNum)
       p(class=listCl)

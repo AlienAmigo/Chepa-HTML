@@ -72,6 +72,15 @@
     padding-left: 66px;
   }
 
+  &__head {
+    margin: 3em 0 1.5em;
+    font-size: 18px;
+    line-height: 150%;
+    letter-spacing: 0.2px;
+    font-weight: 600;
+    text-decoration: underline;
+  }
+
   &__subhead {
     margin: 3em 0 1.5em;
     font-size: 14px;
@@ -98,6 +107,28 @@
         width: 23px;
         text-align: right;
       }
+    }
+  }
+
+  &__table {
+    width: 100%;
+    margin: 0 0 1.5em;
+      font-size: 14px;
+    line-height: 120%;
+    border-collapse: collapse;
+
+    th {
+      padding: 10px;
+      border: 1px solid $text-color;
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    td {
+      padding: 10px;
+      border: 1px solid $text-color;
+      font-size: 12px;
+      text-align: center;
     }
   }
 }

@@ -339,7 +339,6 @@ ready(function () {
         ".position-laws__popup-iframe"
       );
       const myLawTabs = document.querySelectorAll(".law__tab");
-      console.log(myLawTabs);
       if (myLawPopupIFrame && myLawTabs) {
         myLawTabs.forEach(el => {
           el.addEventListener('click', ev => {
@@ -359,7 +358,6 @@ ready(function () {
       item.addEventListener("click", (ev) => {
         let elem = ev.target;
         let lawId = elem.getAttribute("data-law-id");
-        console.log(lawId);
         showLawPopup(lawId);
       });
     });
