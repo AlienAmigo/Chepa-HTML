@@ -48,11 +48,11 @@ html(class='page  no-js', lang='ru')
         </svg>
         = data23Laws[lawID].slogan
       .law__wrapper
+      - if (data23Laws[lawID].pic)
+        img.law__pic(src=`${data23Laws[lawID].pic}`, alt=`Закон «${data23Laws[lawID].title}»`, loading="lazy")
         block pre-content
 
         block content
-        - if (data23Laws[lawID].pic)
-          img.law__pic(src=`${data23Laws[lawID].pic}`, alt=`Закон «${data23Laws[lawID].title}»`)
         - if (data23Laws[lawID].idea)
           h2.law__subhead Суть нового закона:
           +splitParagraphs(data23Laws[lawID].idea, 'law__text', 'law__text law__text--list')
