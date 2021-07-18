@@ -76,14 +76,14 @@ function compilePug() {
       })
     )
     .pipe(pug())
-    .pipe(
-      prettyHtml({
-        indent_size: 2,
-        indent_char: " ",
-        unformatted: ["code", "em", "strong", "span", "i", "b", "br"],
-        content_unformatted: [],
-      })
-    )
+    // .pipe(
+    //   prettyHtml({
+    //     indent_size: 2,
+    //     indent_char: " ",
+    //     unformatted: ["code", "em", "strong", "span", "i", "b", "br"],
+    //     content_unformatted: [],
+    //   })
+    // )
     .pipe(
       replace(/^(\s*)(<button.+?>)(.*)(<\/button>)/gm, "$1$2\n$1  $3\n$1$4")
     )

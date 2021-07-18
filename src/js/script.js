@@ -317,7 +317,7 @@ ready(function () {
 
   if (myLawCards && myViewLawBtns) {
     const showLawPopup = (id) => {
-      let LawPopupInnerHTML = `<div>${id}</div>`;
+      let LawPopupInnerHTML = `<div class="position-laws__popup-wrapper"><iframe src="/law-1.html"><iframe></div>`;
       popupLibrary.open(LawPopupInnerHTML);
     };
 

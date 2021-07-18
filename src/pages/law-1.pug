@@ -1,0 +1,41 @@
+include ../pug/data.pug
+include ../pug/mixins.pug
+
+doctype html
+html(class='page  no-js', lang='ru')
+
+  head
+    meta(charset='utf-8')
+    meta(http-equiv='X-UA-Compatible', content='IE=edge')
+    meta(name='viewport', content='width=device-width, initial-scale=1')
+    meta(name='format-detection', content='telephone=no')
+    meta(name='format-detection', content='date=no')
+    meta(name='format-detection', content='address=no')
+    meta(name='format-detection', content='email=no')
+    meta(content='notranslate', name='google')
+
+    block meta
+      meta(name='description', content='')
+      title= 'Алексей Чепа'
+
+    block head
+      link(rel='stylesheet', href='/css/style.css')
+      script.
+        document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
+
+  body.law
+    - const lawID = 0;
+    include ../pug/blocks/position/data-23laws.pug
+    main.law__main-wrapper
+      .law__concept-label Концепиция
+      h1.law-title= `Законa «${data23Laws[lawID].title}»`
+      .law__wrapper
+        .law__slogan= data23Laws[lawID].slogan
+        - if (data23Laws[lawID].pic)
+          img(src=`${data23Laws[lawID].pic}`, alt=`Закон «${data23Laws[lawID].title}»`)
+        - if (data23Laws[lawID].idea)
+          h2.law__idea-title
+          .law__idea= data23Laws[lawID].idea
+        - if (data23Laws[lawID].positions)
+          h2.law__positions-title
+          .law__positions= data23Laws[lawID].positions

@@ -1,6 +1,7 @@
 .law-card {
   display: flex;
   flex-direction: column;
+  position: relative;
   width: 343px;
   height: 490px;
   border-radius: 4px;
@@ -49,7 +50,10 @@
   }
 
   &__descr {
+    @include paragraph-text-overflow(8);
+
     flex: 1;
+    max-height: 176px;
     align-self: stretch;
     margin-bottom: 18px;
     font-size: 14px;
@@ -59,6 +63,9 @@
 
   &__read-more-btn {
     @include hover();
+    position: absolute;
+    bottom: 26px;
+    left: 25px;
     width: max-content;
     border: 0;
     background-color: $transparent-color;

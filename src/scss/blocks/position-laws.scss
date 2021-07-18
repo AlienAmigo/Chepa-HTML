@@ -5,7 +5,7 @@
   width: 100vw;
   min-height: 2000px;
   margin-bottom: -220px;
-  padding-bottom: 230px;
+  padding-bottom: 330px;
   background-color: $gray-light-color;
 
   &__title {
@@ -23,8 +23,26 @@
     margin: 0 auto;
   }
 
-
   &__show-more-btn {
     margin: 65px auto 0;
+  }
+
+  &__popup-wrapper {
+    width: 1000px;
+
+    & > iframe {
+      width: 100%;
+      height: calc(100vh - 250px);
+      border: 0;
+      outline: 0;
+
+      &::selection {
+
+      }
+
+      body {
+        @include scroll-style();
+      }
+    }
   }
 }
