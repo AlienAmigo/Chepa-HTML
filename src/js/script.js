@@ -105,7 +105,8 @@ ready(function () {
   if (mySubmenu) {
     // получение координаты Y меню относительно документа
     const extendSubmenu = () => {
-      let mySubmenuTopCoordinate = mySubmenu.getBoundingClientRect().y + pageYOffset;
+      let mySubmenuTopCoordinate =
+        mySubmenu.getBoundingClientRect().y + pageYOffset;
       if (window.pageYOffset >= mySubmenuTopCoordinate - 80) {
         mySubmenu.classList.add("submenu--pinned");
       } else {
@@ -115,7 +116,8 @@ ready(function () {
     window.addEventListener("scroll", extendSubmenu);
 
     const moveSubmenuAtTop = () => {
-      let mySubmenuTopCoordinate = mySubmenu.getBoundingClientRect().y + pageYOffset;
+      let mySubmenuTopCoordinate =
+        mySubmenu.getBoundingClientRect().y + pageYOffset;
       window.scrollTo(0, mySubmenuTopCoordinate - 78);
     };
 
@@ -317,14 +319,47 @@ ready(function () {
 
   if (myLawCards && myViewLawBtns) {
     const showLawPopup = (id) => {
-      let LawPopupInnerHTML = `<div class="position-laws__popup-wrapper"><iframe src="/law-1.html"><iframe></div>`;
+      const createTabs = (activeIndex) => {
+        let myStr = "";
+        for (let i = 0; i < 23; i++) {
+          myStr += `<button class="law__tab${
+            i == activeIndex ? " active" : ""
+          }" data-law-id=${i}>Закон ${i + 1}</button>`;
+        }
+        return `<div class="law__tabs">${myStr}</div>`;
+      };
+      let LawPopupInnerHTML = `<div class="position-laws__popup-wrapper">${createTabs(
+        id
+      )}<iframe class="position-laws__popup-iframe" src="/law-${
+        +id + 1
+      }.html"><iframe></div>`;
       popupLibrary.open(LawPopupInnerHTML);
+
+      const myLawPopupIFrame = document.querySelector(
+        ".position-laws__popup-iframe"
+      );
+      const myLawTabs = document.querySelectorAll(".law__tab");
+      console.log(myLawTabs);
+      if (myLawPopupIFrame && myLawTabs) {
+        myLawTabs.forEach(el => {
+          el.addEventListener('click', ev => {
+            if (!ev.target.classList.contains('active')) {
+              myLawPopupIFrame.src = `/law-${+ev.target.getAttribute('data-law-id') + 1}.html`;
+              myLawTabs.forEach(el => {
+                el.classList.remove('active');
+              });
+              ev.target.classList.add('active');
+            }
+          });
+        });
+      }
     };
 
     myViewLawBtns.forEach((item) => {
       item.addEventListener("click", (ev) => {
         let elem = ev.target;
         let lawId = elem.getAttribute("data-law-id");
+        console.log(lawId);
         showLawPopup(lawId);
       });
     });
@@ -355,16 +390,24 @@ ready(function () {
 
   // ПЛАН ДЕЙСТВИЙ
   // попап с полным текстом плана
-  const showPartyPlanPopupBtns = document.querySelectorAll('[data-patry-plan-text-id*="-"]');
-  const partyPlanPopupTmp = document.querySelector('template#plan-party-tmp-full-text');
+  const showPartyPlanPopupBtns = document.querySelectorAll(
+    '[data-patry-plan-text-id*="-"]'
+  );
+  const partyPlanPopupTmp = document.querySelector(
+    "template#plan-party-tmp-full-text"
+  );
   if (showPartyPlanPopupBtns && partyPlanPopupTmp) {
-    showPartyPlanPopupBtns.forEach(el => {
-      el.addEventListener('click', ev => {
+    showPartyPlanPopupBtns.forEach((el) => {
+      el.addEventListener("click", (ev) => {
         ev.stopPropagation;
-        let textID = ev.target.getAttribute('data-patry-plan-text-id');
-        let textFragment = partyPlanPopupTmp.content.querySelector(`section[id=${textID}]`);
-        textFragment && popupLibrary.open(`<div class="plan-party__text-popup-wrapper">${textFragment.innerHTML}</div>`);
-
+        let textID = ev.target.getAttribute("data-patry-plan-text-id");
+        let textFragment = partyPlanPopupTmp.content.querySelector(
+          `section[id=${textID}]`
+        );
+        textFragment &&
+          popupLibrary.open(
+            `<div class="plan-party__text-popup-wrapper">${textFragment.innerHTML}</div>`
+          );
       });
     });
   }

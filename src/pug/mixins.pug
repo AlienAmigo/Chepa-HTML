@@ -35,7 +35,21 @@ mixin message-form(formID="message-form")
     button.message-form__submit-btn(type="submit") Отправить #[i.i-form-submit-arrow.i-form-submit-arrow--dim]
     p.message-form__confidential-info Нажимая на&nbsp;кнопку, я&nbsp;принимаю условия передачи информации и&nbsp;политику конфеденциальности.
 
+//- парсинг строки на абзацы
+mixin splitParagraphs(str, cl, listCl)
+  - let myParagraphs = str.split('\n')
+  - for (p in myParagraphs)
+    - let myStr = myParagraphs[p].trim()
+    - let myRegExp = /(^\d+\.)|(^[\-–—•])/
+    - let myNum = myStr.match(myRegExp)
+    - if (myNum)
+      p(class=listCl)
+        span= myNum[0]
+        = myStr.replace(myNum[0], '').trim()
+    - else
+      p(class=cl)= myStr
 
+//- Popup
 mixin popup
   .popup
     .popup-body

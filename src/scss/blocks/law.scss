@@ -1,3 +1,103 @@
 .law {
-  
+  @include scroll-style();
+  padding-right: 30px;
+
+  &__concept-label {
+    margin-bottom: 27px;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: 0.25px;
+    color: $main-color;
+  }
+
+  &__title {
+  margin-bottom: 27px;
+    font-family: $ff-bebas-neue;
+    font-size: 60px;
+    line-height: 99.5%;
+    color: #131313;
+  }
+
+  &__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    width: 100%;
+    max-width: 1200px;
+    margin-bottom: 50px;
+  }
+
+  &__tab {
+    border: 1px solid $main-color;
+    border-radius: 30px;
+    padding: 4px 15px;
+    background-color: $white-color;
+    font-weight: 600;
+    font-size: 12px;
+    line-height: 20px;
+    text-align: center;
+    letter-spacing: 0.25px;
+
+    &:not(.active) {
+      @include hover();
+      cursor: pointer;
+    }
+
+    &.active {
+      background-color: $main-color;
+      color: $white-color;
+    }
+  }
+
+  &__slogan {
+    position: relative;
+    max-width: 450px;
+    margin-top: 50px;
+    padding-left: 42px;
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 114.5%;
+    text-transform: uppercase;
+    color: #111111;
+  }
+
+  &__slogan-bullets {
+    position: absolute;
+    top: 4px;
+    left: 0;
+  }
+
+  &__wrapper {
+    padding-left: 66px;
+  }
+
+  &__subhead {
+    margin: 3em 0 1.5em;
+    font-size: 14px;
+    line-height: 150%;
+    letter-spacing: 0.2px;
+    font-weight: 600;
+    text-decoration: underline;
+  }
+
+  &__text {
+    position: relative;
+    margin: 0 0 1.5em;
+    font-size: 14px;
+    line-height: 150%;
+    letter-spacing: 0.2px;
+
+    &--list {
+      padding-left: 30px;
+
+      span {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 23px;
+        text-align: right;
+      }
+    }
+  }
 }

@@ -28,21 +28,29 @@
   }
 
   &__popup-wrapper {
-    width: 1000px;
+    display: flex;
+    flex-direction: column;
+    width: calc(100vw - 250px);
+    height: calc(100vh - 250px);
 
     & > iframe {
-      width: 100%;
-      height: calc(100vh - 250px);
-      border: 0;
-      outline: 0;
+    }
+  }
 
-      &::selection {
+  &__popup-iframe {
+    flex: 1;
+    width: 100%;
+    border: 0;
+    padding-right: 10px;
+    background-color: $white-color;
+    outline: 0;
 
-      }
+    &::selection {
+      color: $transparent-color;
+    }
 
-      body {
-        @include scroll-style();
-      }
+    body {
+      @include scroll-style();
     }
   }
 }
