@@ -48,8 +48,8 @@ html(class='page  no-js', lang='ru')
         </svg>
         = data23Laws[lawID].slogan
       .law__wrapper
-      - if (data23Laws[lawID].pic)
-        img.law__pic(src=`${data23Laws[lawID].pic}`, alt=`Закон «${data23Laws[lawID].title}»`, loading="lazy")
+        - if (data23Laws[lawID].pic)
+          img.law__pic(src=`${data23Laws[lawID].pic}`, alt=`Закон «${data23Laws[lawID].title}»`, loading="lazy")
         block pre-content
 
         block content
