@@ -424,17 +424,16 @@ ready(function () {
   }
 
   // карточки проектов
-  const myProjectCards = document.querySelectorAll(".project-item");
+  const myProjectTmpCards = document.querySelectorAll("template.project-item__template");
   const myProjectShowBtns = document.querySelectorAll(
-    ".project-item__more-btn"
+    "button.project-item__more-btn"
   );
-  if (myProjectCards && myProjectShowBtns) {
+  if (myProjectTmpCards && myProjectShowBtns) {
     myProjectShowBtns.forEach((el) => {
       el.addEventListener("click", (ev) => {
-        let myProjectCard = ev.target.closest(`.project-item`);
-        popupLibrary.open(
-          `<div class="project-item__popup-wrapper">${myProjectCard.innerHTML}</div>`
-        );
+        let myProjectTmp = document.querySelector(`template[data-project-id="${ev.target.getAttribute('data-project-id')}"]`);
+        console.log(myProjectTmp);
+        popupLibrary.open(myProjectTmp.innerHTML);
       });
     });
   }

@@ -20,10 +20,9 @@
 
   &__items-wrapper {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+    flex-direction: column;
     gap: $gap-lg;
-    width: $cols-12-lg;
+    width: 100%;
     margin: 0 auto;
   }
 }

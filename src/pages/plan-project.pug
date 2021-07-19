@@ -20,23 +20,43 @@ block content
       .plan-projects__items-wrapper
         - for(item in projectsData)
           .project-item(data-project-id=`${item}`)
-            - for (i in projectsData[item].tags)
-              - if (i < 2)
-                .project-item__tag= projectsData[item].tags[i]
-            - for(i in projectsData[item].pic)
-              img.project-item__pic(src=`${projectsData[item].pic[i] ? projectsData[item].pic[i] : ''}`, alt=`${projectsData[item].title}`)
-            .project-item__title= projectsData[item].title
-            button.project-item__more-btn(data-project-id=`${item}`) Подробнее
+            picture.project-item__cover
+              img(src=`${projectsData[item].cover}`, alt=`${projectsData[item].title}`, loading="lazy")
+            .project-item__title-wrapper
+              .project-item__title-text-wrapper
+                - if (projectsData[item].date)
+                  .project-item__date= projectsData[item].date
+                .project-item__title= projectsData[item].title
+                - if (projectsData[item].subtitle)
+                  .project-item__subtitle= projectsData[item].subtitle
+              - if (projectsData[item].self)
+                button.project-item__more-btn(data-project-id=`${item}`) Подробнее
+              - else
+                a.project-item__more-btn(href=`${projectsData[item].link}`, target="_blank", data-project-id=`${item}`) Подробнее
 
-        .project-item
-          .project-item__tag благотворительность
-          .project-item__tag экология
-          img.project-item__pic(src="/img/project-item-02.png", alt="")
-          .project-item__title «Июньские праздники в&nbsp;гостях у&nbsp;северного народа»
-          a.project-item__more-btn(href="#") Подробнее
-        .project-item
-          .project-item__tag экология
-          .project-item__tag все жители города
-          img.project-item__pic(src="/img/project-item-03.png", alt="")
-          .project-item__title «Июньские праздники в&nbsp;гостях у&nbsp;северного народа»
-          a.project-item__more-btn(href="#") Подробнее
+block page-bottom
+  - for (item in projectsData)
+    - if (projectsData[item].self)
+      template(data-project-id=`${item}`)
+        .project
+          .project__wrapper
+            - if (projectsData[item].label)
+              .project__label= projectsData[item].label
+            .project__title= projectsData[item].title
+            - if (projectsData[item].date)
+              .project__date= projectsData[item].date
+            - if (projectsData[item].pic.length)
+              .project__pic-wrapper
+                - for(i in projectsData[item].pic)
+                  a.project__pic-link(href=`${projectsData[item].pic[i]}`, target="_blank")
+                    img(src=`${projectsData[item].pic[i]}`, alt=`${projectsData[item].title} ${i+1}`, loading="lazy")
+            - if (projectsData[item].text)
+              .project__text-wrapper
+                +splitParagraphs(projectsData[item].text, 'project__text',)
+            - if (projectsData[item].link)
+              .project__link Ссылка:&ensp;
+                a(href=`${projectsData[item].link}`, target="_blank")= projectsData[item].link
+
+          - if (projectsData[item].pic.length || projectsData[item].video.length)
+            .glide.project__slider(id=`plan-project-slider-${item}`)
+              
