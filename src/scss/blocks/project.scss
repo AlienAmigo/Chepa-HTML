@@ -1,13 +1,13 @@
 .project {
   display: flex;
   flex-direction: column;
-  width: $container-lg;
+  width: calc(100vw - 250px);
   height: max-content;
   max-height: calc(100vh - 200px);
 
   &__wrapper {
-    width: $cols-10-lg;
-    margin: 0 calc(#{$cols-1-lg} + #{$gap-lg});
+    width: calc(((100% - (#{$gap-lg} * (#{$cols-lg} - 1))) / #{$cols-lg} * 10 + (#{$gap-lg} * 9)));
+    margin: 0 calc((100% - #{$gap-lg} * 2) / 12);
   }
 
   &__label {
@@ -65,7 +65,7 @@
   }
 
   &__text-wrapper {
-    width: $cols-6-lg;
+    width: calc(100% / 10 * 6);
     margin: 60px 0 40px;
   }
 
