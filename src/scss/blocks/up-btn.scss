@@ -12,10 +12,38 @@
   cursor: pointer;
   visibility: hidden;
 
+  @-webkit-keyframes fadeInUpBtn {
+    from {
+      opacity: 0;
+      -webkit-transform: translate3d(0, 100%, 0);
+      transform: translate3d(0, 100%, 0);
+    }
+
+    to {
+      opacity: 0.35;
+      -webkit-transform: translate3d(0, 0, 0);
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes fadeInUpBtn {
+    from {
+      opacity: 0;
+      -webkit-transform: translate3d(0, 100%, 0);
+      transform: translate3d(0, 100%, 0);
+    }
+
+    to {
+      opacity: 0.35;
+      -webkit-transform: translate3d(0, 0, 0);
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
   &.active {
     display: flex;
     visibility: visible;
-    animation: fadeInUp 0.5s ease;
+    animation: fadeInUpBtn 0.5s ease;
     opacity: 0.35;
     transition: opacity 0.25s ease-in;
 
