@@ -52,11 +52,21 @@ block page-bottom
                     img(src=`${projectsData[item].pic[i]}`, alt=`${projectsData[item].title} ${i+1}`, loading="lazy")
             - if (projectsData[item].text)
               .project__text-wrapper
-                +splitParagraphs(projectsData[item].text, 'project__text',)
+                +splitParagraphs(projectsData[item].text, 'project__text', 'project__list')
             - if (projectsData[item].link)
               .project__link Ссылка:&ensp;
                 a(href=`${projectsData[item].link}`, target="_blank")= projectsData[item].link
 
-          - if (projectsData[item].pic.length || projectsData[item].video.length)
-            .glide.project__slider(id=`plan-project-slider-${item}`)
-              
+          - if (projectsData[item].video.length)
+            .project__video-wrapper
+              - for (i in projectsData[item].video)
+                .project__video-item
+                  - if (projectsData[item].video[i].match(/^https:\/\/(www.)?youtu.?be.?.+/))
+                    - let regexp = /(?<=\?v=)([a-zA-Z0-9_-]+)/i
+                    - let url = projectsData[item].video[i];
+                    - let match = url.match(regexp)[0]
+                    - console.log(match)
+                      +ytvideo(match, projectsData[item].cover)
+                  - else
+                      video(loop='loop', controls)
+                        source(src=`${projectsData[item].video[i]}`, type='video/webm')

@@ -67,6 +67,7 @@ ready(function () {
 
     // закрытие popup
     close() {
+      this.popUp.querySelector(".popup-inner").innerHTML = null;
       this.popUp.style.display = "none";
       this.isActive = false;
     },
@@ -434,6 +435,7 @@ ready(function () {
         let myProjectTmp = document.querySelector(`template[data-project-id="${ev.target.getAttribute('data-project-id')}"]`);
         console.log(myProjectTmp);
         popupLibrary.open(myProjectTmp.innerHTML);
+        findVideos();
       });
     });
   }

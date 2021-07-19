@@ -75,6 +75,22 @@
     letter-spacing: 0.25px;
   }
 
+  &__list {
+    position: relative;
+    padding-left: 30px;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: 0.25px;
+
+    & span {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 20px;
+      text-align: right;
+    }
+  }
+
   &__link {
     margin-bottom: 40px;
     font-weight: 600;
@@ -94,6 +110,28 @@
       &:active {
         color: $main-color;
       }
+    }
+  }
+
+  &__video-wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: $gap-lg;
+    margin: 0 calc((100% - #{$gap-lg} * 2) / 12);
+  }
+
+  &__video-item {
+    position: relative;
+    height: 0;
+    padding-bottom: 56.25%;
+
+    & video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      border: none;
     }
   }
 }
