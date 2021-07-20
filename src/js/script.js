@@ -310,7 +310,7 @@ ready(function () {
     });
   }
 
-  // Галерея
+  // Галлерея
   const myViewFullGaleryBtn = document.querySelector("#galery-view-more-btn");
   const myGaleryHiddenItems = document.querySelectorAll('.chepa-galery__prev-item--hidden');
 

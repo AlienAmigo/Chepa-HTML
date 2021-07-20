@@ -1,19 +1,41 @@
 .results-charity {
   display: flex;
-  gap: $gap-lg;
   width: $container-lg;
-  margin: 0 auto 85px;
-  background:
-    url('../img/common-circle-bg.svg') no-repeat left 378px top 86px,
-    url('../img/common-bg.svg') no-repeat left 287px top 86px;
+  margin: 0 auto;
+  min-height: 1280px;
 
   &__wrapper {
-    width: $cols-9-lg;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    margin-top: 80px;
   }
 
-  &__statistic-wrapper {
-    z-index: 5;
-    width: $cols-3-lg;
-    margin-top: 42px;
+  &__title {
+    margin-bottom: 17px;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 1.5em;
+    letter-spacing: 0.25px;
+    text-transform: uppercase;
+  }
+
+  &__text {
+    width: $cols-6-lg;
+    font-size: 16px;
+    line-height: 1.5em;
+    letter-spacing: 0.25px;
+  }
+
+  &__pic-wrapper {
+    display: flex;
+    gap: 145px;
+    margin-top: 75px;
+  }
+
+  &__pic {
+    display: flex;
+    align-items: start;
+    justify-content: center;
   }
 }
