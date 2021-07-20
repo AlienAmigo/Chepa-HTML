@@ -310,6 +310,19 @@ ready(function () {
     });
   }
 
+  // Галерея
+  const myViewFullGaleryBtn = document.querySelector("#galery-view-more-btn");
+  const myGaleryHiddenItems = document.querySelectorAll('.chepa-galery__prev-item--hidden');
+
+  if (myViewFullGaleryBtn && myGaleryHiddenItems) {
+    myViewFullGaleryBtn.addEventListener('click', ev => {
+      ev.target.style.display = "none",
+      myGaleryHiddenItems.forEach(el => {
+        el.classList.remove('chepa-galery__prev-item--hidden');
+      });
+    });
+  }
+
   // попап закона в разделе «23 закона Алексея Чепы»
   const myLawCards = document.querySelectorAll(".law-card");
   const myLawCardsHidden = document.querySelectorAll(".law-card--hidden");

@@ -13,14 +13,16 @@ block header
   +submenu(routes[myPageId].subPages, mySubPageTitle)(class="submenu--chepa")
 
 block content
+  - let galeryLength = 86;
   main.chepa-galery
     h1.page__title.chepa-galery__title Галлерея
     .chepa-galery__top-wrapper
-      .chepa-galery__top-left-block
-        picture
-          img.chepa-galery__top-left-block-img(src='/img/galery-main-01.jpg', alt='')
-        picture
-          img.chepa-galery__top-left-block-img(src='/img/galery-main-02.jpg', alt='')
-      .chepa-galery__top-right-block
-        picture
-          img.chepa-galery__top-right-block-img(src='/img/galery-main-03.jpg', alt='')
+      - for (let i = 1; i <= 12; i++)
+        a.chepa-galery__prev-item(href=`/img/galery/galery${i}.jpg`, target="_blank")
+          picture
+            img.chepa-galery__prev-img(data-pic-id=`"${i}"`, src=`/img/galery/galery${i}.jpg`, alt='', loading="lazy")
+      button.btn.btn--view-full.chepa-galery__view-full-btn(id="galery-view-more-btn") Загрузить ещё
+      - for (let i = 13; i <= galeryLength; i++)
+        a.chepa-galery__prev-item.chepa-galery__prev-item--hidden(href=`/img/galery/galery${i}.jpg`, target="_blank")
+          picture
+            img.chepa-galery__prev-img(data-pic-id=`"${i}"`, src=`/img/galery/galery${i}.jpg`, alt='', loading="lazy")
