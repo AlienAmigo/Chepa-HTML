@@ -1,7 +1,8 @@
 .footer {
   @include polygonBackground($footerShape, $party-color, -2);
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
+  justify-content: flex-end;
   width: 100%;
   min-height: 810px;
 
@@ -25,6 +26,9 @@
   }
 
   &__contacts-wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
     width: $cols-4-lg;
     margin: 235px $gap-lg 0 calc(#{$cols-1-lg} + #{$gap-lg});
   }
@@ -38,7 +42,7 @@
   }
 
   &__contacts-title {
-    margin: 20px 0 35px;
+    margin: 20px 0 48px;
     font-weight: 600;
     font-size: 32px;
     line-height: 1.25em;
@@ -62,17 +66,25 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-top: 65px;
     width: 60px;
     height: 60px;
+  }
+
+  &__contacts-address {
+    width: 250px;
+    font-size: 18px;
+    line-height: 28px;
+    letter-spacing: 0.3px;
+    color: $white-color;
   }
 
   &__contacts-phone {
     @include hover();
     display: flex;
-    margin-top: 65px;
+    margin: 60px 0 43px;
+    font-weight: 600;
     font-size: 39px;
-    line-height: 40px;
+    line-height: 1em;
     text-decoration: none;
 
     &,
@@ -85,7 +97,38 @@
     }
   }
 
-  &__messager-form-wrapper {
+  &__message-form-wrapper {
     margin-top: 15px;
+  }
+
+  &__message-form-title {
+    margin-bottom: 55px;
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 30px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  &__message-form-subtitle {
+    margin-bottom: 68px;
+    color: #62b8ff;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 24px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  &__copyright {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: $container-lg;
+    margin: 81px auto 42px;
+    color: $white-color;
+    font-size: 14px;
+    line-height: 17px;
+    text-align: center;
   }
 }

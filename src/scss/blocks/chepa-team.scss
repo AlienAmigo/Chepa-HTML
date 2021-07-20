@@ -3,15 +3,13 @@
   flex-direction: column;
 
   &__title {
-    margin: 90px auto 60px;
+    margin: 100px auto 60px;
   }
 
   &__wrapper {
     display: flex;
     flex-wrap: wrap;
     flex-direction: column;
-    align-items: space-between;
-    justify-content: flex-start;
     width: $cols-12-lg;
     height: 1700px;
     margin: 0 auto;

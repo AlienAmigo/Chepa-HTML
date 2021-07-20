@@ -3,16 +3,20 @@ footer.footer
     .footer__contacts-wrapper
       .footer__contacts-slogan всегда на связи
       .footer__contacts-title  Давайте обсудим ваш&nbsp;вопрос любым удобным способом
-      .footer__contacts-social-links-wrapper
-        a.footer__contacts-social-link(href='')
-          i.i-footer-viber.i-footer-viber--dim
-        a.footer__contacts-social-link(href='')
-          i.i-footer-telegram.i-footer-telegram--dim
-        a.footer__contacts-social-link(href='')
-          i.i-footer-whatsapp.i-footer-whatsapp--dim
+      .footer__contacts-address= `${contacts.address}`
       a.footer__contacts-phone(href=`${contacts.tel.link}`)= contacts.tel.title
+      .footer__contacts-social-links-wrapper
+        a.footer__contacts-social-link(href=`${contacts.telegram}`, target="_blank")
+          i.i-footer-telegram.i-footer-telegram--dim
+        a.footer__contacts-social-link(href=`${contacts.facebook}`, target="_blank")
+          i.i-footer-facebook.i-footer-facebook--dim
 
-    .footer__messager-form-wrapper
+
+    .footer__message-form-wrapper
       .message-form
-        .message-form__title оставьте сообщение
+        .footer__message-form-title У вас есть обращение?
+        .footer__message-form-subtitle оставьте сообщение
         +message-form()
+
+  .footer__copyright
+    small ©&thinsp;2021&nbsp;Партия «Справедливая Россия&nbsp;– За&nbsp;Правду. Все права защищены

@@ -1,5 +1,5 @@
 %svg-common {
-	background: url("../img/sprite-svg-6d9f3f5f.svg") no-repeat;
+	background: url("../img/sprite-svg-46e1020c.svg") no-repeat;
 }
 
 .i-accordion-close {
@@ -14,7 +14,7 @@
 
 .i-close-modal {
 	@extend %svg-common;
-	background-position: 30.075187969924812% 84.81848184818482%;
+	background-position: 45.11278195488722% 84.81848184818482%;
 }
 
 .i-close-modal--dim {
@@ -32,9 +32,19 @@
 	height: 8px;
 }
 
-.i-footer-telegram {
+.i-footer-facebook {
 	@extend %svg-common;
 	background-position: 65.15580736543909% 68.09338521400778%;
+}
+
+.i-footer-facebook--dim {
+	width: 60px;
+	height: 60px;
+}
+
+.i-footer-telegram {
+	@extend %svg-common;
+	background-position: 0 100%;
 }
 
 .i-footer-telegram--dim {
@@ -44,7 +54,7 @@
 
 .i-footer-viber {
 	@extend %svg-common;
-	background-position: 0 100%;
+	background-position: 16.997167138810198% 100%;
 }
 
 .i-footer-viber--dim {
@@ -54,7 +64,7 @@
 
 .i-footer-whatsapp {
 	@extend %svg-common;
-	background-position: 16.997167138810198% 100%;
+	background-position: 33.994334277620396% 100%;
 }
 
 .i-footer-whatsapp--dim {

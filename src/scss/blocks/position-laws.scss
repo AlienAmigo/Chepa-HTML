@@ -1,16 +1,15 @@
 .position-laws {
-  @include polygonBackground($simpleRectangleShape, $gray-light-color, -1);
+  @include polygonBackground($simpleRectangleShape, $gray-light-color);
   display: flex;
   flex-direction: column;
   width: 100vw;
   min-height: 2000px;
-  margin-bottom: -220px;
+  margin-bottom: 0;
   padding-bottom: 330px;
-  background-color: $gray-light-color;
 
   &__title {
     width: $container-lg;
-    margin: 195px auto 70px;
+    margin: 100px auto 70px;
     text-align: center;
   }
 

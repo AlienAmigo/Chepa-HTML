@@ -51,11 +51,9 @@
 
   &__descr {
     @include paragraph-text-overflow(8);
-
-    flex: 1;
     max-height: 176px;
     align-self: stretch;
-    margin-bottom: 18px;
+    margin-bottom: 10px;
     font-size: 14px;
     line-height: 22px;
     letter-spacing: 0.25px;
@@ -63,9 +61,6 @@
 
   &__read-more-btn {
     @include hover();
-    position: absolute;
-    bottom: 26px;
-    left: 25px;
     width: max-content;
     border: 0;
     background-color: $transparent-color;
