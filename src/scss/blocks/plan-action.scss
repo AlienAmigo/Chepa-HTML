@@ -35,6 +35,7 @@
 
   &__actions-cards-wrapper {
     display: flex;
+    flex-wrap: wrap;
     gap: $gap-lg;
     margin-top: 24px;
   }

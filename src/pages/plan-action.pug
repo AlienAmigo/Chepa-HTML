@@ -161,56 +161,72 @@ block content
               .calendar__day.calendar__day--empty
               .calendar__day.calendar__day--empty
 
+      include ../pug/blocks/plan/action-data.pug
       .plan-action__actions-cards-wrapper
-        .action-card
-          .action-card__pic-wrapper
-            img(src='/img/action-card-01.png', alt='')
-            .action-card__pic-bullets-wrapper
-              .action-card__pic-bullet.action-card__pic-bullet--active
-              .action-card__pic-bullet
-              .action-card__pic-bullet
-              .action-card__pic-bullet
-              .action-card__pic-bullet
-              .action-card__pic-bullet
-          .action-card__title Акция "Свеча памяти"
-          .action-card__date 22 июня 2021
-          a.action-card__more-btn(href="#") Подробнее
-        .action-card
-          .action-card__pic-wrapper
-            img(src='/img/action-card-02.png', alt='')
-            .action-card__pic-bullets-wrapper
-              .action-card__pic-bullet.action-card__pic-bullet--active
-              .action-card__pic-bullet
-              .action-card__pic-bullet
-              .action-card__pic-bullet
-              .action-card__pic-bullet
-              .action-card__pic-bullet
-          .action-card__title СЪЕЗД ПАРТИИ
-          .action-card__geopoint #[i.i-geopoint-marker.i-geopoint-marker--dim]"Крокус Экспо"
-          .action-card__date 26 июня 2021
-        .action-card
-          .action-card__pic-wrapper
-            img(src='/img/action-card-03.png', alt='')
-            .action-card__pic-bullets-wrapper
-              .action-card__pic-bullet.action-card__pic-bullet--active
-              .action-card__pic-bullet
-              .action-card__pic-bullet
-              .action-card__pic-bullet
-              .action-card__pic-bullet
-              .action-card__pic-bullet
-          .action-card__title Субботник “Чистые берега”
-          .action-card__date 15 августа 2021
-          a.action-card__more-btn(href="#") Подробнее
-        .action-card
-          .action-card__pic-wrapper
-            img(src='/img/action-card-04.png', alt='')
-            .action-card__pic-bullets-wrapper
-              .action-card__pic-bullet.action-card__pic-bullet--active
-              .action-card__pic-bullet
-              .action-card__pic-bullet
-              .action-card__pic-bullet
-              .action-card__pic-bullet
-              .action-card__pic-bullet
-          .action-card__title Круглый стол “Национальная идея”
-          .action-card__date 22 августа 2021
+        - for (item in actionData)
+          .action-card(data-action-id=`${item}`)
+            .action-card__pic-wrapper
+              - for (i in actionData[item].pic)
+                img.action-card__pic(src=`${actionData[item].pic[i]}`, alt=`${actionData[item].title}_${item+1}-${i+1}`, loading="lazy")
+            .action-card__title= actionData[item].title
+            - if (actionData[item].place)
+              .action-card__geopoint
+                i.i-geopoint-marker.i-geopoint-marker--dim
+                = actionData[item].place
+            .action-card__date= actionData[item].date
+            .action-card__descr-wrapper
+              +splitParagraphs(actionData[item].descr, 'action-card__descr')
+            button.action-card__more-btn(href="#") Подробнее
+
+        //- .action-card
+        //-   .action-card__pic-wrapper
+        //-     img(src='/img/action-card-01.png', alt='')
+        //-     .action-card__pic-bullets-wrapper
+        //-       .action-card__pic-bullet.action-card__pic-bullet--active
+        //-       .action-card__pic-bullet
+        //-       .action-card__pic-bullet
+        //-       .action-card__pic-bullet
+        //-       .action-card__pic-bullet
+        //-       .action-card__pic-bullet
+        //-   .action-card__title Акция "Свеча памяти"
+        //-   .action-card__date 22 июня 2021
+        //-   a.action-card__more-btn(href="#") Подробнее
+        //- .action-card
+        //-   .action-card__pic-wrapper
+        //-     img(src='/img/action-card-02.png', alt='')
+        //-     .action-card__pic-bullets-wrapper
+        //-       .action-card__pic-bullet.action-card__pic-bullet--active
+        //-       .action-card__pic-bullet
+        //-       .action-card__pic-bullet
+        //-       .action-card__pic-bullet
+        //-       .action-card__pic-bullet
+        //-       .action-card__pic-bullet
+        //-   .action-card__title СЪЕЗД ПАРТИИ
+        //-   .action-card__geopoint #[i.i-geopoint-marker.i-geopoint-marker--dim]"Крокус Экспо"
+        //-   .action-card__date 26 июня 2021
+        //- .action-card
+        //-   .action-card__pic-wrapper
+        //-     img(src='/img/action-card-03.png', alt='')
+        //-     .action-card__pic-bullets-wrapper
+        //-       .action-card__pic-bullet.action-card__pic-bullet--active
+        //-       .action-card__pic-bullet
+        //-       .action-card__pic-bullet
+        //-       .action-card__pic-bullet
+        //-       .action-card__pic-bullet
+        //-       .action-card__pic-bullet
+        //-   .action-card__title Субботник “Чистые берега”
+        //-   .action-card__date 15 августа 2021
+        //-   a.action-card__more-btn(href="#") Подробнее
+        //- .action-card
+        //-   .action-card__pic-wrapper
+        //-     img(src='/img/action-card-04.png', alt='')
+        //-     .action-card__pic-bullets-wrapper
+        //-       .action-card__pic-bullet.action-card__pic-bullet--active
+        //-       .action-card__pic-bullet
+        //-       .action-card__pic-bullet
+        //-       .action-card__pic-bullet
+        //-       .action-card__pic-bullet
+        //-       .action-card__pic-bullet
+        //-   .action-card__title Круглый стол “Национальная идея”
+        //-   .action-card__date 22 августа 2021
           //- a.action-card__more-btn(href="#") Подробнее
