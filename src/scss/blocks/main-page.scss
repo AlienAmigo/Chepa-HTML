@@ -45,9 +45,9 @@
 
   &__results {
     @include polygonBackground($mainResultsShape, $gray-light-color);
-    min-height: 1950px;
+    min-height: 2050px;
     margin-top: -455px;
-    margin-bottom: -370px;
+    margin-bottom: -300px;
 
     &::before {
       top: -160px;
@@ -144,7 +144,12 @@
   }
 
   &__23laws {
+    @include polygonBackground($simpleRectangleShape, $gray-light-color);
     margin-top: 200px;
+
+    &::before {
+      top: 180px;
+    }
   }
 
   &__23laws-title {

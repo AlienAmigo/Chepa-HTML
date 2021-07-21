@@ -1,9 +1,10 @@
 footer.footer
   .footer__wrapper
     .footer__contacts-wrapper
-      .footer__contacts-slogan всегда на связи
-      .footer__contacts-title  Давайте обсудим ваш&nbsp;вопрос любым удобным способом
+      .footer__contacts-slogan Общественная приемная депутата Государственной&nbsp;Думы Алексея&nbsp;Васильевича&nbsp;Чепы
+      .footer__contacts-title Давайте обсудим ваш&nbsp;проект любым удобным способом
       .footer__contacts-address= `${contacts.address}`
+      .footer__contacts-time= `${contacts.time }`
       a.footer__contacts-phone(href=`${contacts.tel.link}`)= contacts.tel.title
       .footer__contacts-social-links-wrapper
         a.footer__contacts-social-link(href=`${contacts.telegram}`, target="_blank")
