@@ -310,6 +310,16 @@ ready(function () {
     });
   }
 
+  // попап «Парадигма»
+  const myParadigmaViewAllBtn = document.querySelector('#paradigma-view-all-btn');
+  const myParadigmaText = document.querySelector('#paradigma-text');
+
+  if (myParadigmaText && myParadigmaViewAllBtn) {
+    myParadigmaViewAllBtn.addEventListener('click', ev => {
+      popupLibrary.open(`<div class="paradigma__popup-wrapper">${myParadigmaText.innerHTML}</div>`);
+    });
+  }
+
   // Галлерея
   const myViewFullGaleryBtn = document.querySelector("#galery-view-more-btn");
   const myGaleryHiddenItems = document.querySelectorAll('.chepa-galery__prev-item--hidden');

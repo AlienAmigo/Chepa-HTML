@@ -21,7 +21,7 @@
     line-height: 24px;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: #89caff;
+    color: $yellow-color;
   }
 
   &__title {
@@ -79,11 +79,20 @@
     }
 
     &:focus {
-      border-bottom: 1px solid $cyan-color;
+      border-bottom: 1px solid $yellow-color;
 
       &::placeholder {
         color: transparent;
       }
+    }
+
+    &--textarea {
+      @include scroll-style();
+      resize: none;
+      height: 60px;
+      min-height: 30px;
+      max-height: 60px;
+      overflow-y: auto;
     }
   }
 
@@ -91,17 +100,23 @@
     @include hover();
     display: flex;
     flex-direction: row;
-    width: 233px;
-    border: 2px solid $cyan-color;
-    padding: 25px 0 25px 48px;
-    background-color: $white-color;
+    min-width: 233px;
+    border: none;
+    border-radius: 6px;
+    padding: 25px 29px 25px;
+    background-color: $yellow-color;
     font-weight: 500;
     font-family: $ff-montserrat;
     font-size: 16px;
     line-height: 20px;
     letter-spacing: 0.25px;
-    color: $cyan-color;
+    color: $white-color;
     cursor: pointer;
+
+    &--footer {
+      justify-content: center;
+      text-align: center;
+    }
 
     /* stylelint-disable-next-line */
     & > i {

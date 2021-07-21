@@ -1,0 +1,71 @@
+.paradigma {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  margin-bottom: 340px;
+
+  &__wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    width: $cols-12-lg;
+    margin: 80px auto 0;
+  }
+
+  &__text-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin: 0 auto;
+  }
+
+  &__hidden-text-wrapper {
+    display: none;
+  }
+
+  &__title {
+    margin-bottom: 36px;
+    font-family: $ff-bebas-neue;
+    font-size: 40px;
+    line-height: 51px;
+    text-align: center;
+    color: $main-color;
+  }
+
+  &__text {
+    width: 615px;
+    margin: 0 auto 1em;
+    font-size: 14px;
+    line-height: 24px;
+    letter-spacing: 0.25px;
+  }
+
+  &__view-all-btn {
+    @include hover();
+    margin: 1em auto 0 calc((100% - 615px) / 2);
+    border: 0;
+    background-color: $transparent-color;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 30px;
+    text-decoration-line: underline;
+    color: $main-color;
+    cursor: pointer;
+  }
+
+  &__popup-wrapper {
+    width: 750px;
+
+    .paradigma {
+
+      &__text {
+        width: auto;
+        margin: 0 0 1em;
+      }
+
+      &__hidden-text-wrapper {
+        display: block;
+      }
+    }
+  }
+}

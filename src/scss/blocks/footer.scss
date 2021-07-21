@@ -4,8 +4,12 @@
   flex-direction: column;
   justify-content: flex-end;
   width: 100%;
-  min-height: 810px;
-  padding-top: 160px;
+  padding: 0 0 80px;
+
+  &::before {
+    top: 0;
+    height: calc(100%);
+  }
 
   &::after {
     @include pseudo();
@@ -13,9 +17,9 @@
     top: -200px;
     left: 0;
     width: 100%;
-    height: 430px;
+    height: 440px;
     background-color: $gray-light-color;
-    clip-path: polygon(0 210px, 100% 0, 100% 220px, 0 100%);
+    clip-path: $simpleRombusShape;
   }
 
   &__wrapper {
@@ -107,7 +111,8 @@
 
   &__message-form-wrapper {
     display: flex;
-    align-items: flex-end;
+    flex-direction: column;
+    justify-content: flex-end;
   }
 
   &__message-form-title {
@@ -121,7 +126,7 @@
 
   &__message-form-subtitle {
     margin-bottom: 68px;
-    color: #62b8ff;
+    color: $yellow-color;
     font-weight: 600;
     font-size: 14px;
     line-height: 24px;
@@ -132,9 +137,8 @@
   &__copyright {
     display: flex;
     align-items: center;
-    width: $container-lg;
-    margin: 36px auto 42px;
-    padding-left: calc(#{$cols-5-lg} + #{$gap-lg});
+    width: 100%;
+    margin: 53px 0 0;
     color: $white-color;
     font-size: 14px;
     line-height: 17px;
