@@ -469,7 +469,6 @@ ready(function () {
     myProjectShowBtns.forEach((el) => {
       el.addEventListener("click", (ev) => {
         let myProjectTmp = document.querySelector(`template[data-project-id="${ev.target.getAttribute('data-project-id')}"]`);
-        console.log(myProjectTmp);
         popupLibrary.open(myProjectTmp.innerHTML);
         findVideos();
       });
@@ -489,7 +488,6 @@ ready(function () {
     myMainGlideSlider.mount();
   }
 
-  // слайдер на стр. «Результаты работы»
   // слайдер «Законотворчество»
   const myResultsLawsSlider = document.querySelector("#results-laws-slider");
   if (myResultsLawsSlider) {
@@ -502,11 +500,5 @@ ready(function () {
     myLawsGlideSlider.mount();
   }
 
-  // слайдер «Благотворительность»
-  const myResultsCharitySlider = document.querySelector(
-    "#results-charity-slider"
-  );
-  if (myResultsCharitySlider) {
-  }
   //======= end of ready() function
 });
