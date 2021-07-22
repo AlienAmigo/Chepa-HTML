@@ -4,5 +4,6 @@
     flex-direction: column;
     width: $container-lg;
     margin: 0 auto 200px;
+    padding: 0 calc(#{$cols-1-lg} + #{$gap-lg});
   }
 }

@@ -28,13 +28,34 @@ block content
         .main-page__articles-wrapper
           h3.news__subtitle Cтатьи
           section.news__articles-wrapper
-            .news__article-item
-              img.news__article-pic(src="/img/news-article-01.png", alt="")
-              .news__article-title «СПРАВЕДЛИВАЯ РОССИЯ&nbsp;— ЗА&nbsp;ПРАВДУ» ЗАПУСКАЕТ В&nbsp;ТВЕРСКОЙ ОБЛАСТИ НОВЫЙ ПАРТИЙНЫЙ ПРОЕКТ
-            .news__article-item
-              img.news__article-pic(src="/img/news-article-02.png", alt="")
-              .news__article-title Три российские партии объединились накануне выборов
-            .news__article-item
-              img.news__article-pic(src="/img/news-article-03.png", alt="")
-              .news__article-title Базовые потребности всех граждан страны должны быть покрыты за&nbsp;счет государства
+            .news-article
+              img.news-article__pic(src="/img/news-article-01.png", alt="")
+              .news-article__title «СПРАВЕДЛИВАЯ РОССИЯ&nbsp;— ЗА&nbsp;ПРАВДУ» ЗАПУСКАЕТ В&nbsp;ТВЕРСКОЙ ОБЛАСТИ НОВЫЙ ПАРТИЙНЫЙ ПРОЕКТ
+            .news-article
+              img.news-article__pic(src="/img/news-article-02.png", alt="")
+              .news-article__title Три российские партии объединились накануне выборов
+            .news-article
+              img.news-article__pic(src="/img/news-article-03.png", alt="")
+              .news-article__title Базовые потребности всех граждан страны должны быть покрыты за&nbsp;счет государства
         button.news__load-more-btn Загрузить еще
+          include ../pug/blocks/news/news-data.pug
+          - for (item in newsData)
+            article.news-article
+              .news-article__pic-wrapper
+                - for (i in newsData[item].pic)
+                  a.news-article__pic-link(href=`${newsData[item].pic[i]}`, target="_blank")
+                    img.news-article__pic(src=`${newsData[item].pic[i]}`, alt=`${newsData[item].title}"_"${item+1}"-"${i+1}`)
+              .news-article__title= newsData[item].title
+              .news-article__text-wrapper
+                +splitParagraphs(newsData[item].title, 'news-article__text', 'news-article__list')
+              .news-article__video-wrapper
+                - for (i in newsData[item].video)
+                  .news-article__video-item
+                  - if (newsData[item].video[i].match(/^https:\/\/(www.)?youtu.?be.?.+/))
+                    - let regexp = /(?<=\?v=)([a-zA-Z0-9_-]+)/i
+                    - let url = newsData[item].video[i];
+                    - let match = url.match(regexp)[0]
+                      +ytvideo(match, newsData[item].cover)
+                  - else
+                      video(loop='loop', controls)
+                        source(src=`${newsData[item].video[i]}`, type='video/webm')
