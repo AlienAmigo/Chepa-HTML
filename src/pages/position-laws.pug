@@ -31,7 +31,7 @@ block content
           - if (i >= 9)
             .law-card.law-card--hidden(data-law-id=`${i}`)
               .law-card__number= `Закон ${i+1}`
-              .law-card__title= data23Laws[i].title
+              .law-card__title= data23Laws[i].title && `«${data23Laws[i].title}»`
               .law-card__slogan= data23Laws[i].slogan
               .law-card__descr(title=`${data23Laws[i].comment}`)= data23Laws[i].comment
               button.law-card__read-more-btn(data-law-id=`${i}`) Читать полностью
