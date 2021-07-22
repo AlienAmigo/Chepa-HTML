@@ -12,15 +12,20 @@
     overflow: hidden;
   }
 
+  &__pic-link {
+    pointer-events: none;
+    cursor: default;
+
+    &:not(:first-of-type) {
+      display: none;
+    }
+  }
+
   &__pic {
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: center;
-
-    &:not(:first-of-type) {
-      display: none;
-    }
   }
 
   &__pic-bullets-wrapper {
@@ -91,6 +96,72 @@
   }
 
   &__popup-wrapper {
+    display: flex;
+    flex-direction: column;
+    width: $container-lg;
+    padding: 0 calc(#{$cols-1-lg} + #{$gap-lg}) ;
 
+    .action-card {
+      &__title {
+        margin-bottom: 12px;
+        order: 0;
+        font-family: $ff-bebas-neue;
+        font-weight: bold;
+        font-size: 60px;
+        line-height: 1em;
+      }
+
+      &__pic-wrapper {
+        display: flex;
+        flex-wrap: wrap;
+        order: 2;
+        gap: 14px;
+        width: max-content;
+        max-width: calc(#{$cols-3-lg} * 3 + 28px);
+        height: max-content;
+      }
+
+      &__pic-link {
+        @include hover();
+        display: block;
+        width: $cols-3-lg;
+        height: 222px;
+        pointer-events: all;
+        cursor: pointer;
+
+        &:not(:first-of-type) {
+          display: block;
+        }
+      }
+
+      &__pic {
+        display: block;
+      }
+
+      &__geopoint-date-wrapper {
+        display: flex;
+        flex-direction: row-reverse;
+        align-self: flex-start;
+        margin-bottom: 30px;
+      }
+
+      &__date {
+        margin-right: 26px;
+        color: $main-color;
+      }
+
+      &__descr-wrapper {
+        order: 3;
+      }
+
+      &__descr {
+        display: block;
+        width: $cols-6-lg;
+      }
+
+      &__more-btn {
+        display: none;
+      }
+    }
   }
 }

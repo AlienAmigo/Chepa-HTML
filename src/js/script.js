@@ -447,6 +447,19 @@ ready(function () {
     });
   }
 
+  // карточки новостей
+  const myActionCards = document.querySelectorAll('.action-card');
+  const myActionCardsBtn = document.querySelectorAll('.action-card__more-btn');
+
+  if (myActionCards && myActionCardsBtn) {
+    myActionCardsBtn.forEach(el => {
+      el.addEventListener('click', ev => {
+        let selectedCard = document.querySelector(`.action-card[data-action-id="${ev.target.getAttribute('data-action-id')}"]`);
+        popupLibrary.open(`<div class="action-card__popup-wrapper">${selectedCard.innerHTML}</div>`);
+      });
+    });
+  }
+
   // карточки проектов
   const myProjectTmpCards = document.querySelectorAll("template.project-item__template");
   const myProjectShowBtns = document.querySelectorAll(
