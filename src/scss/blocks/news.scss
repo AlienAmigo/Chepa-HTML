@@ -47,6 +47,8 @@
 
   &__articles-wrapper {
     display: flex;
+    flex-wrap: wrap;
+    width: 100%;
     gap: $gap-lg;
   }
 

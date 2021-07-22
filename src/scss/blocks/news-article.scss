@@ -1,8 +1,22 @@
 .news-article {
-
+  @include hover();
   display: flex;
   flex-direction: column;
   width: $cols-4-lg;
+  cursor: pointer;
+
+  &__pic-wrapper {
+    height: 216px;
+  }
+
+  &__pic-link {
+    text-decoration: none;
+    pointer-events: none;
+
+    &:not(:first-of-type) {
+      display: none;
+    }
+  }
 
   &__pic {
     width: 100%;
@@ -16,5 +30,13 @@
     font-weight: 600;
     font-size: 18px;
     line-height: 25px;
+  }
+
+  &__text-wrapper {
+    display: none;
+  }
+
+  &__video-wrapper {
+    display: none;
   }
 }
