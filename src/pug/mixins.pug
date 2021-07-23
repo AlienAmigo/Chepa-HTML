@@ -49,7 +49,7 @@ mixin splitParagraphs(str, cl, listCl)
     - let myNum = myStr.match(myRegExp)
     - if (myNum)
       p(class=listCl)
-        span= myNum[0]
+        span= myNum[0].replace(/[\-–—]/,'—')
         = myStr.replace(myNum[0], '').trim()
     - else
       p(class=cl)= myStr

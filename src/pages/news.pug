@@ -24,7 +24,7 @@ block content
             .news__small-video-item
               +ytvideo('TarLgh5wKec')
               .news__video-caption Лидеры трех российских партий подписали манифест об объединении
-        button.news__load-more-btn Загрузить еще
+        button.news__load-more-btn(id="news-show-more-videos") Загрузить еще
         .main-page__articles-wrapper
           h3.news__subtitle Cтатьи
           section.news__articles-wrapper
@@ -38,7 +38,11 @@ block content
                         img.news-article__pic(src=`${newsData[item].pic[i]}`, alt=`${newsData[item].title}_${item+1}-${i+1}`)
                   .news-article__title= newsData[item].title
                   .news-article__text-wrapper
-                    +splitParagraphs(newsData[item].title, 'news-article__text', 'news-article__list')
+                    +splitParagraphs(newsData[item].text, 'news-article__text', 'news-article__list')
+                  - if (newsData[item].link)
+                    .news-article__link
+                      span Ссылка:&nbsp;
+                      a(href=newsData[item].link, target="_blank")= newsData[item].link
                   .news-article__video-wrapper
                     - for (i in newsData[item].video)
                       .news-article__video-item
@@ -51,7 +55,7 @@ block content
                           video(loop='loop', controls)
                             source(src=`${newsData[item].video[i]}`, type='video/webm')
               - if (item == 9)
-                button.news__load-more-btn Загрузить еще
+                button.news__load-more-btn(id="news-show-more-articles") Загрузить еще
               - if (item >= 9)
                 article.news-article.news-article--hidden(data-news-id=`${item}`)
                   .news-article__pic-wrapper
@@ -60,7 +64,11 @@ block content
                         img.news-article__pic(src=`${newsData[item].pic[i]}`, alt=`${newsData[item].title}_${item+1}-${i+1}`)
                   .news-article__title= newsData[item].title
                   .news-article__text-wrapper
-                    +splitParagraphs(newsData[item].title, 'news-article__text', 'news-article__list')
+                    +splitParagraphs(newsData[item].text, 'news-article__text', 'news-article__list')
+                  - if (newsData[item].link)
+                    .news-article__link
+                      span Ссылка:&nbsp;
+                      a(href=newsData[item].link, target="_blank")= newsData[item].link
                   .news-article__video-wrapper
                     - for (i in newsData[item].video)
                       .news-article__video-item

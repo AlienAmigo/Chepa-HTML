@@ -2,7 +2,7 @@ footer.footer
   .footer__wrapper
     .footer__contacts-wrapper
       .footer__contacts-slogan Общественная приемная депутата Государственной&nbsp;Думы Алексея&nbsp;Васильевича&nbsp;Чепы
-      .footer__contacts-title Давайте обсудим ваш&nbsp;проект любым удобным способом
+      .footer__contacts-title Давайте обсудим ваш&nbsp;вопросам
       .footer__contacts-address= `${contacts.address}`
       .footer__contacts-time= `${contacts.time }`
       a.footer__contacts-phone(href=`${contacts.tel.link}`)= contacts.tel.title
@@ -11,6 +11,8 @@ footer.footer
           i.i-footer-telegram.i-footer-telegram--dim
         a.footer__contacts-social-link(href=`${contacts.facebook}`, target="_blank")
           i.i-footer-facebook.i-footer-facebook--dim
+        a.footer__contacts-social-link(href=`${contacts.vk}`, target="_blank")
+          i.i-footer-vk.i-footer-vk--dim
 
 
     .footer__message-form-wrapper

@@ -311,25 +311,31 @@ ready(function () {
   }
 
   // попап «Парадигма»
-  const myParadigmaViewAllBtn = document.querySelector('#paradigma-view-all-btn');
-  const myParadigmaText = document.querySelector('#paradigma-text');
+  const myParadigmaViewAllBtn = document.querySelector(
+    "#paradigma-view-all-btn"
+  );
+  const myParadigmaText = document.querySelector("#paradigma-text");
 
   if (myParadigmaText && myParadigmaViewAllBtn) {
-    myParadigmaViewAllBtn.addEventListener('click', ev => {
-      popupLibrary.open(`<div class="paradigma__popup-wrapper">${myParadigmaText.innerHTML}</div>`);
+    myParadigmaViewAllBtn.addEventListener("click", (ev) => {
+      popupLibrary.open(
+        `<div class="paradigma__popup-wrapper">${myParadigmaText.innerHTML}</div>`
+      );
     });
   }
 
   // Галлерея
   const myViewFullGaleryBtn = document.querySelector("#galery-view-more-btn");
-  const myGaleryHiddenItems = document.querySelectorAll('.chepa-galery__prev-item--hidden');
+  const myGaleryHiddenItems = document.querySelectorAll(
+    ".chepa-galery__prev-item--hidden"
+  );
 
   if (myViewFullGaleryBtn && myGaleryHiddenItems) {
-    myViewFullGaleryBtn.addEventListener('click', ev => {
-      ev.target.style.display = "none",
-      myGaleryHiddenItems.forEach(el => {
-        el.classList.remove('chepa-galery__prev-item--hidden');
-      });
+    myViewFullGaleryBtn.addEventListener("click", (ev) => {
+      (ev.target.style.display = "none"),
+        myGaleryHiddenItems.forEach((el) => {
+          el.classList.remove("chepa-galery__prev-item--hidden");
+        });
     });
   }
 
@@ -364,14 +370,16 @@ ready(function () {
       );
       const myLawTabs = document.querySelectorAll(".law__tab");
       if (myLawPopupIFrame && myLawTabs) {
-        myLawTabs.forEach(el => {
-          el.addEventListener('click', ev => {
-            if (!ev.target.classList.contains('active')) {
-              myLawPopupIFrame.src = `/law-${+ev.target.getAttribute('data-law-id') + 1}.html`;
-              myLawTabs.forEach(el => {
-                el.classList.remove('active');
+        myLawTabs.forEach((el) => {
+          el.addEventListener("click", (ev) => {
+            if (!ev.target.classList.contains("active")) {
+              myLawPopupIFrame.src = `/law-${
+                +ev.target.getAttribute("data-law-id") + 1
+              }.html`;
+              myLawTabs.forEach((el) => {
+                el.classList.remove("active");
               });
-              ev.target.classList.add('active');
+              ev.target.classList.add("active");
             }
           });
         });
@@ -448,28 +456,66 @@ ready(function () {
   }
 
   // карточки новостей
-  const myActionCards = document.querySelectorAll('.action-card');
-  const myActionCardsBtn = document.querySelectorAll('.action-card__more-btn');
+  const myActionCards = document.querySelectorAll(".action-card");
+  const myActionCardsBtn = document.querySelectorAll(".action-card__more-btn");
 
   if (myActionCards && myActionCardsBtn) {
-    myActionCardsBtn.forEach(el => {
-      el.addEventListener('click', ev => {
-        let selectedCard = document.querySelector(`.action-card[data-action-id="${ev.target.getAttribute('data-action-id')}"]`);
-        popupLibrary.open(`<div class="action-card__popup-wrapper">${selectedCard.innerHTML}</div>`);
+    myActionCardsBtn.forEach((el) => {
+      el.addEventListener("click", (ev) => {
+        let selectedCard = document.querySelector(
+          `.action-card[data-action-id="${ev.target.getAttribute(
+            "data-action-id"
+          )}"]`
+        );
+        popupLibrary.open(
+          `<div class="action-card__popup-wrapper">${selectedCard.innerHTML}</div>`
+        );
       });
     });
   }
 
   // карточки проектов
-  const myProjectTmpCards = document.querySelectorAll("template.project-item__template");
+  const myProjectTmpCards = document.querySelectorAll(
+    "template.project-item__template"
+  );
   const myProjectShowBtns = document.querySelectorAll(
     "button.project-item__more-btn"
   );
   if (myProjectTmpCards && myProjectShowBtns) {
     myProjectShowBtns.forEach((el) => {
       el.addEventListener("click", (ev) => {
-        let myProjectTmp = document.querySelector(`template[data-project-id="${ev.target.getAttribute('data-project-id')}"]`);
+        let myProjectTmp = document.querySelector(
+          `template[data-project-id="${ev.target.getAttribute(
+            "data-project-id"
+          )}"]`
+        );
         popupLibrary.open(myProjectTmp.innerHTML);
+        findVideos();
+      });
+    });
+  }
+
+  // Новости
+  const myShowMoreNewsArticlesBtn = document.querySelector(
+    "#news-show-more-articles"
+  );
+  const myNewsArticles = document.querySelectorAll(".news-article");
+
+  if (myShowMoreNewsArticlesBtn && myNewsArticles) {
+    myShowMoreNewsArticlesBtn.addEventListener("click", (ev) => {
+      myNewsArticles.forEach((el) => {
+        el.classList.contains("news-article--hidden") &&
+          el.classList.remove("news-article--hidden");
+      });
+      ev.target.style.display = "none";
+    });
+
+    myNewsArticles.forEach(el => {
+      el.addEventListener("click", (ev) => {
+        let myActicleContent = el.innerHTML;
+        popupLibrary.open(
+          `<div class="news-article__popup-wrapper">${myActicleContent}</div>`
+        );
         findVideos();
       });
     });

@@ -1,5 +1,5 @@
 %svg-common {
-	background: url("../img/sprite-svg-a8685733.svg") no-repeat;
+	background: url("../img/sprite-svg-15f58c4c.svg") no-repeat;
 }
 
 .i-accordion-close {
@@ -14,7 +14,7 @@
 
 .i-close-modal {
 	@extend %svg-common;
-	background-position: 45.11278195488722% 84.81848184818482%;
+	background-position: 60.150375939849624% 84.81848184818482%;
 }
 
 .i-close-modal--dim {
@@ -62,9 +62,19 @@
 	height: 60px;
 }
 
-.i-footer-whatsapp {
+.i-footer-vk {
 	@extend %svg-common;
 	background-position: 33.994334277620396% 100%;
+}
+
+.i-footer-vk--dim {
+	width: 60px;
+	height: 60px;
+}
+
+.i-footer-whatsapp {
+	@extend %svg-common;
+	background-position: 50.991501416430594% 100%;
 }
 
 .i-footer-whatsapp--dim {
