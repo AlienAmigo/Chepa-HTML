@@ -29,9 +29,7 @@
     margin: 0 auto;
     padding: 0 96px;
     list-style: none;
-    transition:
-      width 1s ease-in,
-      border-radius 1.5s ease-in;
+    transition: width 1s ease-in, border-radius 1.5s ease-in;
   }
 
   &__item {
@@ -69,7 +67,6 @@
     }
 
     &.active {
-
       &::after {
         @include pseudo();
         bottom: 0;
@@ -85,7 +82,6 @@
     background-color: $gray-dark-color;
 
     .submenu {
-
       &__item {
         color: $white-color;
       }
@@ -107,6 +103,24 @@
           color: $main-color;
         }
       }
+    }
+  }
+}
+
+@media screen and (max-width: calc(#{$screen-lg} - 1px)) {
+
+  .submenu {
+    top: 71px;
+    width: $container-sm;
+
+    &__list {
+      max-width: $container-sm;
+      width: $container-sm;
+      gap: 0 30px;
+    }
+
+    &__item {
+      height: 50px;
     }
   }
 }

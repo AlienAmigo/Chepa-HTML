@@ -60,71 +60,124 @@
   &__link:active {
     color: $main-color;
   }
+
+  &__view-full-btn {
+    display: none;
+  }
+
+  &__md-submenu-wrapper {
+    display: flex;
+  }
+
+  &__md-submenu {
+    display: flex;
+    gap: 38px;
+  }
 }
 
 @media screen and (max-width: calc(#{$screen-lg} - 1px)) {
 
   .main-menu {
-    display: flex;
-    justify-content: center;
-    margin-top: 30px;
+    margin-top: 24px;
 
     &__list {
-      display: flex;
-      flex-wrap: wrap;
-      flex-direction: row;
-      align-self: stretch;
-      gap: 38px;
-      list-style: none;
+      position: relative;
+      gap: 32px;
     }
 
-    &__item {
-      display: inline-flex;
-      position: relative;
-      width: max-content;
-      height: 100%;
-      color: $white-color;
-      font-size: 18px;
-      line-height: 22px;
-      cursor: default;
+    &__view-full-btn {
+      display: flex;
+      padding-top: 10px;
+      background-color: $transparent-color;
+      border: 0;
+      cursor: pointer;
 
-      &::selection {
-        background-color: $transparent-color;
+      &:active {
+        svg {
+          path {
+            fill: $main-color;
+          }
+        }
+      }
+    }
+
+    &__md-submenu-wrapper {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: calc(#{$zIndexMenu} + 150);
+
+      &.active {
+        display: block;
+      }
+    }
+
+    &__md-submenu {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      position: absolute;
+      z-index: calc(#{$zIndexMenu} + 150);
+      top: 61px;
+      right: calc((100vw - #{$container-sm}) / 2 + 40px);
+      width: max-content;
+      height: max-content;
+      border-radius: 6px;
+      padding: 24px 40px 32px 32px;
+      background-color: $white-color;
+      box-shadow: 0 4px 12px rgb(0 0 0 / 10%);
+
+      &::before {
+        @include pseudo();
+        top: -11px;
+        left: 160px;
+        display: inline-block;
+        width: 0;
+        height: 0;
+        border-style: solid;
+        border-width: 0 14.5px 19px 14.5px;
+        border-color: transparent transparent #ffffff transparent;
       }
 
-      &:not(:first-of-type).active {
+      .main-menu {
+        &__item {
+          height: max-content;
 
-        &::before {
-          @include pseudo();
-          bottom: 0;
-          left: 0;
-          width: 100%;
-          height: 5px;
-          background-color: $main-color;
+          &::selection {
+            color: $text-color;
+          }
+
+          &.active {
+            color: $main-color;
+            line-height: 205%;
+
+            &::selection {
+              color: $main-color;
+            }
+
+            &::before {
+              display: none;
+            }
+          }
+        }
+
+        &__link {
+          @include hover();
+          line-height: 205%;
+          color: $text-color;
+
+          &::selection {
+            color: $text-color;
+          }
         }
       }
     }
 
     &__home-link {
-      display: inline-flex;
-      transform: translateY(-4px);
-    }
-
-    &__link,
-    &__link:visited {
-      width: max-content;
-      color: $white-color;
-      font-size: 18px;
-      line-height: 22px;
-      text-decoration: none;
-
-      &::selection {
-        background-color: $transparent-color;
-      }
-    }
-
-    &__link:active {
-      color: $main-color;
+      transform: translateY(-2px);
     }
   }
 }

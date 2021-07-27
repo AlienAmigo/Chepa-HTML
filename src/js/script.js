@@ -82,6 +82,29 @@ ready(function () {
 
   popupLibrary.init();
 
+  // кнопка подменю в планшетном режиме
+  const myMainMenuViewFullBtn = document.querySelector(
+    "#main-menu-submenu-show-btn"
+  );
+  const myMainMenuSubmenuWrapper = document.querySelector(
+    ".main-menu__md-submenu-wrapper"
+  );
+  const myMainMenuSubmenu = document.querySelector(".main-menu__md-submenu");
+
+  if (myMainMenuViewFullBtn &&
+    myMainMenuSubmenuWrapper &&
+    myMainMenuSubmenu) {
+      myMainMenuSubmenu.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+      });
+      myMainMenuSubmenuWrapper.addEventListener('click', (ev) => {
+        ev.target.classList.toggle('active');
+      });
+      myMainMenuViewFullBtn.addEventListener("click", () => {
+        myMainMenuSubmenuWrapper.classList.toggle('active');
+      });
+    }
+
   // кнопка «Присоединиться» в главном меню
   // и кнопки «Присовединиться к команде»
   function joinBtnPopup() {
@@ -103,12 +126,16 @@ ready(function () {
 
   // поведение меню второго уровня
   const mySubmenu = document.querySelector(".submenu");
-  if (mySubmenu) {
-    // получение координаты Y меню относительно документа
+  const myHeader = document.querySelector('.header');
+
+  if (mySubmenu && myHeader) {
     const extendSubmenu = () => {
+      let myHeaderHeight = myHeader.offsetHeight;
+      console.log(myHeaderHeight);
+      // получение координаты Y меню относительно документа
       let mySubmenuTopCoordinate =
         mySubmenu.getBoundingClientRect().y + pageYOffset;
-      if (window.pageYOffset >= mySubmenuTopCoordinate - 80) {
+      if (window.pageYOffset >= mySubmenuTopCoordinate - myHeader.offsetHeight) {
         mySubmenu.classList.add("submenu--pinned");
       } else {
         mySubmenu.classList.remove("submenu--pinned");
@@ -119,7 +146,7 @@ ready(function () {
     const moveSubmenuAtTop = () => {
       let mySubmenuTopCoordinate =
         mySubmenu.getBoundingClientRect().y + pageYOffset;
-      window.scrollTo(0, mySubmenuTopCoordinate - 78);
+      window.scrollTo(0, mySubmenuTopCoordinate - myHeader.offsetHeight );
     };
 
     if (
@@ -510,7 +537,7 @@ ready(function () {
       ev.target.style.display = "none";
     });
 
-    myNewsArticles.forEach(el => {
+    myNewsArticles.forEach((el) => {
       el.addEventListener("click", (ev) => {
         let myActicleContent = el.innerHTML;
         popupLibrary.open(
