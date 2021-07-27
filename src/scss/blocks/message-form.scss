@@ -137,3 +137,67 @@
     padding: 0;
   }
 }
+
+@media screen and (max-width: calc(#{$container-lg} - 1px)) {
+  .message-form {
+    width: 362px;
+    padding: 60px 40px 65px;
+
+    &__popup-head {
+      margin-bottom: 25px;
+      font-weight: 600;
+      font-size: 24px;
+      line-height: 30px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    &__popup-subhead {
+      font-weight: 600;
+      margin-bottom: 41px;
+      font-size: 14px;
+      line-height: 24px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: $yellow-color;
+    }
+
+    &__input-wrapper {
+      margin-bottom: 35px;
+
+      &:last-of-type {
+        margin-bottom: 72px;
+      }
+    }
+
+    &__submit-btn {
+      min-width: 233px;
+      border: none;
+      border-radius: 6px;
+      padding: 25px 29px 25px;
+      background-color: $yellow-color;
+      font-weight: 500;
+      font-family: $ff-montserrat;
+      font-size: 16px;
+      line-height: 20px;
+      letter-spacing: 0.25px;
+      color: $white-color;
+      cursor: pointer;
+
+      &--footer {
+        justify-content: center;
+        text-align: center;
+      }
+
+      /* stylelint-disable-next-line */
+      & > i {
+        margin: 4px 0 0 18px;
+      }
+    }
+
+    &--popup {
+      width: 430px;
+      padding: 0;
+    }
+  }
+}

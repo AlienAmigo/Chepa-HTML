@@ -26,7 +26,7 @@ $list-item-indent:    2.5em;
 // 3. Сетка
 
 // Containers
-$container-xs:           480px;
+$container-xs:           360px;
 $container-sm:           768px;
 $container-lg:        1280px;
 
@@ -36,6 +36,7 @@ $screen-sm:           768px;
 $screen-lg:           1280px;
 
 // Columns
+// LG
 $cols-lg: 12;
 $gap-lg: 32px;
 $cols-1-lg: calc((#{$container-lg} - (#{$gap-lg} * (#{$cols-lg} - 1))) / #{$cols-lg});
@@ -51,19 +52,23 @@ $cols-10-lg: calc(((#{$container-lg} - (#{$gap-lg} * (#{$cols-lg} - 1))) / #{$co
 $cols-11-lg: calc(((#{$container-lg} - (#{$gap-lg} * (#{$cols-lg} - 1))) / #{$cols-lg} * 11 + (#{$gap-lg} * 10)));
 $cols-12-lg: #{$container-lg};
 
+// SM
 $cols-sm: 6;
+$padding-sm: 32px;
 $gap-sm: 30px;
-$cols-1-sm: calc((#{$container-sm} - (#{$gap-sm} * (#{$cols-sm} - 1))) / #{$cols-sm});
-$cols-2-sm: calc((#{$container-sm} - (#{$gap-sm} * (#{$cols-sm} - 1))) / #{$cols-sm} * 2 + #{$gap-sm});
-$cols-3-sm: calc(((#{$container-sm} - (#{$gap-sm} * (#{$cols-sm} - 1))) / #{$cols-sm}) * 3 + (#{$gap-sm} * 2));
-$cols-4-sm: calc(((#{$container-sm} - (#{$gap-sm} * (#{$cols-sm} - 1))) / #{$cols-sm}) * 4 + (#{$gap-sm} * 3));
-$cols-5-sm: calc(((#{$container-sm} - (#{$gap-sm} * (#{$cols-sm} - 1))) / #{$cols-sm}) * 5 + (#{$gap-sm} * 4));
-$cols-6-sm: calc(((#{$container-sm} - (#{$gap-sm} * (#{$cols-sm} - 1))) / #{$cols-sm}) * 6 + (#{$gap-sm} * 5));
+$cols-1-sm: calc((#{$container-sm} - (#{$gap-sm} * (#{$cols-sm} - 1)) - (#{$padding-sm} * 2)) / #{$cols-sm});
+$cols-2-sm: calc((#{$container-sm} - (#{$gap-sm} * (#{$cols-sm} - 1)) - (#{$padding-sm} * 2)) / #{$cols-sm} * 2 + #{$gap-sm});
+$cols-3-sm: calc(((#{$container-sm} - (#{$gap-sm} * (#{$cols-sm} - 1)) - (#{$padding-sm} * 2)) / #{$cols-sm}) * 3 + (#{$gap-sm} * 2));
+$cols-4-sm: calc(((#{$container-sm} - (#{$gap-sm} * (#{$cols-sm} - 1)) - (#{$padding-sm} * 2)) / #{$cols-sm}) * 4 + (#{$gap-sm} * 3));
+$cols-5-sm: calc(((#{$container-sm} - (#{$gap-sm} * (#{$cols-sm} - 1)) - (#{$padding-sm} * 2)) / #{$cols-sm}) * 5 + (#{$gap-sm} * 4));
+$cols-6-sm: calc(((#{$container-sm} - (#{$gap-sm} * (#{$cols-sm} - 1)) - (#{$padding-sm} * 2)) / #{$cols-sm}) * 6 + (#{$gap-sm} * 5));
 
+// XS
 $cols-xs: 2;
 $gap-xs: 30px;
-$cols-1-xs: calc((#{$container-xs} - (#{$gap-xs} * (#{$cols-xs} - 1))) / #{$cols-xs});
-$cols-2-xs: calc((#{$container-xs} - (#{$gap-xs} * (#{$cols-xs} - 1))) / #{$cols-xs} * 2 + #{$gap-xs});
+$padding-xs: 15px;
+$cols-1-xs: calc((#{$container-xs} - (#{$gap-xs} * (#{$cols-xs} - 1)) - (#{$padding-xs} * 2)) / #{$cols-xs});
+$cols-2-xs: calc((#{$container-xs} - (#{$gap-xs} * (#{$cols-xs} - 1)) - (#{$padding-xs} * 2)) / #{$cols-xs} * 2 + #{$gap-xs});
 
 
 // 4. z-index
@@ -73,10 +78,20 @@ $zIndexMenu: 100;
 
 // 5. фоновые фигуры блоков
 $simpleRectangleShape: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+
 $simpleRombusShape: polygon(0 210px, 100% 0, 100% calc(100% - 210px), 0 100%);
+$simpleRombusShapeSM: polygon(0 140px, 100% 0, 100% calc(100% - 140px), 0 100%);
+$simpleRombusShapeXS: polygon(0 70px, 100% 0, 100% calc(100% - 70px), 0 100%);
+
 $footerShape: polygon(0 210px, 100% 0, 100% 100%, 0 100%);
+$footerShapeSM: polygon(0 140px, 100% 0, 100% 100%, 0 100%);
+$footerShapeXS: polygon(0 70px, 100% 0, 100% 100%, 0 100%);
+
 $bioShape: polygon(0 0, 100% 0, 100% calc(100% - 210px), 0 100%);
+
 $mainBioShape: polygon(0 210px, 100% 0, 100% 2210px, 0 2420px);
+
 $mainResultsShape: polygon(0 210px, 100% 0, 100% calc(100% - 210px), 0 100%);
+
 $positionIdeaShape: polygon(0 210px, 100% 0, 100% 840px, 0 1050px);
 $newsShape: polygon(0 0, 100% 0, 100% calc(100% - 210px), 0 100%);

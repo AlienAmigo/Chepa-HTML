@@ -8,7 +8,7 @@
 
   &::before {
     top: 0;
-    height: calc(100%);
+    height: 100%;
   }
 
   &::after {
@@ -143,5 +143,136 @@
     font-size: 14px;
     line-height: 17px;
     text-align: left;
+  }
+}
+
+@media screen and (max-width: calc(#{$screen-lg} - 1px)) {
+  .footer {
+    @include polygonBackground($footerShapeSM, $party-color, -2);
+    width: 100vw;
+    padding: 0 0 80px;
+
+    &::after {
+      top: -140px;
+      height: 280px;
+      clip-path: $simpleRombusShapeSM;
+    }
+
+    &__wrapper {
+      justify-content: space-between;
+      width: $container-sm;
+      padding: 0 $padding-sm;
+    }
+
+    &__contacts-wrapper {
+      width: $cols-3-sm;
+      margin: 0;
+      padding: 0 10px;
+    }
+
+    &__contacts-slogan {
+      width: 100%;
+      font-size: 16px;
+      line-height: 30px;
+    }
+
+    &__contacts-title {
+      width: 290px;
+      margin: 30px 0 20px;
+      font-size: 30px;
+      line-height: 45px;
+    }
+
+    &__contacts-address {
+      font-size: 16px;
+      line-height: 2em;
+    }
+
+    &__contacts-time {
+      font-size: 16px;
+      line-height: 2em;
+    }
+
+    &__contacts-phone {
+      @include hover();
+      margin: 30px 0 26px;
+      font-weight: 300;
+      font-size: 39px;
+      line-height: 1em;
+    }
+
+    &__message-form-wrapper {
+      align-items: flex-end;
+    }
+
+    &__message-form-title {
+      margin-bottom: 30px;
+    }
+
+    &__message-form-subtitle {
+      margin-bottom: 45px;
+
+    }
+
+    &__copyright {
+      width: 362px;
+    }
+  }
+}
+
+@media screen and (max-width: calc(#{$screen-sm} - 1px)) {
+  .footer {
+    @include polygonBackground($footerShapeXS, $party-color, -2);
+    padding: 0 0 30px;
+
+    &::after {
+      top: -70px;
+      height: 140px;
+      clip-path: $simpleRombusShapeXS;
+    }
+
+    &__wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-end;
+      width: $container-xs;
+      padding: 0 $padding-xs;
+    }
+
+    &__contacts-wrapper {
+      width: $cols-2-xs;
+      margin: 0;
+      padding: 132px 0 0;
+    }
+
+    &__contacts-social-links-wrapper {
+      margin-bottom: 70px;
+    }
+
+    &__contacts-social-link {
+      @include hover();
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 60px;
+      height: 60px;
+    }
+
+    &__message-form-wrapper {
+      align-items: flex-end;
+    }
+
+    &__message-form-title {
+      margin-bottom: 30px;
+    }
+
+    &__message-form-subtitle {
+      margin-bottom: 45px;
+    }
+
+    &__copyright {
+      width: 362px;
+    }
   }
 }
