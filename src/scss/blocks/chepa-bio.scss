@@ -108,3 +108,100 @@
     }
   }
 }
+
+@media screen and (max-width: calc(#{$screen-lg} - 1px)) {
+  .chepa-bio {
+    @include polygonBackground($bioShapeSM, $yellow-color);
+    min-height: 3900px;
+    margin-bottom: -10px;
+
+    &__wrapper {
+      display: flex;
+      flex-direction: column;
+      flex-wrap: nowrap;
+      align-items: flex-start;
+      justify-content: flex-start;
+      width: $cols-4-sm;
+      margin: 0 auto;
+      padding: 0;
+    }
+
+    &__title {
+      display: flex;
+      width: $cols-4-sm;
+      margin: 75px auto 32px;
+      padding-left: 0;
+    }
+
+    &__left-column {
+      padding-left: 0;
+      width: 100%;
+    }
+
+    &__right-column {
+      padding-left: 0;
+      width: 100%;
+    }
+
+    &__subtitle {
+      margin: 72px 0 36px;
+      font-weight: 600;
+      font-size: 30px;
+      line-height: 40px;
+      letter-spacing: -0.01em;
+    }
+
+    &__quotes {
+      position: relative;
+      margin: 138px 0 30px;
+      font-weight: 600;
+      font-size: 30px;
+      line-height: 40px;
+      letter-spacing: -0.01em;
+
+      &::before {
+        @include pseudo();
+        z-index: 2;
+        top: -66px;
+        left: 0;
+        width: 100px;
+        height: 10px;
+        background-color: $text-color;
+      }
+    }
+
+    &__img-wrapper {
+      margin-bottom: 0px;
+    }
+
+    &__img {
+
+      img {
+        width: $cols-4-sm;
+        height: auto;
+        margin-bottom: 68px;
+        border-radius: 6px;
+        object-fit: cover;
+        object-position: center;
+        overflow: hidden;
+      }
+    }
+
+    &__bottom-row {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      gap: 0;
+
+      img {
+        width: $cols-4-sm;
+        height: auto;
+        margin-bottom: 68px;
+        border-radius: 6px;
+        object-fit: cover;
+        object-position: center;
+        overflow: hidden;
+      }
+    }
+  }
+}

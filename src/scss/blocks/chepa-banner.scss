@@ -37,3 +37,37 @@
     list-style: none;
   }
 }
+
+@media screen and (max-width: calc(#{$screen-lg} - 1px)) {
+  .chepa-banner {
+    height: 570px;
+    background: url('../img/chepa-banner.jpg') no-repeat center top / cover;
+
+    &__wrapper {
+      width: $container-sm;
+      margin: 0 auto;
+      padding: 0 $padding-sm;
+    }
+
+    &__title {
+      top: 50px;
+      right: $padding-sm;
+      width: 220px;
+      font-size: 72px;
+      text-align: right;
+    }
+
+    &__appointment-list {
+      position: absolute;
+      top: 50px;
+      left: $padding-sm;
+      width: 220px;
+    }
+
+    &__appointment {
+      margin-bottom: 22px;
+      font-size: 13px;
+      line-height: 1.4em;
+    }
+  }
+}

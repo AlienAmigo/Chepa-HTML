@@ -220,6 +220,7 @@
     &__item {
       @include hover();
       height: max-content;
+      max-width: calc(100% - 80px);
       margin-left: calc((100vw - #{$container-xs}) / 2);
 
       &:not(:first-of-type).active {
@@ -235,7 +236,6 @@
 
     &__md-submenu-wrapper {
       display: block;
-      // flex: 1;
       position: relative;
       z-index: 1;
       top: unset;

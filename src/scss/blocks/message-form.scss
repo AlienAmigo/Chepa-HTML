@@ -138,7 +138,7 @@
   }
 }
 
-@media screen and (max-width: calc(#{$container-lg} - 1px)) {
+@media screen and (max-width: calc(#{$screen-lg} - 1px)) {
   .message-form {
     width: 362px;
     padding: 60px 40px 65px;

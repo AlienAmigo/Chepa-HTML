@@ -67,3 +67,9 @@
     }
   }
 }
+
+@media screen and (max-width: calc(#{$screen-lg} - 1px)) {
+  .up-btn {
+    right: calc((100vw - 768px ) / 2);
+  }
+}
