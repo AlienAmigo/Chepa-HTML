@@ -15,6 +15,10 @@
     margin: 0 auto;
   }
 
+  &__sr-logo {
+    display: none;
+  }
+
   &__join-btn {
     @include hover();
     display: flex;
@@ -39,19 +43,69 @@
       color: $white-color;
     }
   }
-}
 
+  &__burger-btn {
+    display: none;
+  }
+}
 
 @media screen and (max-width:  calc(#{$screen-lg} - 1px)) {
   .header {
     height: 72px;
 
     &__wrapper {
+      display: flex;
+      justify-content: space-between;
       width: $container-sm;
+      padding: 0 32px;
+    }
+
+    &__sr-logo {
+      display: block;
+      align-self: center;
     }
 
     &__join-btn {
+      margin: 0;
       padding: 6px 11px;
+    }
+  }
+}
+
+@media screen and (max-width:  calc(#{$screen-sm} - 1px)) {
+  .header {
+    height: 72px;
+
+    &__wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: $container-xs;
+      margin: 0 auto;
+    }
+
+    &__sr-logo {
+      display: block;
+      align-self: center;
+    }
+
+    &__burger-btn {
+      display: block;
+      border: none;
+      background-color: $transparent-color;
+      cursor: pointer;
+
+      &:active {
+        svg {
+          path {
+            fill: $main-color;
+          }
+        }
+      }
+    }
+
+    &__join-btn {
+      display: none;
     }
   }
 }

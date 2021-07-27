@@ -27,7 +27,6 @@
     }
 
     &:not(:first-of-type).active {
-
       &::before {
         @include pseudo();
         bottom: 0;
@@ -41,7 +40,7 @@
 
   &__home-link {
     display: inline-flex;
-    transform: translateY(-4px);
+    transform: translateY(-2px);
   }
 
   &__link,
@@ -73,10 +72,17 @@
     display: flex;
     gap: 38px;
   }
+
+  &__sr-logo {
+    display: none;
+  }
+
+  &__join-btn {
+    display: none;
+  }
 }
 
 @media screen and (max-width: calc(#{$screen-lg} - 1px)) {
-
   .main-menu {
     margin-top: 24px;
 
@@ -133,7 +139,7 @@
       &::before {
         @include pseudo();
         top: -11px;
-        left: 160px;
+        left: 200px;
         display: inline-block;
         width: 0;
         height: 0;
@@ -178,6 +184,175 @@
 
     &__home-link {
       transform: translateY(-2px);
+    }
+  }
+}
+
+@media screen and (max-width: calc(#{$screen-sm} - 1px)) {
+  .main-menu {
+    display: none;
+    align-items: flex-start;
+    justify-content: flex-start;
+    position: fixed;
+    z-index: $zMobileMenu;
+    top: 72px;
+    left: 0;
+    width: 100vw;
+    height: calc(100vh - 72px);
+    margin: 0;
+    background-color: rgba(0, 0, 0, 0.2);
+
+    &__list {
+      @include scroll-style();
+      display: flex;
+      flex-wrap: nowrap;
+      flex-direction: column;
+      align-self: stretch;
+      position: relative;
+      width: max-content;
+      min-width: calc((100vw - #{$container-xs}) / 2 + 290px);
+      max-height: 100%;
+      background-color: $party-color;
+      padding: 18px 40px 34px 34px;
+      overflow-y: auto;
+    }
+
+    &__item {
+      @include hover();
+      height: max-content;
+      margin-left: calc((100vw - #{$container-xs}) / 2);
+
+      &:not(:first-of-type).active {
+        &::before {
+          bottom: -8px;
+        }
+      }
+    }
+
+    &__view-full-btn {
+      display: none;
+    }
+
+    &__md-submenu-wrapper {
+      display: block;
+      // flex: 1;
+      position: relative;
+      z-index: 1;
+      top: unset;
+      left: unset;
+      width: unset;
+      height: unset;
+    }
+
+    &__md-submenu {
+      display: flex;
+      flex-direction: column;
+      z-index: 1;
+      gap: 32px;
+      position: relative;
+      top: unset;
+      right: unset;
+      width: max-content;
+      height: max-content;
+      border-radius: 6px;
+      padding: 0;
+      background-color: $transparent-color;
+      box-shadow: none;
+
+      &::before {
+        display: none;
+      }
+
+      .main-menu {
+        &__item {
+          height: max-content;
+
+          &::selection {
+            color: $white-color;
+          }
+
+          &.active {
+            color: $white-color;
+            line-height: 22px;
+
+            &::before {
+              display: block;
+              bottom: -8px;
+              height: 4px;
+            }
+
+            &::selection {
+              color: $white-color;
+            }
+          }
+
+          &:first-of-type.active {
+            &::before {
+              @include pseudo();
+              bottom: -8px;
+              left: 0;
+              width: 100%;
+              height: 4px;
+              background-color: $main-color;
+            }
+          }
+        }
+
+        &__link {
+          @include hover();
+          line-height: 22px;
+          color: $white-color;
+
+          &::selection {
+            color: $white-color;
+          }
+        }
+      }
+    }
+
+    &__home-link {
+      transform: translateY(-2px);
+    }
+
+    &--visible-xs {
+      display: flex;
+
+      .main-menu__list {
+        animation: slideInLeft 0.25s ease-in;
+      }
+    }
+
+    &__sr-logo {
+      display: block;
+      width: 78px;
+      height: 97px;
+      margin: auto 0 3px calc((100vw - #{$container-xs}) / 2);
+    }
+
+
+    &__join-btn {
+      @include hover();
+      display: flex;
+      align-self: flex-start;
+      position: relative;
+      height: max-content;
+      margin: 0 0 0 calc((100vw - #{$container-xs}) / 2);
+      border: none;
+      border-radius: 5px;
+      padding: 6px 11px;
+      background-color: $main-color;
+      outline: 0;
+      font-size: 14px;
+      line-height: 17px;
+      color: $white-color;
+      font-family: $ff-montserrat;
+      text-decoration: none;
+      cursor: pointer;
+
+      &:active,
+      &:visited {
+        color: $white-color;
+      }
     }
   }
 }

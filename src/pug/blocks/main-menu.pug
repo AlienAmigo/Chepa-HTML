@@ -2,7 +2,7 @@
 - let visibleItems = 3;
 
 mixin main-nav-item(item)
-  li.main-menu__item(class=`${(item.name == myPageTitle) ? 'active' : ''}${(item.link == '/') ? 'main-menu__home-link' : ''}`)
+  li.main-menu__item(class=`${(item.name == myPageTitle) ? 'active ' : ''}${(item.link == '/') ? 'main-menu__home-link' : ''}`)
     - if (item.name !== myPageTitle)
       a.main-menu__link(href=`${item.link}`, class=`${(item.name == myPageTitle) ? 'active' : ''}`)
         - if (item.link == '/')
@@ -16,7 +16,7 @@ mixin main-nav-item(item)
         = item.name
 
 
-nav.main-menu
+nav.main-menu(id="main-menu")
   ul.main-menu__list
     - for (let i = 0; i < visibleItems; i++)
       +main-nav-item(mainMenuItems[i])
@@ -30,3 +30,6 @@ nav.main-menu
         .main-menu__md-submenu
           - for (let i = visibleItems; i < mainMenuItems.length; i++)
             +main-nav-item(mainMenuItems[i])
+
+      img.main-menu__sr-logo(src="/img/main-menu-sr-logo-sm.png", alt="CР Лого", loading="lazy")
+      button.main-menu__join-btn(id="main-menu-join-btn") Присоединиться

@@ -91,19 +91,36 @@ ready(function () {
   );
   const myMainMenuSubmenu = document.querySelector(".main-menu__md-submenu");
 
-  if (myMainMenuViewFullBtn &&
-    myMainMenuSubmenuWrapper &&
-    myMainMenuSubmenu) {
-      myMainMenuSubmenu.addEventListener('click', (ev) => {
-        ev.stopPropagation();
-      });
-      myMainMenuSubmenuWrapper.addEventListener('click', (ev) => {
-        ev.target.classList.toggle('active');
-      });
-      myMainMenuViewFullBtn.addEventListener("click", () => {
-        myMainMenuSubmenuWrapper.classList.toggle('active');
-      });
-    }
+  if (myMainMenuViewFullBtn && myMainMenuSubmenuWrapper && myMainMenuSubmenu) {
+    myMainMenuSubmenu.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+    });
+    myMainMenuSubmenuWrapper.addEventListener("click", (ev) => {
+      ev.target.classList.toggle("active");
+    });
+    myMainMenuViewFullBtn.addEventListener("click", () => {
+      myMainMenuSubmenuWrapper.classList.toggle("active");
+    });
+  }
+
+  // кнопка мобильного меню («бургер»)
+  const myMainMenuBurgerBtn = document.querySelector("#header-burger-menu-btn");
+  const myMainMenu = document.querySelector("#main-menu");
+  const myMainMenuList = document.querySelector("#main-menu .main-menu__list");
+
+  myMainMenuList.addEventListener("click", (ev) => {
+    ev.stopPropagation();
+  });
+
+  if (myMainMenuBurgerBtn && myMainMenu) {
+    myMainMenu.addEventListener("click", (ev) => {
+      ev.target.classList.toggle('main-menu--visible-xs');
+    });
+
+    myMainMenuBurgerBtn.addEventListener("click", (ev) => {
+      myMainMenu.classList.toggle('main-menu--visible-xs');
+    });
+  }
 
   // кнопка «Присоединиться» в главном меню
   // и кнопки «Присовединиться к команде»
@@ -113,7 +130,7 @@ ready(function () {
   }
 
   const myJoinBtn = document.querySelectorAll(
-    "#header-join-btn, button.position-idea__join-btn"
+    "#header-join-btn, button.position-idea__join-btn, #main-menu-join-btn"
   );
 
   if (myJoinBtn) {
@@ -126,7 +143,7 @@ ready(function () {
 
   // поведение меню второго уровня
   const mySubmenu = document.querySelector(".submenu");
-  const myHeader = document.querySelector('.header');
+  const myHeader = document.querySelector(".header");
 
   if (mySubmenu && myHeader) {
     const extendSubmenu = () => {
@@ -135,7 +152,10 @@ ready(function () {
       // получение координаты Y меню относительно документа
       let mySubmenuTopCoordinate =
         mySubmenu.getBoundingClientRect().y + pageYOffset;
-      if (window.pageYOffset >= mySubmenuTopCoordinate - myHeader.offsetHeight) {
+      if (
+        window.pageYOffset >=
+        mySubmenuTopCoordinate - myHeader.offsetHeight
+      ) {
         mySubmenu.classList.add("submenu--pinned");
       } else {
         mySubmenu.classList.remove("submenu--pinned");
@@ -146,7 +166,7 @@ ready(function () {
     const moveSubmenuAtTop = () => {
       let mySubmenuTopCoordinate =
         mySubmenu.getBoundingClientRect().y + pageYOffset;
-      window.scrollTo(0, mySubmenuTopCoordinate - myHeader.offsetHeight );
+      window.scrollTo(0, mySubmenuTopCoordinate - myHeader.offsetHeight);
     };
 
     if (
