@@ -11,6 +11,7 @@
 
   &__pic-wrapper {
     height: 216px;
+    margin-bottom: 28px;
   }
 
   &__pic-link {
@@ -29,12 +30,36 @@
     object-position: center;
   }
 
+  &__place-date-wrapper {
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    margin-top: 12px;
+    gap: 0 24px;
+  }
+
+  &__date {
+    font-size: 14px;
+    font-weight: 600;
+    color: $text-color;
+  }
+
+  &__place {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+
+    & > i {
+      display: inline-block;
+      margin-right: 6px;
+    }
+  }
+
   &__link {
     display: none;
   }
 
   &__title {
-    margin-top: 28px;
     font-weight: 600;
     font-size: 18px;
     line-height: 25px;
@@ -63,6 +88,15 @@
         font-weight: bold;
         font-size: 60px;
         line-height: 1em;
+      }
+
+      &__place-date-wrapper {
+        margin: 0 0 20px;
+      }
+
+      &__date {
+        font-size: 16px;
+        color: $main-color;
       }
 
       &__pic-wrapper {
@@ -104,12 +138,14 @@
 
       &__text {
         width: $cols-6-lg;
+        line-height: 1.5em;
         margin-bottom: 0.5em;
       }
 
       &__list {
         position: relative;
         width: $cols-6-lg;
+        line-height: 1.5em;
         margin-bottom: 0.5em;
         text-indent: 25px;
 
