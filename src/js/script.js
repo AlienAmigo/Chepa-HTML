@@ -114,30 +114,11 @@ ready(function () {
 
   if (myMainMenuBurgerBtn && myMainMenu) {
     myMainMenu.addEventListener("click", (ev) => {
-      ev.target.classList.toggle('main-menu--visible-xs');
+      ev.target.classList.toggle("main-menu--visible-xs");
     });
 
     myMainMenuBurgerBtn.addEventListener("click", (ev) => {
-      myMainMenu.classList.toggle('main-menu--visible-xs');
-    });
-  }
-
-  // кнопка «Присоединиться» в главном меню
-  // и кнопки «Присовединиться к команде»
-  function joinBtnPopup() {
-    let joinFormInnerHTML = document.querySelector("template#tmp-message-form");
-    popupLibrary.open(joinFormInnerHTML.innerHTML);
-  }
-
-  const myJoinBtn = document.querySelectorAll(
-    "#header-join-btn, button.position-idea__join-btn, #main-menu-join-btn"
-  );
-
-  if (myJoinBtn) {
-    myJoinBtn.forEach((item) => {
-      item.addEventListener("click", () => {
-        joinBtnPopup();
-      });
+      myMainMenu.classList.toggle("main-menu--visible-xs");
     });
   }
 
@@ -591,6 +572,44 @@ ready(function () {
       animationDuration: 1100,
     });
     myLawsGlideSlider.mount();
+  }
+
+  // обработка форм
+
+  // попап «Присоединиться»
+  // кнопка «Присоединиться» в главном меню
+  // и кнопки «Присоединиться к команде»
+  function joinBtnPopup() {
+    let joinFormInnerHTML = document.querySelector("template#tmp-message-form");
+    popupLibrary.open(joinFormInnerHTML.innerHTML);
+
+    // предотвращение отправки формы
+    const myJoinForm = document.querySelector("#popup-message-form");
+    if (myJoinForm) {
+      myJoinForm.addEventListener("submit", (ev) => {
+        ev.preventDefault();
+        popupLibrary.close();
+      });
+    }
+  }
+
+  const myJoinBtn = document.querySelectorAll(
+    "#header-join-btn, button.position-idea__join-btn, #main-menu-join-btn"
+  );
+
+  if (myJoinBtn) {
+    myJoinBtn.forEach((item) => {
+      item.addEventListener("click", () => {
+        joinBtnPopup();
+      });
+    });
+  }
+
+  // форма обращения в футере
+  const myFooterMessageForm = document.querySelector('#footer-form');
+
+  if (myFooterMessageForm) {
+    myFooterMessageForm.onsubmit = (ev) => { ev.preventDefault() };
   }
 
   //======= end of ready() function

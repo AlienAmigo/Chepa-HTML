@@ -98,4 +98,7 @@ $mainBioShapeXS: polygon(0 210px, 100% 0, 100% 2210px, 0 2420px);
 $mainResultsShape: polygon(0 210px, 100% 0, 100% calc(100% - 210px), 0 100%);
 
 $positionIdeaShape: polygon(0 210px, 100% 0, 100% 840px, 0 1050px);
+
 $newsShape: polygon(0 0, 100% 0, 100% calc(100% - 210px), 0 100%);
+$newsShapeSM: polygon(0 0, 100% 0, 100% calc(100% - 140px), 0 100%);
+$newsShapeXS: polygon(0 0, 100% 0, 100% calc(100% - 70px), 0 100%);
