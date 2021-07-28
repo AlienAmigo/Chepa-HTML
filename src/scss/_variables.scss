@@ -67,8 +67,8 @@ $cols-6-sm: calc(((#{$container-sm} - (#{$gap-sm} * (#{$cols-sm} - 1)) - (#{$pad
 $cols-xs: 2;
 $gap-xs: 30px;
 $padding-xs: 15px;
-$cols-1-xs: calc((#{$container-xs} - (#{$gap-xs} * (#{$cols-xs} - 1)) - (#{$padding-xs} * 2)) / #{$cols-xs});
-$cols-2-xs: calc((#{$container-xs} - (#{$gap-xs} * (#{$cols-xs} - 1)) - (#{$padding-xs} * 2)) / #{$cols-xs} * 2 + #{$gap-xs});
+$cols-1-xs: calc((#{$container-xs} - (#{$gap-xs} * (#{$cols-xs} - 1)) - #{$padding-xs}) / #{$cols-xs});
+$cols-2-xs: calc((#{$container-xs} - (#{$gap-xs} * (#{$cols-xs} - 1)) - #{$padding-xs}) / #{$cols-xs} * 2 + #{$gap-xs});
 
 
 // 4. z-index

@@ -148,7 +148,7 @@ ready(function () {
   if (mySubmenu && myHeader) {
     const extendSubmenu = () => {
       let myHeaderHeight = myHeader.offsetHeight;
-      console.log(myHeaderHeight);
+      // console.log(myHeaderHeight);
       // получение координаты Y меню относительно документа
       let mySubmenuTopCoordinate =
         mySubmenu.getBoundingClientRect().y + pageYOffset;

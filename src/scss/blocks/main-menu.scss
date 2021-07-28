@@ -26,7 +26,7 @@
       background-color: $transparent-color;
     }
 
-    &:not(:first-of-type).active {
+    &.active {
       &::before {
         @include pseudo();
         bottom: 0;
@@ -41,6 +41,12 @@
   &__home-link {
     display: inline-flex;
     transform: translateY(-2px);
+
+    &.active {
+      &::before {
+        display: none;
+      }
+    }
   }
 
   &__link,
@@ -211,17 +217,19 @@
       position: relative;
       width: max-content;
       min-width: calc((100vw - #{$container-xs}) / 2 + 290px);
+      max-width: 300px;
       max-height: 100%;
       background-color: $party-color;
-      padding: 18px 40px 34px 34px;
+      padding: 18px 40px 55px 34px;
       overflow-y: auto;
+      overflow-x: hidden;
     }
 
     &__item {
       @include hover();
       height: max-content;
-      max-width: calc(100% - 80px);
       margin-left: calc((100vw - #{$container-xs}) / 2);
+      max-width: 100%;
 
       &:not(:first-of-type).active {
         &::before {
@@ -253,6 +261,7 @@
       top: unset;
       right: unset;
       width: max-content;
+      max-width: calc(100% - ((100vw - #{$container-xs}) / 2));
       height: max-content;
       border-radius: 6px;
       padding: 0;

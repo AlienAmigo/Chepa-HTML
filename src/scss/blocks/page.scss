@@ -36,7 +36,8 @@
     flex-direction: column;
   }
 
-  &__footer-wrapper {}
+  &__footer-wrapper {
+  }
 
   &__title {
     width: 100%;
@@ -46,5 +47,16 @@
     font-size: 80px;
     line-height: 1em;
     text-align: center;
+  }
+}
+
+@media screen and (max-width: calc(#{$screen-lg} - 1px)) {
+}
+
+@media screen and (max-width: calc(#{$screen-sm} - 1px)) {
+  .page {
+    &__title {
+      font-size: 50px;
+    }
   }
 }

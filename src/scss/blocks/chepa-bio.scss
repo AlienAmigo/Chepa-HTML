@@ -205,3 +205,78 @@
     }
   }
 }
+
+@media screen and (max-width: calc(#{$screen-sm} - 1px)) {
+  .chepa-bio {
+    @include polygonBackground($bioShapeXS, $yellow-color);
+    margin-bottom: 0;
+    padding-bottom: 100px;
+
+    &__wrapper {
+      width: $container-xs;
+      margin: 0 auto;
+      padding: 0 $padding-xs;
+    }
+
+    &__title {
+      width: $cols-2-xs;
+      margin: 75px auto 20px;
+      padding: 0;
+      text-align: left;
+    }
+
+    &__left-column {
+      width: 100%;
+      padding: 0;
+    }
+
+    &__right-column {
+      width: 100%;
+      padding: 0;
+    }
+
+    &__subtitle {
+      margin: 32px 0 24px;
+      font-size: 24px;
+      line-height: 22px;
+    }
+
+    &__text {
+      width: 100%;
+      font-size: 16px;
+      line-height: 24px;
+    }
+
+    &__quotes {
+      margin: 98px 0 30px;
+      font-size: 20px;
+      line-height: 25px;
+    }
+
+    &__img-wrapper {
+      margin-bottom: 0;
+    }
+
+    &__img {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      img {
+        width: 100%;
+        margin-bottom: 27px;
+      }
+    }
+
+    &__bottom-row {
+      display: flex;
+      width: 100%;
+      gap: 0;
+
+      img {
+        width: 100%;
+        margin-bottom: 27px;
+      }
+    }
+  }
+}
