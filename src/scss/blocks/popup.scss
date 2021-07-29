@@ -50,3 +50,48 @@
   top: 40px;
   cursor: pointer;
 }
+
+
+@media screen and (max-width: calc(#{$screen-lg} - 1px)) {
+
+  .popup-inner {
+    @include scroll-style();
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    margin: 90px 50px 75px 75px;
+    padding-right: 20px;
+    max-width: 100%;
+    max-height: 100%;
+    overflow: auto;
+  }
+
+  .popup-close {
+    @include hover();
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    z-index: 2;
+    right: 40px;
+    top: 40px;
+    cursor: pointer;
+  }
+}
+
+@media screen and (max-width: calc(#{$screen-sm} - 1px)) {
+
+  .popup-inner {
+    @include scroll-style();
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    margin: 65px 10px 30px 30px;
+  }
+
+  .popup-close {
+    right: 25px;
+    top: 40px;
+  }
+
+}

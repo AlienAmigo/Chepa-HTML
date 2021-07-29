@@ -9,6 +9,14 @@
     display: none;
   }
 
+  &--hidden:nth-of-type(5),
+  &--hidden:nth-of-type(6),
+  &--hidden:nth-of-type(7),
+  &--hidden:nth-of-type(8),
+  &--hidden:nth-of-type(9) {
+    display: flex;
+  }
+
   &__pic-wrapper {
     height: 216px;
     margin-bottom: 28px;
@@ -77,7 +85,7 @@
     display: flex;
     flex-direction: column;
     width: $container-lg;
-    height: calc(100vh - 250px);
+    max-width: calc(100vw - 250px);
     padding: 0 calc(#{$cols-1-lg} + #{$gap-lg}) ;
 
     .news-article {
@@ -180,6 +188,107 @@
           font-size: 12px;
           font-weight: 600;
           color: $text-color;
+        }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: calc(#{$screen-lg} - 1px)) {
+  .news-article {
+    width: $cols-3-sm;
+
+    &--hidden:nth-of-type(5),
+    &--hidden:nth-of-type(6),
+    &--hidden:nth-of-type(7),
+    &--hidden:nth-of-type(8),
+    &--hidden:nth-of-type(9) {
+      display: none;
+    }
+
+    &__pic-wrapper {
+      height: 216px;
+      margin-bottom: 28px;
+    }
+
+    &__popup-wrapper {
+      width: max-content;
+      padding: 0;
+
+      .news-article {
+
+        &__pic-wrapper {
+          gap: 10px;
+          width: max-content;
+          max-width: 100%;
+          min-height: 150px;
+          height: max-content;
+        }
+
+        &__pic-link {
+          width: 180px;
+          height: 150px;
+          overflow: hidden;
+        }
+
+        &__text {
+          width: $cols-4-sm;
+        }
+
+        &__list {
+          width: $cols-4-sm;
+          line-height: 1.5em;
+        }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: calc(#{$screen-sm} - 1px)) {
+  .news-article {
+    width: 100%;
+
+    &__pic-wrapper {
+      height: 216px;
+      margin-bottom: 18px;
+    }
+
+    &__popup-wrapper {
+      width: max-content;
+      padding: 0;
+
+      .news-article {
+        &__title {
+          font-size: 50px;
+        }
+
+        &__date {
+          font-size: 14px;
+        }
+
+        &__place {
+          font-size: 13px;
+        }
+
+        &__pic-wrapper {
+          gap: 10px;
+          width: max-content;
+          max-width: 100%;
+          min-height: 120px;
+          height: max-content;
+        }
+
+        &__pic-link {
+          width: 150px;
+          height: 120px;
+        }
+
+        &__text {
+          width: 100%;
+        }
+
+        &__list {
+          width: 100%;
         }
       }
     }
