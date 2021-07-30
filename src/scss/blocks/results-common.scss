@@ -101,3 +101,132 @@
     line-height: 150%;
   }
 }
+
+@media screen and (max-width: calc(#{$screen-lg} - 1px)) {
+  .results-common {
+    width: 100vw;
+    background: $gray-light-color;
+    margin-bottom: -30px;
+    padding-bottom: 150px;
+
+    &__wrapper {
+      display: flex;
+      flex-wrap: nowrap;
+      flex-direction: column;
+      align-items: center;
+      gap: 75px;
+      width: $container-sm;
+      height: max-content;
+      margin: 100px auto 85px;
+      padding: 0 $padding-sm;
+    }
+
+    &__item {
+      width: $cols-5-sm;
+      margin: 0 auto;
+    }
+
+    &__item-header {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+    }
+
+    &__item-img {
+      width: 150px;
+      height: 150px;
+      margin: 0 $gap-sm 30px 0;
+    }
+  }
+}
+
+@media screen and (max-width: calc(#{$screen-sm} - 1px)) {
+  .results-common {
+    margin-top: -35px;
+
+    &__wrapper {
+      gap: 75px;
+      width: $container-xs;
+      padding: 0 $padding-xs;
+    }
+
+    &__item {
+      width: 100%;
+      margin-bottom: 0;
+    }
+
+    &__item-header {
+      position: relative;
+    }
+
+    &__item-img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 80px;
+      height: 80px;
+      margin: 0;
+    }
+
+    &__item-top-row {
+      position: absolute;
+      top: 0;
+      left: 90px;
+      width: calc(100% - 90px);
+    }
+
+    &__item-point-wrapper {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      width: auto;
+      padding-right: 0;
+    }
+
+    &__item-applicant-label {
+      font-size: 12px;
+      line-height: 15px;
+    }
+
+    &__item-date {
+      font-size: 12px;
+      line-height: 15px;
+    }
+
+    &__item-applicant {
+      position: absolute;
+      top: 25px;
+      left: 90px;
+      margin-bottom: 24px;
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 1.4em;
+    }
+
+    &__item-point-label {
+      margin-top: 85px;
+      margin-bottom: 8px;
+      font-weight: 600;
+      font-size: 12px;
+      line-height: 15px;
+    }
+
+    &__item-point {
+      margin-bottom: 10px;
+      font-size: 14px;
+      line-height: 150%;
+      letter-spacing: 0.25px;
+    }
+
+    &__item-result-label {
+      margin-bottom: 8px;
+      font-weight: 600;
+      font-size: 12px;
+      line-height: 15px;
+    }
+
+    &__item-result {
+      padding-right: 0;
+    }
+  }
+}

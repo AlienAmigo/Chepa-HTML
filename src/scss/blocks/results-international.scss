@@ -88,3 +88,213 @@
     letter-spacing: 0.25px;
   }
 }
+
+@media screen and (max-width: calc(#{$screen-lg} - 1px)) {
+  .results-international {
+    position: relative;
+    gap: $gap-sm;
+    width: $container-sm;
+    margin: 55px auto 102px;
+    padding: 0 $padding-sm;
+
+    &::before {
+      top: 100px;
+      left: calc((#{$container-sm} - 100vw) / 2);
+      height: 100%;
+    }
+
+    &__content-wrapper {
+      position: relative;
+      width: $cols-3-sm;
+      margin: 0;
+      padding: 0;
+      height: max-content;
+    }
+
+    &__intro-text {
+      position: absolute;
+      left: 0;
+      width: $cols-6-sm;
+      margin-top: 0;
+    }
+
+    &__subhead {
+      margin: 140px 0 44px;
+    }
+
+    &__positions-list {
+      display: flex;
+      flex-wrap: wrap;
+      flex-direction: row;
+      align-items: flex-start;
+      justify-content: flex-start;
+      position: relative;
+      gap: 48px;
+      width: $cols-3-sm;
+      height: max-content;
+    }
+
+    &__position {
+      position: relative;
+      width: $cols-3-sm;
+
+      &:last-of-type {
+        position: unset;
+        top: unset;
+        left: unset;
+      }
+
+      &:nth-of-type(1) {
+        order: 1;
+      }
+      &:nth-of-type(2) {
+        order: 2;
+      }
+      &:nth-of-type(3) {
+        order: 3;
+      }
+      &:nth-of-type(4) {
+        order: 5;
+      }
+      &:nth-of-type(5) {
+        order: 6;
+        position: absolute;
+        top: 1075px;
+        left: calc(#{$cols-3-sm} + #{$gap-sm});
+        bottom: unset;
+        right: unset;
+      }
+      &:nth-of-type(6) {
+        order: 7;
+        position: relative;
+      }
+      &:nth-of-type(7) {
+        order: 8;
+        position: relative;
+      }
+      &:nth-of-type(8) {
+        order: 4;
+        position: relative;
+      }
+      &:nth-of-type(9) {
+        order: 9;
+        position: absolute;
+        top: 1480px;
+        left: calc(#{$cols-3-sm} + #{$gap-sm});
+        bottom: unset;
+        right: unset;
+      }
+    }
+
+    &__position-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 59px;
+      height: 59px;
+      border-radius: 50%;
+    }
+
+    &__position-text {
+      font-size: 14px;
+      line-height: 23px;
+      letter-spacing: 0.25px;
+    }
+  }
+}
+
+@media screen and (max-width: calc(#{$screen-sm} - 1px)) {
+  .results-international {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    gap: $gap-xs;
+    width: $container-xs;
+    margin: 55px auto 102px;
+    padding: 0 $padding-xs;
+
+    &::before {
+      top: -85px;
+      left: calc((#{$container-xs} - 100vw) / 2);
+      height: calc(100% + 185px);
+    }
+
+    &__content-wrapper {
+      position: relative;
+      width: $cols-3-sm;
+      margin: 0;
+      padding: 0;
+      height: max-content;
+    }
+
+    &__intro-text {
+      position: relative;
+      left: 0;
+      width: 100%;
+      margin-top: 0;
+    }
+
+    &__subhead {
+      margin: 40px 0 44px;
+    }
+
+    &__positions-list {
+      display: flex;
+      flex-wrap: wrap;
+      flex-direction: row;
+      align-items: flex-start;
+      justify-content: flex-start;
+      position: relative;
+      gap: 48px;
+      width: $cols-3-sm;
+      height: max-content;
+      margin-bottom: -115px;
+    }
+
+    &__position {
+      position: relative;
+      width: $cols-3-sm;
+
+      &:last-of-type {
+        position: unset;
+        top: unset;
+        left: unset;
+      }
+
+      &:nth-of-type(1) {
+        order: 1;
+      }
+      &:nth-of-type(2) {
+        order: 2;
+      }
+      &:nth-of-type(3) {
+        order: 3;
+      }
+      &:nth-of-type(4) {
+        order: 5;
+      }
+      &:nth-of-type(5) {
+        order: 9;
+        position: relative;
+        top: unset;
+        left: unset;
+      }
+      &:nth-of-type(6) {
+        order: 6;
+        position: relative;
+      }
+      &:nth-of-type(7) {
+        order: 7;
+        position: relative;
+      }
+      &:nth-of-type(8) {
+        order: 4;
+        position: relative;
+      }
+      &:nth-of-type(9) {
+        order: 8;
+        position: relative;
+      }
+    }
+  }
+}

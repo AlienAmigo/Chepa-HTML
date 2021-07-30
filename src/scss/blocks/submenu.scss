@@ -125,7 +125,8 @@
     }
 
     &__item {
-      height: 50px;
+      height: 48px;
+      font-size: 15px;
     }
   }
 }
@@ -139,13 +140,14 @@
     &__list {
       max-width: $container-xs;
       width: $container-xs;
-      gap: 0 24px;
-      padding: 0 $padding-xs;
+      gap: 0 10px;
+      padding: 0 8px;
     }
 
     &__item {
-      height: 44px;
-      font-size: 14px;
+      height: 40px;
+      font-size: 13px;
+      letter-spacing: 0;
     }
   }
 }

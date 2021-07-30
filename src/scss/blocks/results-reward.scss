@@ -59,7 +59,6 @@
     }
 
     &--medal {
-
       &::before {
         @include pseudo();
         /* stylelint-disable-next-line */
@@ -116,7 +115,7 @@
       flex-direction: column;
       flex-wrap: nowrap;
       justify-content: flex-start;
-      align-items: center;;
+      align-items: center;
       gap: 95px;
       margin-top: 60px;
     }
@@ -124,5 +123,64 @@
 }
 
 @media screen and (max-width: calc(#{$screen-sm} - 1px)) {
+  .results-reward {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 0;
+    width: $container-xs;
+    margin: 0 auto 360px;
+    padding: 0 $padding-xs;
 
+    &__data-wrapper {
+      width: $cols-9-lg;
+    }
+
+    &__title {
+      width: $cols-2-xs;
+      margin: 60px auto 15px;
+    }
+
+    &__list {
+      width: $cols-2-xs;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    &__item {
+      width: 100%;
+
+      &::before {
+        top: -22px;
+        left: 0;
+        transform: scale(0.8628);
+      }
+
+      &::after {
+        top: -22px;
+        right: 0;
+        transform: scale(0.8628);
+      }
+
+      &--medal {
+        &::before {
+          top: -90px;
+          left: 50%;
+          transform: translateX(-50%) scale(0.8628);
+        }
+
+        &::after {
+          display: none;
+        }
+      }
+    }
+
+    &__item-text {
+      width: 175px;
+      height: 120px;
+      font-size: 12px;
+      line-height: 15px;
+    }
+  }
 }

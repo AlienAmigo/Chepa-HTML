@@ -5,9 +5,13 @@ section.results-charity
     p.results-charity__text В&nbsp;Тверской области за&nbsp;счет своих личных средств Алексей Васильевич на&nbsp;регулярной основе оказывает финансовую помощь МОУ&nbsp;Калининского района «Черногубовский детский сад», Благотворительному фонду «Хлебодар» (социальный приют матери и&nbsp;ребенка «Жизнь одна»), Благотворительному фонду «Мама».
     .results-charity__pic-wrapper
       picture.results-charity__pic
-        img(src="/img/results-charity-01.png", alt="")
+        source(srcset="/img/results-charity-01-xs.png", media="(max-width: 768px)")
+        source(srcset="/img/results-charity-01-sm.png", media="(max-width: 1280px)")
+        img(src="/img/results-charity-01.png", alt="Справедливая помощбь Доктора Лизы")
       picture.results-charity__pic
-        img(src="/img/results-charity-02.png", alt="")
+        source(srcset="/img/results-charity-02-xs.png", media="(max-width: 768px)")
+        source(srcset="/img/results-charity-02-sm.png", media="(max-width: 1280px)")
+        img(src="/img/results-charity-02.png", alt="Благотворительный фонд «Хлебодар»")
 
   .results__statistic-col
     include results-statistic.pug
