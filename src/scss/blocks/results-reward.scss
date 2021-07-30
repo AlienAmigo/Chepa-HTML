@@ -95,3 +95,34 @@
     line-height: 99.5%;
   }
 }
+
+@media screen and (max-width: calc(#{$screen-lg} - 1px)) {
+  .results-reward {
+    gap: $gap-sm;
+    width: $container-sm;
+    margin: 0 auto 120px;
+    padding: 0 $padding-sm;
+
+    &__data-wrapper {
+      width: $cols-4-sm;
+    }
+
+    &__title {
+      width: 100%;
+      margin: 80px 0 0;
+    }
+
+    &__list {
+      flex-direction: column;
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      align-items: center;;
+      gap: 95px;
+      margin-top: 60px;
+    }
+  }
+}
+
+@media screen and (max-width: calc(#{$screen-sm} - 1px)) {
+
+}

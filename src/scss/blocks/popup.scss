@@ -65,18 +65,6 @@
     max-height: 100%;
     overflow: auto;
   }
-
-  .popup-close {
-    @include hover();
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: absolute;
-    z-index: 2;
-    right: 40px;
-    top: 40px;
-    cursor: pointer;
-  }
 }
 
 @media screen and (max-width: calc(#{$screen-sm} - 1px)) {

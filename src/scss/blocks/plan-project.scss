@@ -26,3 +26,36 @@
     margin: 0 auto;
   }
 }
+
+@media screen and (max-width: calc(#{$screen-lg} - 1px)) {
+  .plan-projects {
+    margin-bottom: 0;
+    padding-bottom: 250px;
+
+    &__wrapper {
+      display: flex;
+      flex-direction: column;
+      // width: $container-sm;
+      width: 100vw;
+      margin: 0 auto;
+      // padding: 0 $padding-sm;
+    }
+
+    &__title {
+      margin: 80px auto 30px;
+      text-align: center;
+    }
+
+    &__items-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: $gap-lg;
+      width: 100%;
+      margin: 0 auto;
+    }
+  }
+}
+
+@media screen and (max-width: calc(#{$screen-sm} - 1px)) {
+
+}

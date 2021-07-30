@@ -31,3 +31,22 @@
     color: $white-color;
   }
 }
+
+@media screen and (max-width: calc(#{$screen-lg} - 1px)) {
+  .statistic {
+    margin-top: 125px;
+    padding: 39px 51px 25px 45px;
+
+    &__item {
+      margin-bottom: 26px;
+    }
+  }
+}
+
+@media screen and (max-width: calc(#{$screen-sm} - 1px)) {
+  .statistic {
+    margin-top: 40px auto;
+    padding: 39px;
+    width: 296px;
+  }
+}

@@ -1,10 +1,10 @@
 .accordion {
 
   & &__close-btn {
-    transform: rotate(0);
+    transform: translateY(-50%) rotate(0);
 
     &--closed {
-      transform: rotate(45deg);
+      transform: translateY(-50%) rotate(45deg);
     }
   }
 

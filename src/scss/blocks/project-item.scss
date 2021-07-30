@@ -5,8 +5,6 @@
   width: 100%;
   height: 470px;
 
-
-
   &__cover {
     display: block;
     flex: 1;
@@ -79,7 +77,6 @@
   }
 
   &:nth-of-type(2n) {
-
     .project-item {
       &__cover {
         img {
@@ -89,7 +86,7 @@
     }
   }
 
-  &:nth-of-type(2n+1) {
+  &:nth-of-type(2n + 1) {
     flex-direction: row-reverse;
 
     .project-item {
@@ -100,4 +97,52 @@
       }
     }
   }
+}
+
+@media screen and (max-width: calc(#{$screen-lg} - 1px)) {
+  .project-item {
+    height: 350px;
+
+    &__cover {
+      flex: 1;
+      width: unset;
+    }
+
+    &__title-wrapper {
+      display: flex;
+      flex-direction: column;
+      width: calc(100% / 3);
+      height: 100%;
+      padding: 20px 20px;
+      background-color: $white-color;
+    }
+
+    &__date {
+      margin-bottom: 10px;
+      font-weight: bold;
+      font-size: 18px;
+      line-height: 1.5em;
+      text-transform: uppercase;
+      color: rgba(40, 50, 64, 0.4);
+    }
+
+    &__title {
+      margin-bottom: 20px;
+      font-size: 28px;
+      line-height: 1.2em;
+    }
+
+    &__subtitle {
+      font-size: 18px;
+      line-height: 1.4em;
+    }
+
+    &__more-btn {
+      max-width: 100%;
+    }
+  }
+}
+
+@media screen and (max-width: calc(#{$screen-sm} - 1px)) {
+
 }

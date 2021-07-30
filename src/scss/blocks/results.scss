@@ -19,3 +19,52 @@
     margin-top: 100px;
   }
 }
+
+@media screen and (max-width: calc(#{$screen-lg} - 1px)) {
+  .results {
+    &__title {
+      width: $container-sm;
+      margin: 50px auto 55px;
+      text-align: center;
+    }
+
+    &__first-col {
+      width: $cols-4-lg;
+    }
+
+    &__second-col {
+      width: $cols-5-lg;
+    }
+
+    &__statistic-col {
+      margin-left: auto;
+      width: 296px;
+      margin-top: 80px;
+    }
+  }
+}
+
+@media screen and (max-width: calc(#{$screen-sm} - 1px)) {
+  .results {
+    &__title {
+      width: $container-sm;
+      margin: 100px auto 72px;
+      text-align: left;
+    }
+
+    &__first-col {
+      width: $cols-4-lg;
+    }
+
+    &__second-col {
+      width: $cols-5-lg;
+    }
+
+    &__statistic-col {
+      margin-left: auto;
+      width: calc(#{$cols-3-lg} + #{$gap-lg});
+      margin-top: 100px;
+    }
+  }
+
+}

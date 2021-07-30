@@ -99,9 +99,9 @@
   &__cot-close-btn {
     @include hover();
     position: absolute;
-    top: -3px;
+    top: 50%;
     right: 5px;
-    transform: rotate(45deg);
+    transform: translateY(-50%) rotate(45deg);
     cursor: pointer;
   }
 
@@ -179,4 +179,232 @@
   &__text-popup-wrapper {
     width: 700px;
   }
+}
+
+@media screen and (max-width: calc(#{$screen-lg} - 1px)) {
+  .plan-party {
+    margin-bottom: 0;
+    padding-bottom: 100px;
+
+    &__wrapper {
+      width: $container-sm;
+      margin: 0 auto;
+      padding: 0 $padding-sm;
+    }
+
+    &__title {
+      margin: 80px 0 0;
+    }
+
+    &__cot-title {
+      margin-bottom: 21px;
+      padding-left: 10px;
+      color: $orange-color;
+      font-weight: 600;
+      font-size: 16px;
+      line-height: 1.5em;
+      letter-spacing: 0.25px;
+    }
+
+    &__cot-wrapper {
+      width: $cols-6-sm;
+
+      &::before {
+        @include pseudo();
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 1px;
+        background-color: rgba(0, 0, 0, 0.2);
+      }
+    }
+
+    &__cot-item {
+      position: relative;
+      margin: 31px 0 26px;
+      padding-left: 10px;
+      font-weight: 600;
+      font-size: 20px;
+      line-height: 110%;
+      text-decoration: none;
+      cursor: pointer;
+
+      &::before {
+        @include pseudo();
+        top: -31px;
+        left: 0;
+        width: 100%;
+        height: 1px;
+        background-color: rgba(0, 0, 0, 0.2);
+      }
+
+      &,
+      &:visited {
+        color: $text-color;
+      }
+
+      &:not(.accordion__head) {
+        @include hover();
+
+        &:active {
+          color: $main-color;
+        }
+      }
+    }
+
+    &__content-wrapper {
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    &__cot-subitem-wrapper {
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      margin: 20px 0 31px;
+      padding-left: 38px;
+    }
+
+    &__cot-subitem {
+      @include hover();
+      display: flex;
+      position: relative;
+      padding-left: -26px;
+      font-weight: 300;
+      font-size: 16px;
+      line-height: 38px;
+      list-style: none;
+      text-decoration: none;
+      cursor: pointer;
+
+      &::before {
+        @include pseudo();
+        top: 50%;
+        left: -26px;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background-color: $orange-color;
+        transform: translateY(-50%);
+      }
+
+      &:active {
+        color: $main-color;
+      }
+
+      &,
+      &:visited,
+      &:focus-within:active {
+        color: $text-color;
+      }
+    }
+
+    &__view-full-btn {
+      margin: 47px 0 27px;
+    }
+
+    &__popup-docs-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: $gap-sm;
+    }
+
+    &__popup-docs-links {
+      @include hover();
+      display: block;
+    }
+
+    &__popup-docs-img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      object-position: center;
+    }
+
+    &__text-popup-wrapper {
+      width: 500px;
+    }
+  }
+}
+
+@media screen and (max-width: calc(#{$screen-sm} - 1px)) {
+  .plan-party {
+    padding-bottom: 280px;
+
+    &__wrapper {
+      width: $container-xs;
+      padding: 0 $padding-xs;
+    }
+
+    &__title {
+      margin: 55px 0 10px;
+    }
+
+    &__subtitle {
+      margin-bottom: 70px;
+    }
+
+    &__cot-wrapper {
+      width: 100%;
+    }
+
+    &__cot-item {
+      padding-right: 25px;
+      font-size: 18px;
+      line-height: 110%;
+    }
+
+    &__cot-subitem-wrapper {
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      margin: 20px 0 31px;
+      padding-left: 38px;
+    }
+
+    &__cot-subitem {
+      margin: 8px 0;
+      font-size: 14px;
+      line-height: 1.5em;
+
+      &::before {
+        top: 11px;
+      }
+    }
+
+    &__view-full-btn {
+      width: 100%;
+      margin: 80px 0 30px;
+    }
+
+    &__download-full-btn {
+      width: 100%;
+    }
+
+    &__popup-docs-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: $gap-lg;
+    }
+
+    &__popup-docs-links {
+      @include hover();
+      display: block;
+    }
+
+    &__popup-docs-img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      object-position: center;
+    }
+
+    &__text-popup-wrapper {
+      width: 700px;
+    }
+  }
+
 }
