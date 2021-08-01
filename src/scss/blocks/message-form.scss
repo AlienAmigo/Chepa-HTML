@@ -201,3 +201,25 @@
     }
   }
 }
+
+@media screen and (max-width: calc(#{$screen-sm} - 1px)) {
+  .message-form {
+    width: 314px;
+    margin: 0 auto;
+    border-radius: 6px;
+    padding: 60px 35px 42px 27px;
+
+    &__popup-head {
+      font-size: 16px;
+      letter-spacing: 0;
+    }
+
+    &--popup {
+      width: calc(100vw - 120px);
+
+      .message-form {
+        padding: 0;
+      }
+    }
+  }
+}

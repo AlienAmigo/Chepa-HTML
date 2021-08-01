@@ -117,7 +117,7 @@ ready(function () {
       ev.target.classList.toggle("main-menu--visible-xs");
     });
 
-    myMainMenuBurgerBtn.addEventListener("click", (ev) => {
+    myMainMenuBurgerBtn.addEventListener("click", () => {
       myMainMenu.classList.toggle("main-menu--visible-xs");
     });
   }
@@ -128,8 +128,6 @@ ready(function () {
 
   if (mySubmenu && myHeader) {
     const extendSubmenu = () => {
-      let myHeaderHeight = myHeader.offsetHeight;
-      // console.log(myHeaderHeight);
       // получение координаты Y меню относительно документа
       let mySubmenuTopCoordinate =
         mySubmenu.getBoundingClientRect().y + pageYOffset;
@@ -345,7 +343,7 @@ ready(function () {
   const myParadigmaText = document.querySelector("#paradigma-text");
 
   if (myParadigmaText && myParadigmaViewAllBtn) {
-    myParadigmaViewAllBtn.addEventListener("click", (ev) => {
+    myParadigmaViewAllBtn.addEventListener("click", () => {
       popupLibrary.open(
         `<div class="paradigma__popup-wrapper">${myParadigmaText.innerHTML}</div>`
       );
@@ -360,7 +358,7 @@ ready(function () {
 
   if (myViewFullGaleryBtn && myGaleryHiddenItems) {
     myViewFullGaleryBtn.addEventListener("click", (ev) => {
-      (ev.target.style.display = "none"),
+      ev.target.style.display = "none";
         myGaleryHiddenItems.forEach((el) => {
           el.classList.remove("chepa-galery__prev-item--hidden");
         });
@@ -440,7 +438,7 @@ ready(function () {
     "#position-idea-full-text"
   );
   if (myViewFullNationalIdeaBtn && myViewFullNationalIdeaText) {
-    myViewFullNationalIdeaBtn.addEventListener("click", (ev) => {
+    myViewFullNationalIdeaBtn.addEventListener("click", () => {
       let myNationalIdeaPopupInnerHTML = `<div class="position-idea__idea-popup-wrapper"><h2 class="page__title idea__title">Российская Национальная&nbsp;идея</h2>${myViewFullNationalIdeaText.innerHTML}</div>`;
       popupLibrary.open(myNationalIdeaPopupInnerHTML);
     });
@@ -478,7 +476,7 @@ ready(function () {
     document.querySelector("#plan-notarial-tmp-popup-slider") &&
     document.querySelector("#plan-notarial-tmp-popup-slider").innerHTML;
   if (myNotarialViewDocsBtn && myNotarialPopupInnerHTML) {
-    myNotarialViewDocsBtn.addEventListener("click", (ev) => {
+    myNotarialViewDocsBtn.addEventListener("click", () => {
       popupLibrary.open(myNotarialPopupInnerHTML);
     });
   }
@@ -539,7 +537,7 @@ ready(function () {
     });
 
     myNewsArticles.forEach((el) => {
-      el.addEventListener("click", (ev) => {
+      el.addEventListener("click", () => {
         let myActicleContent = el.innerHTML;
         popupLibrary.open(
           `<div class="news-article__popup-wrapper">${myActicleContent}</div>`
