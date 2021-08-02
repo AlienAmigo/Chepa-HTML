@@ -101,6 +101,8 @@
 
 @media screen and (max-width: calc(#{$screen-lg} - 1px)) {
   .project-item {
+    display: flex;
+    flex-direction: column;
     height: 350px;
 
     &__cover {

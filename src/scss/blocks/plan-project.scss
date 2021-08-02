@@ -35,10 +35,9 @@
     &__wrapper {
       display: flex;
       flex-direction: column;
-      // width: $container-sm;
-      width: 100vw;
+      width: $container-sm;
       margin: 0 auto;
-      // padding: 0 $padding-sm;
+      padding: 0 $padding-sm;
     }
 
     &__title {
@@ -49,7 +48,7 @@
     &__items-wrapper {
       display: flex;
       flex-direction: column;
-      gap: $gap-lg;
+      gap: 38px;
       width: 100%;
       margin: 0 auto;
     }

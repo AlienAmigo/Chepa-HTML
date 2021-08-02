@@ -21,6 +21,7 @@ block content
         - for(item in projectsData)
           .project-item(data-project-id=`${item}`)
             picture.project-item__cover
+              source(srcset=)
               img(src=`${projectsData[item].cover}`, alt=`${projectsData[item].title}`, loading="lazy")
             .project-item__title-wrapper
               .project-item__title-text-wrapper
