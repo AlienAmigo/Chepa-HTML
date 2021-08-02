@@ -403,7 +403,7 @@
     }
 
     &__text-popup-wrapper {
-      width: 700px;
+      width: calc(100vw - 120px);
     }
   }
 

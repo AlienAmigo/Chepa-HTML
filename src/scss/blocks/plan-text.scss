@@ -1,5 +1,4 @@
 .plan-text {
-
   &__title {
     width: $cols-6-lg;
     margin-bottom: 12px;
@@ -74,14 +73,12 @@
         }
 
         &--num5 {
-
           &::before {
             content: "5)";
           }
         }
 
         &--num10 {
-
           &::before {
             content: "10)";
           }
@@ -95,7 +92,7 @@
           counter-increment: li2;
 
           &::before {
-            content: counter(li)"."counter(li2)")";
+            content: counter(li) "." counter(li2) ")";
           }
         }
       }
@@ -108,7 +105,7 @@
         position: relative;
 
         &:before {
-          @include pseudo(block, absolute, '•');
+          @include pseudo(block, absolute, "•");
           display: block;
           position: absolute;
           left: 1em;
@@ -173,5 +170,182 @@
     text-align: center;
     color: $party-color;
     font-family: $ff-bebas-neue;
+  }
+}
+
+@media screen and (max-width: calc(#{$screen-sm} - 1px)) {
+  .plan-text {
+    &__title {
+      width: 100%;
+      margin-bottom: 12px;
+      text-align: left;
+    }
+
+    &__head {
+      position: relative;
+      padding: 1.5em 0 0.75em;
+      font-family: $ff-bebas-neue;
+      font-size: 48px;
+      color: $party-color;
+
+      &::before {
+        @include pseudo();
+        top: 1em;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background-color: #bababa;
+      }
+    }
+
+    &__head2 {
+      position: relative;
+      padding: 1.5em 0 1em;
+      font-size: 24px;
+      color: $party-color;
+
+      &::before {
+        @include pseudo();
+        top: 0.75em;
+        left: 0;
+        width: 100%;
+        height: 1px;
+        background-color: #bababa;
+      }
+
+      & + .plan-text__subhead {
+        margin-top: 0.5em;
+      }
+    }
+
+    &__subhead {
+      margin: 1.5em 0 1.2em;
+      font-size: 18px;
+      line-height: 1.2em;
+    }
+
+    &__list {
+      display: flex;
+      flex-direction: column;
+      margin-block-start: 0;
+      margin-block-end: 0;
+
+      &--num {
+        list-style: none;
+        counter-reset: li;
+
+        & .plan-text__list-item {
+          position: relative;
+
+          &::before {
+            content: counter(li) ")";
+            counter-increment: li;
+            display: block;
+            position: absolute;
+            right: calc(100% - 1.75em);
+            top: 0;
+            font-weight: 600;
+            color: $party-color;
+          }
+
+          &--num5 {
+            &::before {
+              content: "5)";
+            }
+          }
+
+          &--num10 {
+            &::before {
+              content: "10)";
+            }
+          }
+        }
+
+        & .plan-text__list--num.plan-text__list--subnum {
+          counter-reset: li2;
+
+          .plan-text__list-item {
+            counter-increment: li2;
+
+            &::before {
+              content: counter(li) "." counter(li2) ")";
+            }
+          }
+        }
+      }
+
+      &--bullets {
+        list-style: none;
+
+        & .plan-text__list-item {
+          position: relative;
+
+          &:before {
+            @include pseudo(block, absolute, "•");
+            display: block;
+            position: absolute;
+            left: 1em;
+            top: 0;
+            font-weight: 600;
+            color: $party-color;
+          }
+        }
+      }
+    }
+
+    &__list-item {
+      margin: 0 0 1.5em 0;
+      padding-left: $list-item-indent;
+      font-size: 14px;
+      line-height: 1.5em;
+      letter-spacing: 0.25px;
+
+      em {
+        font-style: normal;
+        font-weight: 600;
+      }
+
+      & > .plan-text__list {
+        margin-top: 1.5em;
+        counter-reset: li;
+      }
+    }
+
+    &__text {
+      font-size: 14px;
+      line-height: 1.5em;
+      letter-spacing: 0.25px;
+      margin-bottom: 1.5em;
+
+      em {
+        font-style: normal;
+        font-weight: 600;
+      }
+
+      &--top-indent {
+        margin-top: 100px;
+      }
+
+      &--lv2 {
+        padding-left: $list-item-indent;
+      }
+
+      &--no-bottom-indent {
+        margin-bottom: 0;
+      }
+
+      &--highlighted {
+        color: $main-color;
+        font-weight: 600;
+      }
+    }
+
+    &__final-slogan {
+      margin-top: 100px;
+      font-size: 48px;
+      text-align: center;
+      color: $party-color;
+      font-family: $ff-bebas-neue;
+    }
   }
 }
