@@ -20,6 +20,20 @@
     width: $cols-5-lg;
     height: auto;
     margin-bottom: 57px;
+
+    picture {
+      display: flex;
+      width: 100%;
+      height: max-content;
+    }
+  }
+
+  &__certificate-wrapper-img,
+  &__evidence-wrapper-img {
+    max-width: 100%;
+    object-fit: cover;
+    margin: 0;
+    padding: 0;
   }
 
   &__text {
@@ -95,7 +109,7 @@
     display: flex;
     flex-direction: column;
     width: 100%;
-    margin-bottom: 138px;
+    margin-bottom: 20px;
 
     &__wrapper {
       display: flex;
@@ -107,16 +121,17 @@
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
+      gap: 11px;
     }
 
     &__certificate-wrapper {
-      width: $cols-5-lg;
+      width: 100%;
       height: auto;
-      margin-bottom: 57px;
+      margin-bottom: 0;
     }
 
     &__text {
-      width: $cols-3-lg;
+      width: 100%;
       font-size: 14px;
       line-height: 22px;
       letter-spacing: 0.25px;

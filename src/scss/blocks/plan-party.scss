@@ -13,7 +13,7 @@
     right: -10px;
     width: 417px;
     height: 339px;
-    background: url('../img/party-sr-flag.png') no-repeat center center;
+    background: url("../img/party-sr-flag.png") no-repeat center center;
   }
 
   &__wrapper {
@@ -185,6 +185,11 @@
   .plan-party {
     margin-bottom: 0;
     padding-bottom: 100px;
+
+    &::before {
+      height: calc(100% + 30px);
+      margin-top: -30px;
+    }
 
     &__wrapper {
       width: $container-sm;
@@ -403,8 +408,7 @@
     }
 
     &__text-popup-wrapper {
-      width: calc(100vw - 120px);
+      width: calc(100vw - 145px);
     }
   }
-
 }

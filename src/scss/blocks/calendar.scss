@@ -1,9 +1,10 @@
 .calendar {
-
   &__month {
     display: flex;
     flex-direction: column;
-    padding: 45px 30px;
+    width: calc(#{$container-lg} / 3);
+    height: 460px;
+    padding: 45px 30px 0;
   }
 
   &__month-title {
@@ -54,6 +55,95 @@
       border-radius: 8px;
       border: 1px solid $orange-color;
       cursor: pointer;
+    }
+  }
+}
+
+@media screen and (max-width: calc(#{$screen-lg} - 1px)) {
+  .calendar {
+    &__month {
+      display: flex;
+      flex-direction: column;
+      width: calc((#{$container-sm} - #{$gap-sm} * 2) / 2);
+      height: max-content;
+      padding: 45px 6px 0;
+    }
+
+    &__month-title {
+      margin-bottom: 24px;
+      font-weight: 600;
+      font-size: 16px;
+      line-height: 24px;
+      text-align: center;
+    }
+
+    &__days-of-week-wrapper {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 12px;
+    }
+
+    &__day-of-week {
+      display: flex;
+      justify-content: center;
+      width: 44px;
+      font-weight: 600;
+      font-size: 12px;
+      line-height: 18px;
+      letter-spacing: 0.1px;
+      color: #6b6b6b;
+    }
+
+    &__days-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    &__day {
+      width: 44px;
+      height: 44px;
+    }
+  }
+}
+
+@media screen and (max-width: calc(#{$screen-sm} - 1px)) {
+  .calendar {
+    &__month {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: $cols-2-xs;
+      height: 390px;
+      padding: 24px 0 0;
+    }
+
+    &__month-title {
+      margin-bottom: 24px;
+      font-weight: 600;
+      font-size: 16px;
+      line-height: 24px;
+      text-align: center;
+    }
+
+    &__days-of-week-wrapper {
+      gap: 4px;
+    }
+
+    &__day-of-week {
+      width: 44px;
+    }
+
+    &__days-wrapper {
+      gap: 4px;
+    }
+
+    &__day {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
     }
   }
 }

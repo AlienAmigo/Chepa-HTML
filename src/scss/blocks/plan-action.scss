@@ -19,10 +19,33 @@
   }
 
   &__calendar-wrapper {
+    position: relative;
     display: flex;
     width: 100%;
     border-top: 1px solid rgba(0, 0, 0, 0.1);
     border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+
+    &::before {
+      @include pseudo();
+      display: flex;
+      z-index: 2;
+      top: 0;
+      left: -1px;
+      width: 3px;
+      height: 100%;
+      background-color: $gray-light-color;
+    }
+
+    &::after {
+      @include pseudo();
+      display: flex;
+      z-index: 2;
+      top: 0;
+      right: -1px;
+      width: 3px;
+      height: 100%;
+      background-color: $gray-light-color;
+    }
   }
 
   &__calendar-month-wrapper {
@@ -39,12 +62,20 @@
     gap: 48px $gap-lg;
     margin-top: 24px;
   }
+
+  &__calendar-slider-buttons-wrapper {
+    display: none;
+  }
 }
 
 @media screen and (max-width: calc(#{$screen-lg} - 1px)) {
   .plan-action {
     margin-bottom: -20px;
     padding-bottom: 100px;
+
+    &::before {
+      top: -20px;
+    }
 
     &__wrapper {
       width: $container-sm;
@@ -60,14 +91,16 @@
     &__calendar-wrapper {
       display: flex;
       width: 100%;
-      border-top: 1px solid rgba(0, 0, 0, 0.1);
-      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(0, 0, 0, 0.1);
     }
 
     &__calendar-month-wrapper {
-      width: calc(100% / 2);
+      width: $cols-3-sm;
+      height: 425px;
+      margin: 0 !important;
 
-      &:not(:last-of-type) {
+      &:last-of-type {
         border-right: 1px solid rgba(0, 0, 0, 0.1);
       }
     }
@@ -80,5 +113,63 @@
 }
 
 @media screen and (max-width: calc(#{$screen-sm} - 1px)) {
+  .plan-action {
+    &::before {
+      top: -30px;
+      height: calc(100% + 10px);
+    }
 
+    &__wrapper {
+      width: $container-xs;
+      padding: 0 $padding-xs;
+    }
+
+    &__title {
+      margin: 50px auto 30px;
+      width: $cols-2-xs;
+      text-align: left;
+    }
+
+    &__calendar-wrapper {
+      display: flex;
+      width: $cols-2-xs;
+      border-top: 1px solid rgba(0, 0, 0, 0.1);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    &__calendar-month-wrapper {
+      display: flex;
+      align-self: stretch;
+      width: $cols-2-xs;
+      height: max-content;
+    }
+
+    &__actions-cards-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      width: $cols-2-xs;
+      gap: 48px $gap-xs;
+      margin: 24px auto 0;
+    }
+
+    &__calendar-slider-buttons-wrapper {
+      display: flex;
+      justify-content: space-between;
+      position: absolute;
+      top: 30px;
+      left: 0;
+      width: 100%;
+      padding: 0 5px;
+    }
+
+    &__calendar-slider-button {
+      @include hover();
+      width: 10px;
+      height: 14px;
+      border: 0;
+      padding: 0;
+      background-color: $transparent-color;
+      cursor: pointer;
+    }
+  }
 }

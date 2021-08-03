@@ -572,6 +572,31 @@ ready(function () {
     myLawsGlideSlider.mount();
   }
 
+  // слайдер календаря в разделе «Мероприятия»
+  const myActionCalendarSlider = document.querySelector("#action-calendar-slider");
+  if (myActionCalendarSlider) {
+    let myCalendarGlideSlider = new Glide(myActionCalendarSlider, {
+      type: "carousel",
+      startAt: 0,
+      perView: 3,
+      gap: 0,
+      focusAt: 'center',
+      animationDuration: 0,
+      bound: true,
+
+      breakpoints: {
+        1280: {
+          perView: 2,
+          focusAt: 0,
+        },
+        768: {
+          perView: 1,
+        }
+      }
+    });
+    myCalendarGlideSlider.mount();
+  }
+
   // обработка форм
 
   // попап «Присоединиться»
