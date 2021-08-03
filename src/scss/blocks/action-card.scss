@@ -28,29 +28,6 @@
     object-position: center;
   }
 
-  &__pic-bullets-wrapper {
-    display: flex;
-    gap: 5px;
-    position: absolute;
-    bottom: 16px;
-    left: 50%;
-    width: max-content;
-    transform: translateX(-50%);
-  }
-
-  &__pic-bullet {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: $white-color;
-    opacity: 0.6;
-    cursor: pointer;
-
-    &--active {
-      opacity: 1;
-    }
-  }
-
   &__title {
     margin-bottom: 4px;
     font-weight: 500;
@@ -99,7 +76,7 @@
     display: flex;
     flex-direction: column;
     width: $container-lg;
-    padding: 0 calc(#{$cols-1-lg} + #{$gap-lg}) ;
+    padding: 0 calc(#{$cols-1-lg} + #{$gap-lg});
 
     .action-card {
       &__title {
@@ -161,6 +138,181 @@
 
       &__more-btn {
         display: none;
+      }
+    }
+  }
+}
+
+@media screen and (max-width: calc(#{$screen-lg} - 1px)) {
+  .action-card {
+    width: $cols-3-sm;
+
+    &__pic-wrapper {
+      position: relative;
+      width: 100%;
+      height: 279px;
+    }
+
+    &__popup-wrapper {
+      display: flex;
+      flex-direction: column;
+      width: calc(100vw - 250px);
+      padding: 0;
+
+      .action-card {
+        &__title {
+          margin-bottom: 12px;
+          order: 0;
+          font-family: $ff-bebas-neue;
+          font-weight: bold;
+          font-size: 60px;
+          line-height: 1em;
+        }
+
+        &__pic-wrapper {
+          display: flex;
+          flex-wrap: wrap;
+          order: 2;
+          gap: 14px;
+          width: max-content;
+          max-width: 100%;
+          height: max-content;
+        }
+
+        &__pic-link {
+          width: 180px;
+          height: 150px;
+        }
+
+        &__geopoint-date-wrapper {
+          display: flex;
+          flex-direction: row-reverse;
+          align-self: flex-start;
+          margin-bottom: 30px;
+        }
+
+        &__date {
+          margin-right: 26px;
+          color: $main-color;
+        }
+
+        &__descr-wrapper {
+          order: 3;
+        }
+
+        &__descr {
+          display: block;
+          width: calc(100% / 6 * 4);
+        }
+
+        &__more-btn {
+          display: none;
+        }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: calc(#{$screen-sm} - 1px)) {
+  .action-card {
+    width: 100%;
+
+    &__pic-wrapper {
+      width: max-content;
+      height: max-content;
+    }
+
+    &__title {
+      margin-bottom: 4px;
+      font-weight: 500;
+      font-size: 16px;
+      line-height: 24px;
+      letter-spacing: 0.3px;
+    }
+
+    &__date {
+      margin-bottom: 4px;
+      font-weight: 600;
+      font-size: 16px;
+      line-height: 24px;
+    }
+
+    &__geopoint {
+      display: flex;
+      align-items: center;
+      margin-bottom: 4px;
+      font-size: 14px;
+
+      & i {
+        display: inline-block;
+        margin-right: 6px;
+      }
+    }
+
+    &__descr {
+      display: none;
+    }
+
+    &__more-btn {
+      @include hover();
+      width: min-content;
+      border: none;
+      background-color: $transparent-color;
+      font-size: 14px;
+      line-height: 21px;
+      letter-spacing: 0.2px;
+      text-decoration-line: underline;
+      color: #f65362;
+      cursor: pointer;
+    }
+
+    &__popup-wrapper {
+      display: flex;
+      flex-direction: column;
+      width: calc(100vw - 180px);
+      padding: 0;
+
+      .action-card {
+        &__title {
+          font-size: 50px;
+        }
+
+        &__pic-wrapper {
+          order: 2;
+          gap: 14px;
+          width: max-content;
+          max-width: 100%;
+          height: max-content;
+        }
+
+        &__pic-link {
+          width: 150px;
+          height: 120px;
+        }
+
+        &__pic {
+          display: block;
+        }
+
+        &__geopoint-date-wrapper {
+          display: flex;
+          flex-direction: row-reverse;
+          align-self: flex-start;
+          margin-bottom: 20px;
+        }
+
+        &__date {
+          margin-right: 26px;
+          color: $main-color;
+        }
+
+        &__descr-wrapper {
+          order: 3;
+        }
+
+        &__descr {
+          width: 100%;
+        }
       }
     }
   }

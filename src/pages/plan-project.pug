@@ -21,7 +21,10 @@ block content
         - for(item in projectsData)
           .project-item(data-project-id=`${item}`)
             picture.project-item__cover
-              source(srcset=)
+              - if(projectsData[item].coverSM)
+                source(srcset=`${projectsData[item].coverSM}`, media="(max-width: 768px)")
+              - if(projectsData[item].coverMD)
+                source(srcset=`${projectsData[item].coverMD}`, media="(max-width: 1280px)")
               img(src=`${projectsData[item].cover}`, alt=`${projectsData[item].title}`, loading="lazy")
             .project-item__title-wrapper
               .project-item__title-text-wrapper

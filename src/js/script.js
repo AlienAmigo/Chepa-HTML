@@ -359,9 +359,9 @@ ready(function () {
   if (myViewFullGaleryBtn && myGaleryHiddenItems) {
     myViewFullGaleryBtn.addEventListener("click", (ev) => {
       ev.target.style.display = "none";
-        myGaleryHiddenItems.forEach((el) => {
-          el.classList.remove("chepa-galery__prev-item--hidden");
-        });
+      myGaleryHiddenItems.forEach((el) => {
+        el.classList.remove("chepa-galery__prev-item--hidden");
+      });
     });
   }
 
@@ -604,10 +604,12 @@ ready(function () {
   }
 
   // форма обращения в футере
-  const myFooterMessageForm = document.querySelector('#footer-form');
+  const myFooterMessageForm = document.querySelector("#footer-form");
 
   if (myFooterMessageForm) {
-    myFooterMessageForm.onsubmit = (ev) => { ev.preventDefault() };
+    myFooterMessageForm.onsubmit = (ev) => {
+      ev.preventDefault();
+    };
   }
 
   //======= end of ready() function

@@ -37,7 +37,7 @@
       flex-direction: column;
       width: $container-sm;
       margin: 0 auto;
-      padding: 0 $padding-sm;
+      padding: 0;
     }
 
     &__title {
@@ -48,7 +48,7 @@
     &__items-wrapper {
       display: flex;
       flex-direction: column;
-      gap: 38px;
+      gap: 0;
       width: 100%;
       margin: 0 auto;
     }
@@ -56,5 +56,18 @@
 }
 
 @media screen and (max-width: calc(#{$screen-sm} - 1px)) {
+  .plan-projects {
+    margin-bottom: 0;
+    padding-bottom: 200px;
+
+    &__wrapper {
+      width: $container-xs;
+    }
+
+    &__title {
+      margin: 50px auto 30px;
+      text-align: left;
+    }
+  }
 
 }
