@@ -75,8 +75,7 @@
   &__popup-wrapper {
     display: flex;
     flex-direction: column;
-    width: $container-lg;
-    padding: 0 calc(#{$cols-1-lg} + #{$gap-lg});
+    padding: 0;
 
     .action-card {
 
