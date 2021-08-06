@@ -216,3 +216,221 @@
     width: calc(100vw - 200px);
   }
 }
+
+@media screen and (max-width: calc(#{$screen-lg} - 1px)) {
+  .position-idea {
+    &__wrapper {
+      display: flex;
+      flex-direction: column-reverse;
+      align-items: center;
+      gap: $gap-sm;
+      width: $container-sm;
+      margin-bottom: 40px;
+      background: none;
+
+      &::before {
+        width: 100vw;
+        left: calc((#{$container-sm} - 100vw) / 2);
+      }
+    }
+
+    &__column {
+      display: flex;
+      flex-direction: column;
+      width: max-content;
+      min-height: unset;
+      margin: 0 auto;
+      padding: 0;
+    }
+
+    &__title {
+      width: 415px;
+      margin: 116px 0 54px;
+      text-align: left;
+    }
+
+    &__question-list {
+      display: flex;
+      flex-direction: column;
+      width: 415px;
+      margin: 0;
+    }
+
+    &__question {
+      margin: 0 0 31px 27px;
+      width: 100%;
+    }
+
+    &__view-full-vers-link {
+      margin: 47px 0 23px;
+    }
+
+    &__download-full-vers-link {
+      margin: 0 0 23px;
+    }
+
+    &__chepa-img-wrapper {
+      position: relative;
+      width: 100%;
+      height: 495px;
+    }
+
+    &__chepa-img {
+      display: flex;
+      width: 100%;
+      height: 495px;
+      object-fit: contain;
+      object-position: left 73px top;
+    }
+
+    &__text-wrapper {
+      width: 616px;
+    }
+
+    &__slogan-wrapper {
+      position: relative;
+      @include polygonBackground($simpleRombusShapeSM, $yellow-color);
+      min-height: 1050px;
+      width: 100%;
+      margin-bottom: -230px;
+    }
+
+    &__slogan {
+      width: $container-sm;
+    }
+
+    &__idea-popup-wrapper {
+      width: calc(100vw - 250px);
+    }
+  }
+}
+
+@media screen and (max-width: calc(#{$screen-sm} - 1px)) {
+  .position-idea {
+    &__wrapper {
+      gap: $gap-xs;
+      width: $container-xs;
+      margin: 0 auto 10px;
+      padding: 0 $padding-xs;
+
+      &::before {
+        width: 100vw;
+        left: calc((#{$container-xs} - 100vw) / 2);
+      }
+    }
+
+    &__column {
+      display: flex;
+      flex-direction: column;
+      width: $cols-2-xs;
+      min-height: 600px;
+    }
+
+    &__title {
+      width: $cols-2-xs;
+      margin: 100px 0 54px;
+      font-size: 50px;
+      text-align: left;
+    }
+
+    &__question-list {
+      display: flex;
+      flex-direction: column;
+      width: $cols-2-xs;
+    }
+
+    &__question {
+      width: $cols-2-xs;
+      font-size: 16px;
+      line-height: 23px;
+    }
+
+    &__view-full-vers-link {
+      width: 100%;
+      min-height: 74px;
+      margin: 47px 0 23px;
+      border: none;
+    }
+
+    &__download-full-vers-link {
+      width: 323px;
+      margin: 0 0 23px;
+    }
+
+    &__chepa-img-wrapper {
+      width: 100%;
+      height: 279px;
+      margin-top: 85px;
+
+      &::before {
+        display: none;
+      }
+
+      &::after {
+        @include pseudo();
+        @include sprite($position-sr-logo-xs);
+        top: 107px;
+        left: 0;
+        z-index: 2;
+        width: 40px;
+        height: 53px;
+      }
+    }
+
+    &__chepa-img {
+      width: 100%;
+      height: 317px;
+      object-fit: contain;
+      object-position: left 35px top;
+    }
+
+    &__text-wrapper {
+      width: $cols-2-xs;
+      border-radius: 4px;
+      padding: 24px $gap-xs 32px;
+    }
+
+    &__text {
+      font-size: 14px;
+      line-height: 22px;
+      margin-bottom: 1.5em;
+    }
+
+    &__text-sign {
+      font-size: 14px;
+      line-height: 22px;
+      letter-spacing: 0.25px;
+    }
+
+    &__slogan-wrapper {
+      position: relative;
+      @include polygonBackground($simpleRombusShapeXS, $yellow-color);
+      min-height: 1050px;
+      width: 100%;
+      margin-bottom: -70px;
+      padding: 100px 0;
+    }
+
+    &__slogan {
+      margin: 0 auto 20px;
+      width: $cols-2-xs;
+      font-family: $ff-bebas-neue;
+      font-size: 50px;
+      line-height: 1em;
+    }
+
+    &__join-btn {
+      width: $cols-2-xs;
+      height: 62px;
+    }
+
+    &__full-text {
+      display: none;
+    }
+
+    &__idea-popup-wrapper {
+      max-width: 700px;
+      width: calc(100vw - 200px);
+    }
+  }
+}

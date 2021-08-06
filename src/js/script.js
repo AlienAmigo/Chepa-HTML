@@ -173,13 +173,12 @@ ready(function () {
     );
 
     mySubmenuAnchorLinks.forEach((el) => {
-      const blockID = el.getAttribute("href").substr(1);
-      const targetElem = document.getElementById(blockID);
-      let targetCoordinates =
-        targetElem.getBoundingClientRect().y + pageYOffset;
-
-      el.addEventListener("click", (e) => {
-        e.preventDefault();
+      el.addEventListener("click", (ev) => {
+        ev.preventDefault();
+        const blockID = ev.target.getAttribute("href").substr(1);
+        const targetElem = document.getElementById(blockID);
+        let targetCoordinates =
+          targetElem.getBoundingClientRect().y + pageYOffset;
         window.scrollTo(0, targetCoordinates - 200);
       });
     });
@@ -567,7 +566,7 @@ ready(function () {
       type: "carousel",
       startAt: 0,
       perView: 1,
-      animationDuration: 1100,
+      animationDuration: 0,
     });
     myLawsGlideSlider.mount();
   }

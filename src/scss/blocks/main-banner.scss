@@ -107,3 +107,142 @@
     list-style: none;
   }
 }
+
+@media screen and (max-width: calc(#{$screen-lg} - 1px)) {
+  .main-banner {
+    height: 638px;
+
+    &__sr-logo {
+      display: none;
+    }
+
+    &__cvs-wrapper {
+      top: 209px;
+    }
+
+    &__cvs-logo {
+      top: 8px;
+      left: unset;
+      right: calc((100vw - #{$container-sm}) / 2 + 16px);
+      width: auto;
+      height: 60px;
+      object-fit: contain;
+    }
+
+    &__cvs-text {
+      display: none;
+    }
+
+    &__cvs-link {
+      top: 100px;
+      left: calc((100vw - #{$container-sm}) / 2 + 515px);
+      font-size: 13px;
+
+      /* stylelint-disable-next-line */
+      & > i {
+        display: none;
+      }
+    }
+
+    &__title {
+      top: 52px;
+      right: calc((100vw - #{$container-sm}) / 2 + 92px);
+      width: 290px;
+      height: auto;
+      font-size: 57px;
+      line-height: 1em;
+
+      span {
+        display: inline-block;
+        font-size: 57px;
+        line-height: 1em;
+      }
+    }
+
+    &__photo {
+      position: absolute;
+      bottom: 0;
+      left: calc((100vw - #{$container-sm}) / 2 - 40px);
+      height: unset;
+      object-fit: contain;
+      object-position: center bottom;
+      transform: none;
+    }
+
+    &__appointment-list {
+      position: absolute;
+      top: 390px;
+      left: calc((100vw - #{$container-sm}) / 2 + 515px);
+      right: unset;
+      width: 205px;
+    }
+
+    &__appointment {
+      margin-bottom: 16px;
+      font-size: 12px;
+      line-height: 17px;
+    }
+  }
+}
+
+@media screen and (max-width: calc(#{$screen-sm} - 1px)) {
+  .main-banner {
+    margin-bottom: 25px;
+    height: 755px;
+    background-color: $party-color;
+
+    &__cvs-wrapper {
+      top: unset;
+      bottom: 0;
+      height: 57px;
+    }
+
+    &__cvs-logo {
+      top: 6px;
+      left: 50%;
+      width: auto;
+      height: 51px;
+      transform: translateX(-50%);
+    }
+
+    &__cvs-link {
+      display: none;
+    }
+
+    &__title {
+      top: 32px;
+      left: calc((100vw - #{$container-xs}) / 2 + 48px);
+      right: unset;
+      width: 250px;
+      height: auto;
+      font-size: 50px;
+      line-height: 51px;
+      letter-spacing: 0.02em;
+
+      span {
+        font-size: 50px;
+        line-height: 51px;
+      }
+    }
+
+    &__photo {
+      position: absolute;
+      bottom: 57px;
+      left: 50%;
+      height: auto;
+      object-fit: contain;
+      object-position: center bottom;
+      transform: translateX(-50%);
+    }
+
+    &__appointment-list {
+      top: 151px;
+      left: calc((100vw - #{$container-xs}) / 2 + 48px);
+      width: 260px;
+    }
+
+    &__appointment {
+      margin-bottom: 12px;
+    }
+  }
+}

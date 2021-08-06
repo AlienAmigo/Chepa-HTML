@@ -79,11 +79,12 @@
     padding: 0 calc(#{$cols-1-lg} + #{$gap-lg});
 
     .action-card {
+
       &__title {
         margin-bottom: 12px;
         order: 0;
         font-family: $ff-bebas-neue;
-        font-weight: bold;
+        font-weight: 600;
         font-size: 60px;
         line-height: 1em;
       }
@@ -144,6 +145,7 @@
 }
 
 @media screen and (max-width: calc(#{$screen-lg} - 1px)) {
+
   .action-card {
     width: $cols-3-sm;
 
@@ -160,6 +162,7 @@
       padding: 0;
 
       .action-card {
+
         &__title {
           margin-bottom: 12px;
           order: 0;
@@ -214,6 +217,7 @@
 }
 
 @media screen and (max-width: calc(#{$screen-sm} - 1px)) {
+
   .action-card {
     width: $cols-2-xs;
 
@@ -273,6 +277,7 @@
       padding: 0;
 
       .action-card {
+
         &__title {
           font-size: 50px;
         }

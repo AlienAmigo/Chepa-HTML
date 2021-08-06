@@ -39,6 +39,7 @@
 }
 
 @media screen and (max-width: calc(#{$screen-lg} - 1px)) {
+  
   .chepa-banner {
     height: 570px;
     background: url('../img/chepa-banner.jpg') no-repeat center top / cover;

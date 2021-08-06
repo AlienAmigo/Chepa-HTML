@@ -1,5 +1,4 @@
 .main-page {
-
   &__bio {
     @include polygonBackground($mainBioShape, $yellow-color);
     position: relative;
@@ -163,5 +162,301 @@
     width: $container-lg;
     padding-bottom: 200px;
     margin: 0 auto;
+  }
+}
+
+@media screen and (max-width: calc(#{$screen-lg} - 1px)) {
+  .main-page {
+    &__bio {
+      @include polygonBackground($simpleRombusShapeSM, $yellow-color);
+      min-height: unset;
+      margin-bottom: 0;
+      padding-bottom: 180px;
+
+      &::before {
+        top: -155px;
+        height: calc(100% + 150px);
+      }
+    }
+
+    &__bio-title.page__title {
+      margin-left: 0;
+      padding-left: 0;
+    }
+
+    &__view-full-bio-link {
+      @include hover();
+      margin: 0 auto;
+    }
+
+    &__bio-right-column {
+      margin-top: 0;
+    }
+
+    &__results {
+      @include polygonBackground($simpleRombusShapeSM, $gray-light-color);
+      min-height: auto;
+      margin-top: 0;
+      margin-bottom: -100px;
+
+      &::before {
+        top: -160px;
+        height: calc(100% + 250px);
+      }
+
+      & .results__statistic-col {
+        display: none;
+      }
+    }
+
+    &__results-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      position: relative;
+      width: $container-sm;
+      margin: 0 auto;
+      padding: 0 $padding-sm;
+    }
+
+    &__results-title {
+      width: 100%;
+      padding-left: 0;
+      text-align: left;
+    }
+
+    &__results-about-wrapper {
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      padding: 80px 118px;
+
+      &::before {
+        @include pseudo();
+        z-index: -1;
+        top: 0;
+        left: 0;
+        width: $cols-10-lg;
+        height: 100%;
+        border-radius: 6px;
+        background-color: $white-color;
+      }
+    }
+
+    &__results-about-text {
+      margin-bottom: 1.4em;
+      font-size: 16px;
+      line-height: 30px;
+      letter-spacing: 0.25px;
+
+      & b {
+        font-weight: 600;
+      }
+    }
+
+    &__results-bio-wrapper {
+      width: $container-sm;
+      padding: 70px $padding-sm 72px;
+    }
+
+    &__view-all-results-link {
+      @include hover();
+      font-weight: 600;
+      font-size: 16px;
+      line-height: 30px;
+      letter-spacing: 0.25px;
+      color: $orange-color;
+      text-decoration: none;
+
+      &,
+      &:visited {
+        color: $orange-color;
+      }
+
+      &:active {
+        color: $main-color;
+      }
+    }
+
+    &__join {
+      @include polygonBackground($simpleRombusShapeSM, $yellow-color);
+      height: 900px;
+      min-height: unset;
+      margin-bottom: 0;
+    }
+
+    &__news {
+      @include polygonBackground($simpleRombusShapeSM, $gray-light-color);
+      width: 100vw;
+      margin: 0 auto -15px;
+
+      &::before {
+        top: -215px;
+        height: calc(100% + 220px);
+      }
+    }
+    s &__23laws {
+      @include polygonBackground($simpleRectangleShape, $gray-light-color);
+      margin-top: 200px;
+
+      &::before {
+        top: 180px;
+      }
+
+      .law-card:nth-of-type(7),
+      .law-card:nth-of-type(8),
+      .law-card:nth-of-type(9) {
+        display: none;
+      }
+    }
+
+    &__23laws-title {
+      width: $cols-6-sm;
+      margin-bottom: 45px;
+      padding-left: 0;
+      text-align: left;
+    }
+
+    &__news-wrapper {
+      width: $container-sm;
+      padding-bottom: 300px;
+      margin: 0 auto;
+      padding: 0 $padding-sm;
+    }
+  }
+}
+
+@media screen and (max-width: calc(#{$screen-sm} - 1px)) {
+  .main-page {
+    &__bio {
+      @include polygonBackground($simpleRombusShapeXS, $yellow-color);
+      position: relative;
+      min-height: unset;
+      margin-bottom: -15px;
+
+      &::before {
+        top: -105px;
+        height: calc(100% + 200px);
+      }
+    }
+
+    &__bio-title.page__title {
+      margin-left: 0;
+      padding-left: 0;
+    }
+
+    &__view-full-bio-link {
+      width: 250px;
+      height: 74px;
+      margin: 30px auto 0;
+      border-radius: 6px;
+      color: $text-color;
+      font-size: 14px;
+      line-height: 22px;
+    }
+
+    &__bio-right-column {
+      margin-top: 0;
+    }
+
+    &__results {
+      @include polygonBackground($simpleRombusShapeXS, $gray-light-color);
+      margin-top: 0;
+      margin-bottom: 0;
+
+      &::before {
+        top: -50px;
+        height: calc(100% + 80px);
+      }
+    }
+
+    &__results-wrapper {
+      width: $container-xs;
+    }
+
+    &__results-title {
+      width: 100%;
+      text-align: left;
+    }
+
+    &__results-about-wrapper {
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      padding: 20px 118px;
+
+      &::before {
+        display: none;
+      }
+    }
+
+    &__results-about-text {
+      margin-bottom: 1.4em;
+      font-size: 16px;
+      line-height: 30px;
+      letter-spacing: 0.25px;
+
+      & b {
+        font-weight: 600;
+      }
+    }
+
+    &__results-bio-wrapper {
+      width: $cols-2-xs;
+      margin-top: 20px;
+      padding: 40px $padding-sm 30px;
+      border-radius: 6px;
+      background-color: $white-color;
+      font-size: 14px;
+    }
+
+    &__join {
+      @include polygonBackground($simpleRombusShapeXS, $yellow-color);
+      height: auto;
+      min-height: unset;
+      margin-bottom: 0;
+    }
+
+    &__news {
+      @include polygonBackground($simpleRombusShapeXS, $gray-light-color);
+      width: 100vw;
+      margin: 0 auto -15px;
+
+      &::before {
+        top: -100px;
+        height: calc(100% + 110px);
+      }
+    }
+
+    &__23laws {
+      @include polygonBackground($simpleRectangleShape, $gray-light-color);
+      margin: 0 0 50px;
+
+      &::before {
+        top: 180px;
+      }
+
+      .law-card:nth-of-type(5),
+      .law-card:nth-of-type(6),
+      .law-card:nth-of-type(7),
+      .law-card:nth-of-type(8),
+      .law-card:nth-of-type(9) {
+        display: none;
+      }
+    }
+
+    &__23laws-title {
+      width: $cols-2-xs;
+      margin-bottom: 45px;
+      padding-left: 0;
+      text-align: left;
+    }
+
+    &__news-wrapper {
+      width: $container-xs;
+      padding-bottom: 100px;
+      margin: 0 auto;
+      padding: 0 $padding-xs;
+    }
   }
 }

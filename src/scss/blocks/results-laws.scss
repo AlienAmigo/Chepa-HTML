@@ -216,3 +216,333 @@
     text-decoration: none;
   }
 }
+
+@media screen and (max-width: calc(#{$screen-lg} - 1px)) {
+  .results-laws {
+    gap: $gap-sm;
+    width: $container-sm;
+    margin: 0 auto;
+    padding: 0 $padding-sm;
+    min-height: 500px;
+
+    &::before {
+      top: -20px;
+      left: calc((#{$container-sm} - 100vw) / 2);
+    }
+
+    &__gd-logo {
+      margin: 0;
+    }
+
+    &__list-wrapper {
+      width: $cols-6-sm;
+    }
+
+    &__subtitle {
+      width: 480px;
+      margin: 200px 0 12px;
+    }
+
+    &__info-wrapper {
+      position: absolute;
+      z-index: 7;
+      top: 0;
+      left: unset;
+      right: 0;
+      width: 466px;
+      padding-left: 70px;
+    }
+
+    &__info-title {
+      margin-bottom: 20px;
+      text-align: right;
+
+      span {
+        display: block;
+        font-weight: 600;
+        font-size: 130px;
+        line-height: 1em;
+        margin-left: -70px;
+        -webkit-text-stroke-color: $text-color;
+        -webkit-text-stroke-weight: 2px;
+      }
+    }
+
+    &__info-text {
+      position: absolute;
+      top: 140px;
+      left: -237px;
+      width: 330px;
+      font-size: 12px;
+      line-height: 20px;
+      letter-spacing: 0.25px;
+    }
+
+    &__slider {
+      position: relative;
+
+      & .glide__track {
+        overflow-y: visible;
+      }
+    }
+
+    &__slide {
+      position: relative;
+      list-style: none;
+
+      &:not(.glide__slide--active) {
+        height: 450px;
+      }
+    }
+
+    &__slide-block1 {
+      width: 599px;
+      min-height: 212px;
+      padding: 40px 32px 35px;
+    }
+
+    &__slide-block1-date {
+      margin-bottom: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 150%;
+    }
+
+    &__slide-block1-text {
+      font-size: 14px;
+      line-height: 150%;
+    }
+
+    &__slide-block2 {
+      width: 455px;
+      margin: 182px 0 0 auto;
+      border-radius: 6px;
+      padding: 30px 30px;
+    }
+
+    &__slide-block2-text {
+      font-size: 16px;
+      line-height: 24px;
+      letter-spacing: 0.25px;
+      color: $white-color;
+    }
+
+    &__slider-buttons-wrapper {
+      display: flex;
+      gap: $gap-sm;
+      position: absolute;
+      top: 262px;
+      left: 0;
+      z-index: 3;
+    }
+
+    &__slider-button {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: $cols-1-sm;
+      padding: 9px 0 8px;
+    }
+
+    &__bio-wrapper {
+      width: 100%;
+      margin: 70px 0;
+      padding-left: 0;
+    }
+
+    &__bio-text {
+      margin-bottom: 1.8em;
+      font-size: 16px;
+      line-height: 30px;
+      letter-spacing: 0.25px;
+    }
+
+    &__bio-view-all-link {
+      @include hover();
+      color: $orange-color;
+      font-weight: 600;
+      font-size: 16px;
+      line-height: 30px;
+      letter-spacing: 0.25px;
+      text-decoration: none;
+    }
+
+    &__statistic-col {
+      display: none;
+    }
+  }
+}
+
+@media screen and (max-width: calc(#{$screen-sm} - 1px)) {
+  .results-laws {
+    gap: $gap-xs;
+    width: $container-xs;
+    margin: 0 auto;
+    padding: 50px $padding-xs 0 ;
+
+    &::before {
+      @include pseudo();
+      top: -35px;
+      left: calc((#{$container-xs} - 100vw) / 2);
+      z-index: -2;
+      width: 100vw;
+      height: 805px;
+      background-color: $gray-light-color;
+    }
+
+    &__list-wrapper {
+      position: relative;
+      width: $cols-2-xs;
+    }
+
+    &__gd-logo {
+      width: 101px;
+      height: 101px;
+      margin: 133px 0 0;
+      border-radius: 50%;
+      background-color: $white-color;
+      overflow: hidden;
+    }
+
+    &__subtitle {
+      width: 100%;
+      margin: 170px 0 12px;
+      font-weight: 300;
+      font-size: 16px;
+      line-height: 24px;
+      letter-spacing: 0.25px;
+    }
+
+    &__info-wrapper {
+      position: absolute;
+      z-index: 7;
+      top: 25px;
+      left: unset;
+      right: 0;
+      width: 100%;
+      padding-left: 0;
+    }
+
+    &__info-title {
+      margin-bottom: 20px;
+      font-weight: 600;
+      font-size: 24px;
+      line-height: 25px;
+      word-spacing: 999px;
+      text-align: right;
+
+      span {
+        display: block;
+        width: 100%;
+        margin: 0;
+        font-weight: 600;
+        font-size: 90px;
+        line-height: 110px;
+        word-spacing: 0;
+        -webkit-text-stroke-color: $text-color;
+        -webkit-text-stroke-weight: 2px;
+      }
+    }
+
+    &__info-text {
+      top: 225px;
+      left: 0;
+      width: $cols-2-xs;
+      font-size: 12px;
+      line-height: 20px;
+      letter-spacing: 0.25px;
+    }
+
+    &__slider {
+      position: relative;
+
+      & .glide__track {
+        overflow-y: visible;
+      }
+    }
+
+    &__slide {
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      list-style: none;
+
+      &:not(.glide__slide--active) {
+        height: 450px;
+      }
+    }
+
+    &__slide-block1 {
+      position: relative;
+      top: 0;
+      left: 0;
+      width: $cols-2-xs;
+      min-height: unset;
+      padding: 40px $padding-xs 38px;
+    }
+
+    &__slide-block1-date {
+      margin-bottom: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 150%;
+    }
+
+    &__slide-block1-text {
+      font-size: 14px;
+      line-height: 150%;
+    }
+
+    &__slide-block2 {
+      width: $cols-2-xs;
+      margin: 0;
+      padding: 30px $padding-xs;
+    }
+
+    &__slide-block2-number {
+      margin-bottom: 18px;
+      font-size: 14px;
+      line-height: 150%;
+      color: $white-color;
+    }
+
+    &__slider-buttons-wrapper {
+      display: flex;
+      gap: 16px;
+      position: relative;
+      z-index: 3;
+      top: unset;
+      bottom: unset;
+      left: unset;
+      right: unset;
+      margin: 32px 0 0;
+    }
+
+    &__slider-button {
+      padding: 9px 18px 8px;
+    }
+
+    &__bio-wrapper {
+      width: $cols-2-xs;
+      margin: 70px 0;
+      padding-left: 0;
+    }
+
+    &__bio-text {
+      margin-bottom: 1.8em;
+      font-size: 16px;
+      line-height: 30px;
+      letter-spacing: 0.25px;
+    }
+
+    &__bio-view-all-link {
+      @include hover();
+      color: $orange-color;
+      font-weight: 600;
+      font-size: 16px;
+      line-height: 30px;
+      letter-spacing: 0.25px;
+      text-decoration: none;
+    }
+  }
+}

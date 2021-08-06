@@ -12,7 +12,7 @@
   }
 
   &__title {
-  margin-bottom: 27px;
+    margin-bottom: 27px;
     font-family: $ff-bebas-neue;
     font-size: 60px;
     line-height: 99.5%;
@@ -121,7 +121,7 @@
   &__table {
     width: 100%;
     margin: 0 0 1.5em;
-      font-size: 14px;
+    font-size: 14px;
     line-height: 120%;
     border-collapse: collapse;
 
@@ -137,6 +137,60 @@
       border: 1px solid $text-color;
       font-size: 12px;
       text-align: center;
+    }
+  }
+}
+
+@media screen and (max-width: calc(#{$screen-lg} - 1px)) {
+  .law {
+    @include scroll-style();
+    padding-right: 0;
+
+    &__title {
+      font-size: 60px;
+
+    }
+
+    &__tabs {
+      gap: 8px 5px;
+      width: 100%;
+      margin-bottom: 30px;
+    }
+
+    &__tab {
+      padding: 4px 12px;
+    }
+
+    &__wrapper {
+      padding: 0 15px 0 0;
+    }
+  }
+}
+
+@media screen and (max-width: calc(#{$screen-sm} - 1px)) {
+  .law {
+    &__concept-label {
+      margin-bottom: 24px;
+    }
+
+    &__title {
+      margin-bottom: 20px;
+      font-size: 50px;
+    }
+
+    &__tabs {
+      gap: 8px 4px;
+      width: 100%;
+      margin-bottom: 20px;
+    }
+
+    &__tab {
+      padding: 4px 14px;
+    }
+
+    &__slogan {
+      max-width: 100%;
+      margin-top: 35px;
     }
   }
 }

@@ -10,6 +10,14 @@
 
   &--hidden {
     display: none;
+
+    &:nth-of-type(5),
+    &:nth-of-type(6),
+    &:nth-of-type(7),
+    &:nth-of-type(8),
+    &:nth-of-type(9) {
+      display: flex;
+    }
   }
 
   /* stylelint-disable-next-line */
@@ -72,5 +80,60 @@
     text-decoration: none;
     color: $orange-color;
     cursor: pointer;
+  }
+}
+
+@media screen and (max-width: calc(#{$screen-lg} - 1px)) {
+  .law-card {
+    width: $cols-3-sm;
+    border-radius: 4px;
+    padding: 24px 19px;
+    background-color: $white-color;
+
+    &--hidden {
+      display: none;
+
+      &:nth-of-type(7),
+      &:nth-of-type(8),
+      &:nth-of-type(9) {
+        display: none;
+      }
+    }
+  }
+}
+
+@media screen and (max-width: calc(#{$screen-sm} - 1px)) {
+  .law-card {
+    position: relative;
+    width: 100%;
+    height: max-content;
+    padding: 24px 18px;
+
+    &--hidden {
+      display: none;
+
+      &:nth-of-type(5),
+      &:nth-of-type(6),
+      &:nth-of-type(7),
+      &:nth-of-type(8),
+      &:nth-of-type(9) {
+        display: none;
+      }
+    }
+
+    &__read-more-btn {
+      @include hover();
+      width: max-content;
+      border: 0;
+      background-color: $transparent-color;
+      font-family: $ff-montserrat;
+      font-weight: 600;
+      font-size: 13px;
+      line-height: 24px;
+      letter-spacing: 0.25px;
+      text-decoration: none;
+      color: $orange-color;
+      cursor: pointer;
+    }
   }
 }

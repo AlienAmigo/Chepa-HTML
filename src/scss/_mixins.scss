@@ -48,7 +48,7 @@
 
 // защита о текстового переполнения (многострочное)
 @mixin paragraph-text-overflow($lines-count: 3) {
-  display: -webkit-box;
+  display: -webkit-box; /* stylelint-disable-line value-no-vendor-prefix*/
   overflow: hidden;
   -webkit-line-clamp: $lines-count; /* stylelint-disable-line property-no-vendor-prefix */
   -webkit-box-orient: vertical; /* stylelint-disable-line property-no-vendor-prefix */

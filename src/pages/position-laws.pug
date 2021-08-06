@@ -15,10 +15,10 @@ block header
 block content
   include ../pug/blocks/position/data-23laws.pug
   .position-laws
-    h1.page__title.position-laws__title 23 закона Алексея Чепы
+    h1.page__title.position-laws__title 23 закона Алексея&nbsp;Чепы
     .position-laws__wrapper
       - for(let i = 0; i < data23Laws.length; i++)
-        - if(i <= 8)
+        - if(i <= 3)
           .law-card(data-law-id=`${i}`)
             .law-card__number= `Закон ${i+1}`
             .law-card__title= data23Laws[i].title && `«${data23Laws[i].title}»`
@@ -26,12 +26,12 @@ block content
             .law-card__descr(title=`${data23Laws[i].comment}`)= data23Laws[i].comment
             button.law-card__read-more-btn(data-law-id=`${i}`) Читать полностью
         - else
-          - if (i == 9)
-            button.btn.btn--view-full.position-laws__show-more-btn Показать ещё
-          - if (i >= 9)
+          - if (i >= 3)
             .law-card.law-card--hidden(data-law-id=`${i}`)
               .law-card__number= `Закон ${i+1}`
               .law-card__title= data23Laws[i].title && `«${data23Laws[i].title}»`
               .law-card__slogan= data23Laws[i].slogan
               .law-card__descr(title=`${data23Laws[i].comment}`)= data23Laws[i].comment
               button.law-card__read-more-btn(data-law-id=`${i}`) Читать полностью
+          - if (i == 8)
+            button.btn.btn--view-full.position-laws__show-more-btn Показать ещё

@@ -57,7 +57,6 @@
     width: 750px;
 
     .paradigma {
-
       &__text {
         width: auto;
         margin: 0 0 1em;
@@ -66,6 +65,45 @@
       &__hidden-text-wrapper {
         display: block;
       }
+    }
+  }
+}
+
+@media screen and (max-width: calc(#{$screen-lg} - 1px)) {
+  .paradigma {
+    margin-bottom: 200px;
+
+    &__wrapper {
+      width: $cols-6-lg;
+      margin: 80px auto 0;
+    }
+
+    &__text {
+      width: 100%;
+    }
+  }
+}
+
+@media screen and (max-width: calc(#{$screen-sm} - 1px)) {
+  .paradigma {
+    margin-bottom: 180px;
+
+    &__wrapper {
+      width: $cols-2-xs;
+      margin: 0 auto;
+    }
+
+    &__hidden-text-wrapper {
+      display: none;
+    }
+
+    &__title {
+      margin-bottom: 24px;
+      line-height: 1.2em;
+    }
+
+    &__view-all-btn {
+      margin: 0 auto 0 0;
     }
   }
 }

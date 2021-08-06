@@ -2,7 +2,7 @@
   position: relative;
   width: $cols-10-lg;
   margin: 0 auto;
-  border-radius: 0 6px;
+  border-radius: 0 0 6px 6px;
   padding: 144px 236px 67px;
   background-color: $white-color;
 
@@ -25,7 +25,7 @@
   }
 
   &__list-item {
-    width: $cols-6-lg;
+    width: 100%;
     margin: 0 0 1.7em 10px;
     padding-left: 0.5em;
     font-size: 14px;
@@ -34,7 +34,7 @@
   }
 
   &__text {
-    width: $cols-6-lg;
+    width: 100%;
     margin: 0 auto;
     font-size: 14px;
     line-height: 24px;
@@ -85,6 +85,110 @@
       &__popup-visible-text-wrapper {
         display: block;
       }
+    }
+  }
+}
+
+@media screen and (max-width: calc(#{$screen-lg} - 1px)) {
+
+  .appeal {
+    width: $cols-6-sm;
+    margin: 0 auto;
+    padding: 80px 0 50px;
+
+    &__popup-visible-text-wrapper {
+      display: none;
+    }
+
+    &__wrapper {
+      width: $cols-4-sm;
+      margin: 0 auto;
+    }
+
+    &__title {
+      width: 100%;
+      margin-bottom: 32px;
+      text-align: left;
+    }
+
+    &__list {
+      display: flex;
+      flex-direction: column;
+      padding-inline-start: 1em;
+      margin-block-start: 0;
+      margin-block-end: 0;
+    }
+
+    &__list-item {
+      margin: 0 0 1.7em 10px;
+      padding-left: 0.5em;
+      font-size: 14px;
+      line-height: 24px;
+      letter-spacing: 0.25px;
+    }
+
+    &__text {
+      font-size: 14px;
+      line-height: 24px;
+      letter-spacing: 0.25px;
+    }
+
+    &__view-full-btn {
+      margin-left: calc(#{$cols-1-sm} + #{$gap-sm});
+    }
+  }
+}
+
+@media screen and (max-width: calc(#{$screen-sm} - 1px)) {
+
+  .appeal {
+    width: $container-xs;
+    margin: 0 auto;
+    padding: 0 $padding-xs 30px;
+    background-color: $white-color;
+
+    &__popup-visible-text-wrapper {
+      display: none;
+    }
+
+    &__wrapper {
+      width: 100%;
+    }
+
+    &__title {
+      width: 100%;
+    }
+
+    &__list-item {
+      width: 100%;
+      margin: 0 0 1.7em 10px;
+      padding-left: 0.5em;
+      font-size: 14px;
+      line-height: 24px;
+      letter-spacing: 0.25px;
+    }
+
+    &__text {
+      width: 100%;
+      margin: 0 auto;
+      font-size: 14px;
+      line-height: 24px;
+      letter-spacing: 0.25px;
+
+      &:not(:last-of-type) {
+        margin-bottom: 1.7em;
+      }
+
+      em {
+        font-style: normal;
+        font-weight: 600;
+      }
+    }
+
+    &__view-full-btn {
+      margin: 24px 0 0;
+      font-size: 14px;
+      line-height: 22px;
     }
   }
 }

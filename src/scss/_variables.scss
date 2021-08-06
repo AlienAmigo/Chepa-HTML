@@ -68,7 +68,7 @@ $cols-xs: 2;
 $gap-xs: 30px;
 $padding-xs: 15px;
 $cols-1-xs: calc((#{$container-xs} - (#{$gap-xs} * (#{$cols-xs} - 1)) - #{$padding-xs}) / #{$cols-xs});
-$cols-2-xs: calc((#{$container-xs} - (#{$gap-xs} * (#{$cols-xs} - 1)) - #{$padding-xs}) / #{$cols-xs} * 2 + #{$gap-xs});
+$cols-2-xs: calc((#{$container-xs} - (#{$gap-xs} * (#{$cols-xs} - 1)) - #{$padding-xs} * 2) / #{$cols-xs} * 2 + #{$gap-xs});
 
 
 // 4. z-index
@@ -98,6 +98,8 @@ $mainBioShapeXS: polygon(0 70px, 100% 0, 100% 100%, 0 calc(100% - 70px));
 $mainResultsShape: polygon(0 210px, 100% 0, 100% calc(100% - 210px), 0 100%);
 
 $positionIdeaShape: polygon(0 210px, 100% 0, 100% 840px, 0 1050px);
+$positionIdeaShapeSM: polygon(0 140px, 100% 0, 100% 910px, 0 1050px);
+$positionIdeaShapeXS: polygon(0 70px, 100% 0, 100% 980px, 0 1050px);
 
 $newsShape: polygon(0 0, 100% 0, 100% calc(100% - 210px), 0 100%);
 $newsShapeSM: polygon(0 0, 100% 0, 100% calc(100% - 140px), 0 100%);
