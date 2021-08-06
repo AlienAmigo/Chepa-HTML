@@ -205,13 +205,30 @@
 @media screen and (max-width: calc(#{$screen-sm} - 1px)) {
   .message-form {
     width: 314px;
+    max-width: calc(100vw - 140px);
     margin: 0 auto;
     border-radius: 6px;
-    padding: 60px 35px 42px 27px;
+    padding: 0;
 
     &__popup-head {
       font-size: 16px;
       letter-spacing: 0;
+    }
+
+    &__submit-btn {
+      justify-content: center;
+      max-width: 100%;
+      margin: 0;
+      padding: 25px 0 25px;
+    }
+
+    &__confidential-info {
+      width: max-content;
+      max-width: 100%;
+      margin-top: 30px;
+      font-size: 12px;
+      line-height: 17px;
+      color: #8a8a8acc;
     }
 
     &--popup {
