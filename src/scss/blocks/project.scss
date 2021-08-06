@@ -177,6 +177,7 @@
       flex-direction: row;
       gap: 14px;
       width: max-content;
+      max-width: 100%;
       margin-top: 25px;
       border-radius: 16px;
       overflow: hidden;
@@ -187,7 +188,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 180px;
+      width: 175px;
       height: 150px;
       text-decoration: none;
 
