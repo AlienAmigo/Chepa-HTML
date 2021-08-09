@@ -255,11 +255,12 @@
 
     &__popup-wrapper {
       width: max-content;
+      max-width: calc(100vw - 120px);
       padding: 0;
 
       .news-article {
         &__title {
-          font-size: 50px;
+          font-size: 40px;
         }
 
         &__date {
