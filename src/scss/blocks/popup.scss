@@ -68,18 +68,23 @@
 }
 
 @media screen and (max-width: calc(#{$screen-sm} - 1px)) {
+  .popup-body {
+    align-self: stretch;
+    max-width: calc(100vw - 40px);
+    max-height: calc(100vh - 50px);
+  }
 
   .popup-inner {
     @include scroll-style();
     display: flex;
     flex-direction: column;
     align-self: stretch;
-    margin: 65px 30px 30px 30px;
+    margin: 50px 25px 25px;
   }
 
   .popup-close {
     right: 25px;
-    top: 30px;
+    top: 25px;
   }
 
 }
