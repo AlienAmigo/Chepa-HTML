@@ -480,7 +480,7 @@ ready(function () {
     });
   }
 
-  // карточки новостей
+  // карточки Мероприятий
   const myActionCards = document.querySelectorAll(".action-card");
   const myActionCardsBtn = document.querySelectorAll(".action-card__more-btn");
 
@@ -526,7 +526,7 @@ ready(function () {
   );
   const myNewsArticles = document.querySelectorAll(".news-article");
 
-  if (myShowMoreNewsArticlesBtn && myNewsArticles) {
+  if (myShowMoreNewsArticlesBtn) {
     myShowMoreNewsArticlesBtn.addEventListener("click", (ev) => {
       myNewsArticles.forEach((el) => {
         el.classList.contains("news-article--hidden") &&
@@ -534,7 +534,9 @@ ready(function () {
       });
       ev.target.style.display = "none";
     });
+  }
 
+  if (myNewsArticles) {
     myNewsArticles.forEach((el) => {
       el.addEventListener("click", () => {
         let myActicleContent = el.innerHTML;
@@ -572,14 +574,16 @@ ready(function () {
   }
 
   // слайдер календаря в разделе «Мероприятия»
-  const myActionCalendarSlider = document.querySelector("#action-calendar-slider");
+  const myActionCalendarSlider = document.querySelector(
+    "#action-calendar-slider"
+  );
   if (myActionCalendarSlider) {
     let myCalendarGlideSlider = new Glide(myActionCalendarSlider, {
       type: "carousel",
       startAt: 0,
       perView: 3,
       gap: 0,
-      focusAt: 'center',
+      focusAt: "center",
       animationDuration: 0,
       bound: true,
 
@@ -590,8 +594,8 @@ ready(function () {
         },
         768: {
           perView: 1,
-        }
-      }
+        },
+      },
     });
     myCalendarGlideSlider.mount();
   }
