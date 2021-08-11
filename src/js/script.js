@@ -172,16 +172,21 @@ ready(function () {
       '.submenu__link[href*="#"]'
     );
 
-    mySubmenuAnchorLinks.forEach((el) => {
-      el.addEventListener("click", (ev) => {
-        ev.preventDefault();
-        const blockID = ev.target.getAttribute("href").substr(1);
-        const targetElem = document.getElementById(blockID);
-        let targetCoordinates =
-          targetElem.getBoundingClientRect().y + pageYOffset;
-        window.scrollTo(0, targetCoordinates - 200);
+    if (mySubmenuAnchorLinks) {
+      mySubmenuAnchorLinks.forEach((el) => {
+        el.addEventListener("click", (ev) => {
+          ev.preventDefault();
+          const blockID = ev.target.getAttribute("href").substr(1);
+          const targetElem = document.getElementById(blockID);
+          let targetCoordinates =
+            targetElem.getBoundingClientRect().y + pageYOffset;
+          window.scrollTo(0, targetCoordinates - 200);
+        });
       });
-    });
+    }
+
+    // выделение активного пункта при прокрутке
+    window.addEventListener('scroll', ev => {});
   }
 
   // Кнопка «Наверх»
