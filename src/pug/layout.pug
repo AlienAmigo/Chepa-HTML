@@ -38,6 +38,7 @@ html(class='page  no-js', lang='ru')
 
   body
     noscript У вас отключен JavaScript. Это пугает.
+    <noscript><div><img src="https://mc.yandex.ru/watch/83851735" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 
     .page__inner
       .page__content
@@ -64,8 +65,7 @@ html(class='page  no-js', lang='ru')
       </svg>
 
 
+    script(src='js/vendors.min.js')
+    script(src='js/script.min.js')
+    script(src='js/metrika.js')
     block page-scripts
-      script(src='js/vendors.min.js')
-      script(src='js/script.min.js')
-      script
-        include ../js/ym.js

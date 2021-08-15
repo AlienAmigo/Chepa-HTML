@@ -22,6 +22,7 @@ let config = {
   addAssets: {
     'src/assets/PartyScenario.pdf' : 'assets/',
     'src/assets/NationalIdeaRF.pdf' : 'assets/',
+    'src/js/metrika.js' : 'js/',
   }
 };
 
