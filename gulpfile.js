@@ -66,40 +66,42 @@ function deploy(cb) {
 exports.deploy = deploy;
 
 function compilePug() {
-  return src(dir.src + "pages/**/*.pug")
-    .pipe(
-      plumber({
-        errorHandler: function (err) {
-          console.log(err.message);
-          this.emit("end");
-        },
-      })
-    )
-    .pipe(pug())
-    // .pipe(
-    //   prettyHtml({
-    //     indent_size: 2,
-    //     indent_char: " ",
-    //     unformatted: ["code", "em", "strong", "span", "i", "b", "br"],
-    //     content_unformatted: [],
-    //   })
-    // )
-    .pipe(
-      replace(/^(\s*)(<button.+?>)(.*)(<\/button>)/gm, "$1$2\n$1  $3\n$1$4")
-    )
-    .pipe(
-      replace(
-        /^( *)(<.+?>)(<script>)([\s\S]*)(<\/script>)/gm,
-        "$1$2\n$1$3\n$4\n$1$5\n"
+  return (
+    src(dir.src + "pages/**/*.pug")
+      .pipe(
+        plumber({
+          errorHandler: function (err) {
+            console.log(err.message);
+            this.emit("end");
+          },
+        })
       )
-    )
-    .pipe(
-      replace(
-        /^( *)(<.+?>)(<script\s+src.+>)(?:[\s\S]*)(<\/script>)/gm,
-        "$1$2\n$1$3$4"
+      .pipe(pug())
+      // .pipe(
+      //   prettyHtml({
+      //     indent_size: 2,
+      //     indent_char: " ",
+      //     unformatted: ["code", "em", "strong", "span", "i", "b", "br"],
+      //     content_unformatted: [],
+      //   })
+      // )
+      .pipe(
+        replace(/^(\s*)(<button.+?>)(.*)(<\/button>)/gm, "$1$2\n$1  $3\n$1$4")
       )
-    )
-    .pipe(dest(dir.build));
+      .pipe(
+        replace(
+          /^( *)(<.+?>)(<script>)([\s\S]*)(<\/script>)/gm,
+          "$1$2\n$1$3\n$4\n$1$5\n"
+        )
+      )
+      .pipe(
+        replace(
+          /^( *)(<.+?>)(<script\s+src.+>)(?:[\s\S]*)(<\/script>)/gm,
+          "$1$2\n$1$3$4"
+        )
+      )
+      .pipe(dest(dir.build))
+  );
 }
 exports.compilePug = compilePug;
 
@@ -290,22 +292,22 @@ exports.build = series(
     copyVideo,
     copyFonts,
     copyAssets
-    )
-    );
+  )
+);
 
-    exports.default = series(
-      clean,
-      parallel(
-        compileStyles,
-        compilePug,
-        processJs,
-        copyJsVendors,
-        generateSVGSprite,
-        generatePngSprite,
-        copyImages,
-        copyVideo,
-        copyFonts,
-        copyAssets
+exports.default = series(
+  clean,
+  parallel(
+    compileStyles,
+    compilePug,
+    processJs,
+    copyJsVendors,
+    generateSVGSprite,
+    generatePngSprite,
+    copyImages,
+    copyVideo,
+    copyFonts,
+    copyAssets
   ),
   serve
 );

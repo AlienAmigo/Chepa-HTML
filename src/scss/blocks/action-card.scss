@@ -272,7 +272,7 @@
     &__popup-wrapper {
       display: flex;
       flex-direction: column;
-      width: calc(100vw - 180px);
+      width: 100%;
       padding: 0;
 
       .action-card {
