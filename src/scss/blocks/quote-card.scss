@@ -31,3 +31,18 @@
     line-height: 22px;
   }
 }
+
+
+@media screen and (max-width: calc(#{$screen-lg} - 1px)) {
+  .quote-card {
+    width: calc(100% - #{$gap-sm} / 2);
+    max-width: $cols-3-sm;
+  }
+}
+
+@media screen and (max-width: calc(#{$screen-sm} - 1px)) {
+  .quote-card {
+    width: 100%;
+    max-width: $cols-2-xs;
+  }
+}

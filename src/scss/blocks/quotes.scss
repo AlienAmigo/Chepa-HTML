@@ -15,4 +15,46 @@
     margin-left: auto;
     margin-right: auto;
   }
+
+  &__popup-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: $gap-lg;
+    width: max-content;
+    align-self: stretch;
+    width: calc(100vw - 200px);
+    padding: 10px 0;
+
+    .quote-card {
+      border: 1px solid $gray-light-color;
+      box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+    }
+  }
+}
+
+@media screen and (max-width: calc(#{$screen-lg} - 1px)) {
+  .quotes {
+    justify-content: center;
+    gap: $gap-sm;
+    width: $container-sm;
+  }
+}
+
+@media screen and (max-width: calc(#{$screen-sm} - 1px)) {
+  .quotes {
+    justify-content: center;
+    gap: $gap-xs;
+    width: $container-xs;
+    width: calc(100vw - 120px);
+
+    &__title {
+      width: $container-xs;
+      padding: $padding-xs;
+    }
+
+    &__popup-wrapper {
+      width: calc(100vw - 120px);
+    }
+  }
 }

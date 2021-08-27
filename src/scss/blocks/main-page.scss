@@ -158,7 +158,6 @@
     text-align: left;
   }
 
-
   &__quotes {
     @include polygonBackground($simpleRombusShape, $gray-light-color);
     width: 100vw;
@@ -307,7 +306,8 @@
         height: calc(100% + 220px);
       }
     }
-    s &__23laws {
+
+    &__23laws {
       @include polygonBackground($simpleRectangleShape, $gray-light-color);
       margin-top: 200px;
 
@@ -327,6 +327,22 @@
       margin-bottom: 45px;
       padding-left: 0;
       text-align: left;
+    }
+
+    &__quotes {
+      @include polygonBackground($simpleRombusShapeSM, $gray-light-color);
+      width: 100vw;
+      margin: 0 auto 150px;
+
+      &::before {
+        top: -140px;
+        height: calc(100% + 300px);
+      }
+    }
+
+    &__quotes-title {
+      width: $container-sm;
+      padding: $padding-sm;
     }
 
     &__news-wrapper {
@@ -462,6 +478,22 @@
       margin-bottom: 45px;
       padding-left: 0;
       text-align: left;
+    }
+
+    &__quotes {
+      @include polygonBackground($simpleRombusShapeXS, $gray-light-color);
+      width: 100vw;
+      margin: 0 auto 150px;
+
+      &::before {
+        top: -70px;
+        height: calc(100% + 180px);
+      }
+    }
+
+    &__quotes-title {
+      width: $container-xs;
+      padding: $padding-xs;
     }
 
     &__news-wrapper {
