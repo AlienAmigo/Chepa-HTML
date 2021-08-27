@@ -1,0 +1,18 @@
+.quotes {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: $gap-lg;
+  width: $container-lg;
+  margin: 0 auto 60px;
+
+  &__title {
+    text-align: center;
+  }
+
+  &__view-all-btn {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}

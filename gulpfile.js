@@ -65,6 +65,14 @@ function deploy(cb) {
 }
 exports.deploy = deploy;
 
+// копирование data-файлов
+function copyData() {
+  return (
+    src(dir.src + "data/*.json").
+    pipe(dest(dir.build + "data"))
+  )
+}
+
 function compilePug() {
   return (
     src(dir.src + "pages/**/*.pug")
@@ -272,6 +280,10 @@ function serve() {
     dir.src + "img/**/*.{jpg,jpeg,png,svg,webp,gif,webmanifest}",
     copyImages
   );
+  watch(
+    dir.src + "data/**/*.json",
+    copyData
+  );
   watch([
     dir.build + "*.html",
     dir.build + "js/*.js",
@@ -291,7 +303,8 @@ exports.build = series(
     copyImages,
     copyVideo,
     copyFonts,
-    copyAssets
+    copyAssets,
+    copyData
   )
 );
 
@@ -307,7 +320,8 @@ exports.default = series(
     copyImages,
     copyVideo,
     copyFonts,
-    copyAssets
+    copyAssets,
+    copyData
   ),
   serve
 );

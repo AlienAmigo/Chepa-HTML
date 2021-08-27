@@ -636,6 +636,51 @@ ready(function () {
     });
   }
 
+  // Цитаты на Главной странице
+  const myQuotes = document.querySelector('#quotes');
+  const myTmpQuote = document.querySelector('#tmp-quote');
+
+  if (myQuotes && myTmpQuote) {
+    const quotesUrl = 'data/data-qoutes.json';
+    let myQuotesData = null;
+
+    const createQuoteCard = (data, index) => {
+      let myTmpNode = myTmpQuote.content.cloneNode(true);
+      myTmpNode.querySelector('.quote-card').dataset.id = `${index}`;
+      myTmpNode.querySelector('.quote-card__num').textContent = `${index + 1}`;
+      myTmpNode.querySelector('.quote-card__slogan').textContent = `«${data['slogan']}»`;
+      myTmpNode.querySelector('.quote-card__text').textContent = `${data['text']}`;
+      console.log(myTmpNode);
+      return myTmpNode;
+    };
+
+    fetch(quotesUrl)
+      .then(response => {
+        return response.json()
+      })
+      .then(json => {
+        myQuotesData = json;
+
+        if (myQuotesData) {
+          for (let i = 0; i < 6 && myQuotesData.length; i++) {
+            myQuotes.appendChild(createQuoteCard(myQuotesData[i], i));
+          }
+        }
+      })
+      .catch (e => {
+        console.log(e)
+      });
+    }
+
+  const myQuotesViewAllBtn = document.querySelector('#view-all-quotes');
+
+  if (myQuotesViewAllBtn) {
+    myQuotesViewAllBtn.addEventListener('click', ev => {
+      
+      popupLibrary.open();
+    });
+  }
+
   // форма обращения в футере
   const myFooterMessageForm = document.querySelector("#footer-form");
 

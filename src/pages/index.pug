@@ -20,5 +20,13 @@ block content
   include ../pug/blocks/index/index-results.pug
   include ../pug/blocks/index/index-23laws.pug
   include ../pug/blocks/index/index-join.pug
+  include ../pug/blocks/index/index-quotes.pug
   include ../pug/blocks/index/index-paradigma.pug
   include ../pug/blocks/index/index-news.pug
+
+block page-bottom
+  template(id="tmp-quote")
+    .quote-card(data-id="0")
+      .quote-card__num
+      .quote-card__slogan
+      .quote-card__text

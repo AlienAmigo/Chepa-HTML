@@ -158,6 +158,18 @@
     text-align: left;
   }
 
+
+  &__quotes {
+    @include polygonBackground($simpleRombusShape, $gray-light-color);
+    width: 100vw;
+    margin: 0 auto 200px;
+
+    &::before {
+      top: -220px;
+      height: calc(100% + 450px);
+    }
+  }
+
   &__news-wrapper {
     width: $container-lg;
     padding-bottom: 200px;
