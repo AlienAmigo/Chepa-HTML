@@ -12,31 +12,31 @@ block content
   .news
     .news__wrapper
       h1.page__title.news__title Новости
-        h3.news__subtitle Видеоматериалы
-        section.news__videos-wrapper
-          .news__big-video-item
-            +ytvideo('ITnbdUNt1YU')
-            .news__video-caption Справедливый вопрос 2
-          .news__small-video-items
-            .news__small-video-item
-              +ytvideo('ydQNoz1aIEA')
-              .news__video-caption Лидеры трех российских партий подписали манифест об объединении
-            .news__small-video-item
-              +ytvideo('nvj63l6l7U4', '/img/news-vid2.jpg')
-              .news__video-caption Стивен Сигал получил членский билет партии «Справедливая Россия&nbsp;— За&nbsp;Правду»&nbsp;— Россия&nbsp;24
-          .news__small-video-wrapper.hidden
-            .news__small-video-item
-              +ytvideo('TarLgh5wKec')
-              .news__video-caption День памяти и&nbsp;скорби. 80-я&nbsp;годовщина начала Великой Отечественной войны
-        button.news__load-more-btn(id="news-show-more-videos") Загрузить еще
-        .main-page__articles-wrapper
-          h3.news__subtitle Cтатьи
-          section.news__articles-wrapper
-            include ../pug/blocks/news/news-data.pug
-            - for (item in newsData)
-              - if (item < 4)
-                +newsCard(newsData[item], item)
-              - if (item == 9)
-                button.news__load-more-btn(id="news-show-more-articles") Загрузить еще
-              - if (item >= 4)
-                +newsCard(newsData[item], item)(class='news-article--hidden')
+      h3.news__subtitle Видеоматериалы
+      section.news__videos-wrapper
+        .news__big-video-item
+          +ytvideo('ITnbdUNt1YU')
+          .news__video-caption Справедливый вопрос 2
+        .news__small-video-items
+          .news__small-video-item
+            +ytvideo('ydQNoz1aIEA')
+            .news__video-caption Лидеры трех российских партий подписали манифест об объединении
+          .news__small-video-item
+            +ytvideo('nvj63l6l7U4', '/img/news-vid2.jpg')
+            .news__video-caption Стивен Сигал получил членский билет партии «Справедливая Россия&nbsp;— За&nbsp;Правду»&nbsp;— Россия&nbsp;24
+        .news__small-video-wrapper.hidden
+          .news__small-video-item
+            +ytvideo('TarLgh5wKec')
+            .news__video-caption День памяти и&nbsp;скорби. 80-я&nbsp;годовщина начала Великой Отечественной войны
+      button.news__load-more-btn(id="news-show-more-videos") Загрузить еще
+      .main-page__articles-wrapper
+        h3.news__subtitle Cтатьи
+        section.news__articles-wrapper
+          include ../pug/blocks/news/news-data.pug
+          - for (item in newsData)
+            - if (item < 4)
+              +newsCard(newsData[item], item)
+            - if (item == 9)
+              button.news__load-more-btn(id="news-show-more-articles") Загрузить еще
+            - if (item >= 4)
+              +newsCard(newsData[item], item)(class='news-article--hidden')

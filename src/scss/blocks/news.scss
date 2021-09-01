@@ -20,6 +20,7 @@
     font-size: 20px;
     line-height: 110%;
     color: $main-color;
+    font-family: $ff-montserrat;
   }
 
   &__video {
@@ -70,6 +71,8 @@
     font-size: 14px;
     line-height: 22px;
     letter-spacing: 0.25px;
+    font-weight: 300;
+    font-family: $ff-montserrat;
   }
 
   &__articles-wrapper {

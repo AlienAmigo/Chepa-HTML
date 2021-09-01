@@ -1,25 +1,25 @@
 .main-page__news
   .main-page__news-wrapper
     h2.page__title.news__title(id="index-news") Новости
-      section.news__video
-        h4.news__subtitle Видеоматериалы
-        .news__videos-wrapper
-          .news__big-video-item
-            +ytvideo('ITnbdUNt1YU')
-            .news__video-caption Справедливый вопрос 2
-          .news__small-video-items
-            .news__small-video-item
-              +ytvideo('ydQNoz1aIEA')
-              .news__video-caption Лидеры трех российских партий подписали манифест об объединении
-            .news__small-video-item
-              +ytvideo('nvj63l6l7U4', '/img/news-vid2.jpg')
-              .news__video-caption Стивен Сигал получил членский билет партии «Справедливая Россия&nbsp;— За&nbsp;Правду»&nbsp;— Россия&nbsp;24
-        a.news__load-more-btn(href=`${routes.news.link}`) Загрузить еще
-      .main-page__articles-wrapper
-        h4.news__subtitle Cтатьи
-        section.news__articles-wrapper
-          include ../news/news-data.pug
-            - for (item in newsData)
-              - if (item < 6)
-                +newsCard(newsData[item], item)
+    section.news__video
+      h4.news__subtitle Видеоматериалы
+      .news__videos-wrapper
+        .news__big-video-item
+          +ytvideo('ITnbdUNt1YU')
+          .news__video-caption Справедливый вопрос 2
+        .news__small-video-items
+          .news__small-video-item
+            +ytvideo('ydQNoz1aIEA')
+            .news__video-caption Лидеры трех российских партий подписали манифест об объединении
+          .news__small-video-item
+            +ytvideo('nvj63l6l7U4', '/img/news-vid2.jpg')
+            .news__video-caption Стивен Сигал получил членский билет партии «Справедливая Россия&nbsp;— За&nbsp;Правду»&nbsp;— Россия&nbsp;24
       a.news__load-more-btn(href=`${routes.news.link}`) Загрузить еще
+    .main-page__articles-wrapper
+      h4.news__subtitle Cтатьи
+      section.news__articles-wrapper
+        include ../news/news-data.pug
+          - for (item in newsData)
+            - if (item < 6)
+              +newsCard(newsData[item], item)
+    a.news__load-more-btn(href=`${routes.news.link}`) Загрузить еще
