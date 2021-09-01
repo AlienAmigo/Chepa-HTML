@@ -526,6 +526,20 @@ ready(function () {
   }
 
   // Новости
+  // Видео
+  const myShowMoreNewsVideosBtn = document.querySelector(
+    "#news-show-more-videos"
+  );
+  const myVideosContainer = document.querySelector('.news__small-video-wrapper');
+
+  if (myShowMoreNewsVideosBtn && myVideosContainer) {
+    myShowMoreNewsVideosBtn.addEventListener('click', ev => {
+      myVideosContainer.classList.remove('hidden');
+      ev.target.style.display = 'none';
+    });
+  }
+
+  // Статьи
   const myShowMoreNewsArticlesBtn = document.querySelector(
     "#news-show-more-articles"
   );
