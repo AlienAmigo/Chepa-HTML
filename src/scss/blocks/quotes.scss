@@ -46,7 +46,6 @@
     justify-content: center;
     gap: $gap-xs;
     width: $container-xs;
-    width: calc(100vw - 120px);
 
     &__title {
       width: $container-xs;
@@ -54,7 +53,7 @@
     }
 
     &__popup-wrapper {
-      width: calc(100vw - 120px);
+      width: calc(100vw - 110px);
     }
   }
 }

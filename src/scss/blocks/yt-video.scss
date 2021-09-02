@@ -26,6 +26,7 @@
 }
 
 .yt-video__button {
+  display: none;
   position: absolute;
   top: 50%;
   left: 50%;
@@ -36,7 +37,6 @@
   transform: translate(-50%, -50%);
   outline: 0;
   cursor: pointer;
-  display: none;
 }
 
 .yt-video__button-shape {
