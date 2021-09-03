@@ -69,6 +69,7 @@
 }
 
 @media screen and (max-width: calc(#{$screen-lg} - 1px)) {
+
   .plan-notarial {
     display: flex;
     flex-direction: column;
@@ -105,6 +106,7 @@
 }
 
 @media screen and (max-width: calc(#{$screen-sm} - 1px)) {
+
   .plan-notarial {
     display: flex;
     flex-direction: column;
@@ -161,5 +163,4 @@
       }
     }
   }
-
 }

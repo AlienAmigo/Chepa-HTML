@@ -1,8 +1,8 @@
 .quotes {
   display: flex;
+  flex-wrap: wrap;
   flex-direction: row;
   justify-content: space-between;
-  flex-wrap: wrap;
   gap: $gap-lg;
   width: $container-lg;
   margin: 0 auto 60px;
@@ -19,21 +19,21 @@
   &__popup-wrapper {
     display: flex;
     flex-wrap: wrap;
+    align-self: stretch;
     justify-content: center;
     gap: $gap-lg;
-    width: max-content;
-    align-self: stretch;
     width: calc(100vw - 200px);
     padding: 10px 0;
 
     .quote-card {
       border: 1px solid $gray-light-color;
-      box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     }
   }
 }
 
 @media screen and (max-width: calc(#{$screen-lg} - 1px)) {
+
   .quotes {
     justify-content: center;
     gap: $gap-sm;
@@ -42,6 +42,7 @@
 }
 
 @media screen and (max-width: calc(#{$screen-sm} - 1px)) {
+
   .quotes {
     justify-content: center;
     gap: $gap-xs;

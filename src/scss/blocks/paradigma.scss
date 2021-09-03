@@ -57,6 +57,7 @@
     width: 750px;
 
     .paradigma {
+
       &__text {
         width: auto;
         margin: 0 0 1em;
@@ -70,6 +71,7 @@
 }
 
 @media screen and (max-width: calc(#{$screen-lg} - 1px)) {
+
   .paradigma {
     margin-bottom: 200px;
 
@@ -81,10 +83,27 @@
     &__text {
       width: 100%;
     }
+
+    &__popup-wrapper {
+      width: 100%;
+
+      .paradigma {
+
+        &__text {
+          width: auto;
+          margin: 0 0 1em;
+        }
+
+        &__hidden-text-wrapper {
+          display: block;
+        }
+      }
+    }
   }
 }
 
 @media screen and (max-width: calc(#{$screen-sm} - 1px)) {
+
   .paradigma {
     margin-bottom: 180px;
 
@@ -104,6 +123,26 @@
 
     &__view-all-btn {
       margin: 0 auto 0 0;
+    }
+
+    &__popup-wrapper {
+      width: 100%;
+
+      .paradigma {
+
+        &__title {
+          font-size: 28px;
+        }
+
+        &__text {
+          width: auto;
+          margin: 0 0 1em;
+        }
+
+        &__hidden-text-wrapper {
+          display: block;
+        }
+      }
     }
   }
 }

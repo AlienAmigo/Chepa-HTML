@@ -1,13 +1,14 @@
 .up-btn {
+
   /* stylelint-disable-next-line */
   // @extend .i-up-btn;
   display: none;
   align-items: center;
   justify-content: center;
-  bottom: 32px;
-  right: calc(#{$cols-2-lg} + #{$gap-lg});
-  z-index: $zIndexUpBtn;
   position: fixed;
+  z-index: $zIndexUpBtn;
+  right: calc(#{$cols-2-lg} + #{$gap-lg});
+  bottom: 32px;
   width: 80px;
   height: 80px;
   border-radius: 50%;
@@ -16,30 +17,31 @@
 
   /* stylelint-disable-next-line */
   @-webkit-keyframes fadeInUpBtn {
-    
+
     from {
       opacity: 0;
-      -webkit-transform: translate3d(0, 100%, 0);
+      -webkit-transform: translate3d(0, 100%, 0); /* stylelint-disable-line property-no-vendor-prefix */
       transform: translate3d(0, 100%, 0);
     }
 
     to {
       opacity: 0.35;
-      -webkit-transform: translate3d(0, 0, 0);
+      -webkit-transform: translate3d(0, 0, 0); /* stylelint-disable-line property-no-vendor-prefix */
       transform: translate3d(0, 0, 0);
     }
   }
 
   @keyframes fadeInUpBtn {
+
     from {
       opacity: 0;
-      -webkit-transform: translate3d(0, 100%, 0);
+      -webkit-transform: translate3d(0, 100%, 0); /* stylelint-disable-line property-no-vendor-prefix */
       transform: translate3d(0, 100%, 0);
     }
 
     to {
       opacity: 0.35;
-      -webkit-transform: translate3d(0, 0, 0);
+      -webkit-transform: translate3d(0, 0, 0); /* stylelint-disable-line property-no-vendor-prefix */
       transform: translate3d(0, 0, 0);
     }
   }
@@ -52,16 +54,16 @@
   &.active {
     display: flex;
     visibility: visible;
+    transition: opacity 0.25s ease-in;
     animation: fadeInUpBtn 0.5s ease;
     opacity: 0.35;
-    transition: opacity 0.25s ease-in;
 
     &:hover {
       opacity: 1;
 
       &::before {
         @include pseudo();
-        content: "Наверх";
+        content: 'Наверх';
         top: -26px;
         left: 50%;
         width: 100%;
@@ -78,15 +80,18 @@
 }
 
 @media screen and (max-width: calc(#{$screen-lg} - 1px)) {
+
   .up-btn {
-    right: calc((100vw - #{$screen-sm}) / 2);
+    right: calc((100vw - #{$screen-sm}) / 2 + #{$padding-sm});
     width: 54px;
     height: 54px;
 
     &.active {
+
       &:hover {
+
         &::before {
-          content: "Наверх";
+          content: 'Наверх';
           width: max-content;
           font-size: 14px;
           line-height: 18px;
@@ -97,16 +102,19 @@
 }
 
 @media screen and (max-width: calc(#{$screen-sm} - 1px)) {
+
   .up-btn {
     right: calc((100vw - 360px) / 2 + #{$padding-xs});
     width: 46px;
     height: 46px;
 
     &.active {
+
       &:hover {
+
         &::before {
+          content: '';
           display: none;
-          content: "";
         }
       }
     }

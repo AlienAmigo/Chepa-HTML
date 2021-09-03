@@ -54,7 +54,9 @@
 }
 
 @media screen and (max-width: calc(#{$screen-sm} - 1px)) {
+
   .page {
+
     &__title {
       font-size: 50px;
     }

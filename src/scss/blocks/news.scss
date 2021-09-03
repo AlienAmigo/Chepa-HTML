@@ -103,6 +103,7 @@
 }
 
 @media screen and (max-width: calc(#{$screen-lg} - 1px)) {
+
   .news {
     @include polygonBackground($newsShapeSM, $gray-light-color);
     width: 100vw;
@@ -163,6 +164,7 @@
 }
 
 @media screen and (max-width: calc(#{$screen-sm} - 1px)) {
+
   .news {
     @include polygonBackground($newsShapeXS, $gray-light-color);
     width: 100vw;
@@ -182,8 +184,8 @@
     }
 
     &__subtitle {
+      margin: 16px 0;
       padding: 0 $padding-xs;
-      margin: 16px 0 16px;
       font-size: 16px;
       line-height: 110%;
     }

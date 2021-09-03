@@ -110,6 +110,7 @@
 }
 
 @media screen and (max-width: calc(#{$screen-lg} - 1px)) {
+
   .chepa-bio {
     @include polygonBackground($bioShapeSM, $yellow-color);
     min-height: 3900px;
@@ -117,8 +118,8 @@
 
     &__wrapper {
       display: flex;
-      flex-direction: column;
       flex-wrap: nowrap;
+      flex-direction: column;
       align-items: flex-start;
       justify-content: flex-start;
       width: $cols-4-sm;
@@ -171,7 +172,7 @@
     }
 
     &__img-wrapper {
-      margin-bottom: 0px;
+      margin-bottom: 0;
     }
 
     &__img {
@@ -207,6 +208,7 @@
 }
 
 @media screen and (max-width: calc(#{$screen-sm} - 1px)) {
+
   .chepa-bio {
     @include polygonBackground($bioShapeXS, $yellow-color);
     margin-bottom: 0;

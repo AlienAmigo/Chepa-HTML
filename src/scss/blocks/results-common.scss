@@ -103,6 +103,7 @@
 }
 
 @media screen and (max-width: calc(#{$screen-lg} - 1px)) {
+
   .results-common {
     width: 100vw;
     background: $gray-light-color;
@@ -141,6 +142,7 @@
 }
 
 @media screen and (max-width: calc(#{$screen-sm} - 1px)) {
+
   .results-common {
     margin-top: -35px;
 
@@ -177,8 +179,8 @@
 
     &__item-point-wrapper {
       display: flex;
-      flex-direction: column;
       flex: 1;
+      flex-direction: column;
       width: auto;
       padding-right: 0;
     }

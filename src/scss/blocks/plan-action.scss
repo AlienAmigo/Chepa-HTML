@@ -19,8 +19,8 @@
   }
 
   &__calendar-wrapper {
-    position: relative;
     display: flex;
+    position: relative;
     width: 100%;
     border-top: 1px solid rgba(0, 0, 0, 0.1);
     border-bottom: 1px solid rgba(0, 0, 0, 0.1);
@@ -69,6 +69,7 @@
 }
 
 @media screen and (max-width: calc(#{$screen-lg} - 1px)) {
+
   .plan-action {
     margin-bottom: -20px;
     padding-bottom: 100px;
@@ -92,13 +93,12 @@
       display: flex;
       width: 100%;
       border: 1px solid rgba(0, 0, 0, 0.1);
-      border: 1px solid rgba(0, 0, 0, 0.1);
     }
 
     &__calendar-month-wrapper {
       width: $cols-3-sm;
       height: 425px;
-      margin: 0 !important;
+      margin: 0 !important; /* stylelint-disable-line declaration-no-important */
 
       &:last-of-type {
         border-right: 1px solid rgba(0, 0, 0, 0.1);
@@ -113,7 +113,9 @@
 }
 
 @media screen and (max-width: calc(#{$screen-sm} - 1px)) {
+
   .plan-action {
+
     &::before {
       top: -30px;
       height: calc(100% + 10px);
@@ -125,8 +127,8 @@
     }
 
     &__title {
-      margin: 50px auto 30px;
       width: $cols-2-xs;
+      margin: 50px auto 30px;
       text-align: left;
     }
 

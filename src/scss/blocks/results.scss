@@ -1,4 +1,5 @@
 .results {
+
   &__title {
     width: $container-lg;
     margin: 100px auto 72px;
@@ -21,7 +22,9 @@
 }
 
 @media screen and (max-width: calc(#{$screen-lg} - 1px)) {
+
   .results {
+
     &__title {
       width: $container-sm;
       margin: 50px auto 55px;
@@ -46,7 +49,9 @@
 }
 
 @media screen and (max-width: calc(#{$screen-sm} - 1px)) {
+
   .results {
+
     &__title {
       width: $cols-2-xs;
       margin: 32px auto 40px;

@@ -39,7 +39,7 @@
 }
 
 @media screen and (max-width: calc(#{$screen-lg} - 1px)) {
-  
+
   .chepa-banner {
     height: 570px;
     background: url('../img/chepa-banner.jpg') no-repeat center top / cover;
@@ -74,6 +74,7 @@
 }
 
 @media screen and (max-width: calc(#{$screen-sm} - 1px)) {
+
   .chepa-banner {
     height: 745px;
     background: url('../img/chepa-banner-sm.jpg') no-repeat center bottom / auto;
@@ -89,12 +90,11 @@
     &__title {
       position: relative;
       top: unset;
+      right: $padding-sm;
       bottom: unset;
       left: unset;
-      right: unset;
-      right: $padding-sm;
-      margin: 50px auto 20px;
       width: $container-xs;
+      margin: 50px auto 20px;
       font-size: 50px;
       text-align: center;
     }
@@ -102,9 +102,9 @@
     &__appointment-list {
       position: relative;
       top: unset;
+      right: unset;
       bottom: unset;
       left: unset;
-      right: unset;
       width: 220px;
       margin: 0 auto;
     }

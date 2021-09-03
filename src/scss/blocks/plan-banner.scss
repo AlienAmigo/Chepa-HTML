@@ -1,21 +1,23 @@
 .plan-banner {
   width: 100vw;
   height: 634px;
-  background: url("../img/plan-banner-flag.png") no-repeat center top / cover;
+  background: url('../img/plan-banner-flag.png') no-repeat center top / cover;
 }
 
 @media screen and (max-width: calc(#{$screen-lg} - 1px)) {
+
   .plan-banner {
     width: 100vw;
     height: 470px;
-    background: url("../img/plan-banner-flag.png") no-repeat center top / cover;
+    background: url('../img/plan-banner-flag.png') no-repeat center top / cover;
   }
 }
 
 @media screen and (max-width: calc(#{$screen-sm} - 1px)) {
+
   .plan-banner {
     width: 100vw;
     height: 550px;
-    background: url("../img/plan-banner-flag.png") no-repeat center top / cover;
+    background: url('../img/plan-banner-flag.png') no-repeat center top / cover;
   }
 }
