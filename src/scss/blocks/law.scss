@@ -19,6 +19,10 @@
     color: #131313;
   }
 
+  &__show-tabs-btn {
+    display: none;
+  }
+
   &__tabs {
     display: flex;
     flex-wrap: wrap;
@@ -175,13 +179,50 @@
 
     &__title {
       margin-bottom: 20px;
-      font-size: 50px;
+      font-size: 35px;
+    }
+
+    &__show-tabs-btn-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      margin: 0 auto 10px;
+    }
+
+    &__show-tabs-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px;
+      height: 24px;
+      border: none;
+      background-color: $white-color;
+      cursor: pointer;
+
+      & svg {
+        width: 14px;
+        height: 17px;
+        transform: rotate(0deg)
+      }
+
+      &.open {
+        & svg {
+          transform: rotate(180deg);
+        }
+      }
     }
 
     &__tabs {
       gap: 8px 4px;
       width: 100%;
-      margin-bottom: 20px;
+      height: 70px;
+      margin-bottom: 10px;
+      overflow: hidden;
+
+      &.open {
+        height: max-content;
+      }
     }
 
     &__tab {

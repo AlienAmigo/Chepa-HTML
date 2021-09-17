@@ -386,7 +386,7 @@ ready(function () {
             i == activeIndex ? " active" : ""
           }" data-law-id=${i}>Закон ${i + 1}</button>`;
         }
-        return `<div class="law__tabs">${myStr}</div>`;
+        return `<div class="law__tabs">${myStr}</div><div class="law__show-tabs-btn-wrapper"><button class="law__show-tabs-btn"><svg width="14" height="17" viewBox="0 0 14 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14 11.5V7L7 12L0 7V11.5L7 16.5L14 11.5Z" fill="#EA4335"/><path d="M14 4.5V0L7 5L0 0V4.5L7 9.5L14 4.5Z" fill="#EA4335"/></svg></button></div>`;
       };
       let LawPopupInnerHTML = `<div class="position-laws__popup-wrapper">${createTabs(
         id
@@ -394,6 +394,18 @@ ready(function () {
         +id + 1
       }.html"><iframe></div>`;
       popupLibrary.open(LawPopupInnerHTML);
+
+      const myLawTabsBlock = document.querySelector(".law__tabs");
+      const myShowLawTabsBtn = document.querySelectorAll(".law__show-tabs-btn, .law__show-tabs-btn *");
+
+      if (myLawTabsBlock && myShowLawTabsBtn) {
+        myShowLawTabsBtn.forEach(el => {
+          el.addEventListener("click", ev => {
+          myLawTabsBlock.classList.toggle("open");
+          el.classList.toggle("open")
+        });
+        });
+      }
 
       const myLawPopupIFrame = document.querySelector(
         ".position-laws__popup-iframe"
