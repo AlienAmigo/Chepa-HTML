@@ -13,6 +13,18 @@ function ready(fn) {
 // ==================== READY function ===================
 ready(function () {
   // библиотека popup
+
+  function disableScrolling() {
+    let x = window.scrollX;
+    let y = window.scrollY;
+    window.onscroll = function () {
+      window.scrollTo(x, y);
+    };
+  }
+
+  function enableScrolling() {
+    window.onscroll = function () {};
+  }
   const popupLibrary = {
     popUp: null,
     trigger: null,
@@ -63,10 +75,12 @@ ready(function () {
       this.popUp.style.display = "block";
       this.isActive = true;
       this.popUp.querySelector(".popup-inner").scrollTop = 0;
+      disableScrolling();
     },
 
     // закрытие popup
     close() {
+      enableScrolling();
       this.popUp.querySelector(".popup-inner").innerHTML = null;
       this.popUp.style.display = "none";
       this.isActive = false;
@@ -74,6 +88,7 @@ ready(function () {
 
     // сброс popup
     reset() {
+      enableScrolling();
       this.popUp = null;
       this.trigger.removeEventListener("click", this.open);
       this.trigger = null;
@@ -81,6 +96,27 @@ ready(function () {
   };
 
   popupLibrary.init();
+
+  // приведение строки к массиву абзацев
+  const stringToPara = (str) => str.split(/\s*\n\s*/);
+
+  const clearStringFromNBSP = (str) => str.replace(/(&nbsp;)|(\u00A0)/gm, " ");
+
+  // парсинг строки на абзацы
+  const slitParagraphs = (str, cl, listCl = cl) => {
+    let rezHTML = "";
+    str.split(/\s*\n\s*/).forEach((s) => {
+      let myRegExp = /(^(\d+\.)+\)?)|(^[\-–—•])|(^[a-zA-Zа-яА-Я][\.\)])/;
+      let myNum = s.trim().match(myRegExp);
+      myNum
+        ? (rezHTML += `<p class="${listCl}"><span>${myNum[0].replace(
+            /[\-–—]/,
+            "—"
+          )}</span>${s.replace(myNum[0], "").trim()}</p>`)
+        : (rezHTML += `<p class="${cl}">${s}</p>`);
+    });
+    return rezHTML;
+  };
 
   // кнопка подменю в планшетном режиме
   const myMainMenuViewFullBtn = document.querySelector(
@@ -186,7 +222,18 @@ ready(function () {
     }
 
     // выделение активного пункта при прокрутке
-    window.addEventListener('scroll', ev => {});
+    const myMainPageSubmenu = document.querySelector("#index-sections");
+    if (myMainPageSubmenu) {
+      let mySubmenuLinks = document.querySelectorAll(".submenu__link");
+      let myAnchors = [];
+      mySubmenuLinks.forEach((item) => {
+        myAnchors.push([
+          item,
+          document.querySelector(`${item.href.replace(/^.+\//, "")}`),
+        ]);
+      });
+      window.addEventListener("scroll", (ev) => {});
+    }
   }
 
   // Кнопка «Наверх»
@@ -194,13 +241,10 @@ ready(function () {
     window.scrollTo(0, 0);
   };
 
-  const showUpBtn = () => {
-    if (window.pageYOffset > 120) {
-      myUpBtn.classList.add("active");
-    } else {
-      myUpBtn.classList.remove("active");
-    }
-  };
+  const showUpBtn = () =>
+    window.pageYOffset > 120
+      ? myUpBtn.classList.add("active")
+      : myUpBtn.classList.remove("active");
 
   const myUpBtn = document.querySelector("#up-btn");
   if (myUpBtn) {
@@ -218,9 +262,8 @@ ready(function () {
     const showTab = (index) => {
       myTabs.forEach((el) => {
         el.classList.remove(myTabActiveClass);
-        if (el.getAttribute("data-tab") === index) {
+        el.getAttribute("data-tab") === index &&
           el.classList.add(myTabActiveClass);
-        }
       });
     };
 
@@ -329,27 +372,33 @@ ready(function () {
   const myAppealShowBtn = document.querySelector("#view-full-appeal");
 
   if (myAppealBlock && myAppealShowBtn) {
-    const myAppealUrl = '/data/data-appeal.json';
+    const myAppealUrl = "/data/data-appeal.json";
 
-    fetch(myAppealUrl)
-      .then(response => {
-        return response.json()
-      })
-      .then(json => {
-        myAppealData = json;
-
-      })
-      .catch (e => {
-        console.log(e)
-      });
-
-    let myAppealPopupInnerHTML = `
-      <div class="appeal__popup-wrapper">
-        ${myAppealBlock.innerHTML}
-      </div>
-    `;
     myAppealShowBtn.addEventListener("click", () => {
+      let myAppealPopupInnerHTML = `
+      <div class="appeal__popup-wrapper">
+      <h2 class='page__title appeal__title' id='index-appeal'>Обращение</h2>
+      <div class="loader"></div>
+      </div>
+      `;
       popupLibrary.open(myAppealPopupInnerHTML);
+      let myAppealWrapper = document.querySelector(".appeal__popup-wrapper");
+      let myAppealLoader = document.querySelector(
+        ".appeal__popup-wrapper > .loader"
+      );
+
+      fetch(myAppealUrl)
+        .then((response) => {
+          return response.json();
+        })
+        .then((json) => {
+          let myAppealData = json;
+          myAppealLoader.remove();
+          myAppealWrapper.innerHTML += myAppealData[0].text;
+        })
+        .catch((e) => {
+          console.log(e);
+        });
     });
   }
 
@@ -359,13 +408,13 @@ ready(function () {
   );
   const myParadigmaText = document.querySelector("#paradigma-text");
 
-  if (myParadigmaText && myParadigmaViewAllBtn) {
+  myParadigmaText &&
+    myParadigmaViewAllBtn &&
     myParadigmaViewAllBtn.addEventListener("click", () => {
       popupLibrary.open(
         `<div class="paradigma__popup-wrapper">${myParadigmaText.innerHTML}</div>`
       );
     });
-  }
 
   // Галлерея
   const myViewFullGaleryBtn = document.querySelector("#galery-view-more-btn");
@@ -409,14 +458,16 @@ ready(function () {
       popupLibrary.open(LawPopupInnerHTML);
 
       const myLawTabsBlock = document.querySelector(".law__tabs");
-      const myShowLawTabsBtn = document.querySelectorAll(".law__show-tabs-btn, .law__show-tabs-btn *");
+      const myShowLawTabsBtn = document.querySelectorAll(
+        ".law__show-tabs-btn, .law__show-tabs-btn *"
+      );
 
       if (myLawTabsBlock && myShowLawTabsBtn) {
-        myShowLawTabsBtn.forEach(el => {
-          el.addEventListener("click", ev => {
-          myLawTabsBlock.classList.toggle("open");
-          el.classList.toggle("open")
-        });
+        myShowLawTabsBtn.forEach((el) => {
+          el.addEventListener("click", (ev) => {
+            myLawTabsBlock.classList.toggle("open");
+            el.classList.toggle("open");
+          });
         });
       }
 
@@ -555,41 +606,165 @@ ready(function () {
   const myShowMoreNewsVideosBtn = document.querySelector(
     "#news-show-more-videos"
   );
-  const myVideosContainer = document.querySelector('.news__small-video-wrapper');
+  const myVideosContainer = document.querySelector(
+    ".news__small-video-wrapper"
+  );
 
   if (myShowMoreNewsVideosBtn && myVideosContainer) {
-    myShowMoreNewsVideosBtn.addEventListener('click', ev => {
-      myVideosContainer.classList.remove('hidden');
-      ev.target.style.display = 'none';
-    });
-  }
-
-  // Статьи
-  const myShowMoreNewsArticlesBtn = document.querySelector(
-    "#news-show-more-articles"
-  );
-  const myNewsArticles = document.querySelectorAll(".news-article");
-
-  if (myShowMoreNewsArticlesBtn) {
-    myShowMoreNewsArticlesBtn.addEventListener("click", (ev) => {
-      myNewsArticles.forEach((el) => {
-        el.classList.contains("news-article--hidden") &&
-          el.classList.remove("news-article--hidden");
-      });
+    myShowMoreNewsVideosBtn.addEventListener("click", (ev) => {
+      myVideosContainer.classList.remove("hidden");
       ev.target.style.display = "none";
     });
   }
 
-  if (myNewsArticles) {
-    myNewsArticles.forEach((el) => {
-      el.addEventListener("click", () => {
-        let myActicleContent = el.innerHTML;
-        popupLibrary.open(
-          `<div class="news-article__popup-wrapper">${myActicleContent}</div>`
-        );
-        findVideos();
+  // Статьи
+  const myNewsCardTmp = document.querySelector("#news-card-tmp");
+  const myNewsPopupInnerTmp = document.querySelector("#news-popup-inner-tmp");
+  const myNewsContainer = document.querySelector(".news__articles-wrapper");
+  const myNewsMainPageContainer = document.querySelector(
+    ".news__articles-wrapper.news__articles-wrapper--main-page"
+  );
+
+  if (
+    myNewsCardTmp &&
+    myNewsPopupInnerTmp &&
+    (myNewsContainer || myNewsMainPageContainer)
+  ) {
+    const myShowMoreNewsArticlesBtnTmp = document.createElement("button");
+    myShowMoreNewsArticlesBtnTmp.id = "news-show-more-articles";
+    myShowMoreNewsArticlesBtnTmp.textContent = "Загрузить ещё";
+    myShowMoreNewsArticlesBtnTmp.classList.add("news__load-more-btn");
+    let myShowMoreNewsArticlesBtn = document.querySelector(
+      "#news-show-more-articles"
+    );
+
+    let myNewsArticles = document.querySelectorAll(".news-article");
+    const myNewsURL = "/data/data-news.json";
+    const myArticlesBlockLength = 6;
+    const myLoaderElement = document.createElement("div");
+    myLoaderElement.classList.add("loader");
+
+    let myNewsData = null;
+    let myNewsLoader = null;
+
+    const showDatePlace = (item, tmp) => {
+      if (item.date || item.place) {
+        item.date
+          ? (tmp.querySelector(".news-article__date").textContent = item.date)
+          : tmp.querySelector(".news-article__date").remove();
+        item.place
+          ? (tmp.querySelector(".news-article__place").innerHTML += item.place)
+          : tmp.querySelector(".news-article__place").remove();
+      } else {
+        tmp.querySelector(".news-article__place-date-wrapper").remove();
+      }
+    };
+
+    const createNewsPopupInnerHTML = (item) => {
+      let myTmp = myNewsPopupInnerTmp.content.cloneNode(true);
+      myTmp.querySelector(".news-article__title").textContent = item.title;
+      showDatePlace(item, myTmp);
+      item.pic.forEach((el) => {
+        let picItem = document.createElement("a");
+        picItem.target = "_blank";
+        picItem.href = el;
+        picItem.classList.add("news-article__pic-link");
+        picItem.innerHTML = `<img src="${el}" alt="${clearStringFromNBSP(
+          item.title
+        )}" class="news-article__pic" loading="lazy">`;
+        myTmp.querySelector(".news-article__pic-wrapper").appendChild(picItem);
       });
-    });
+      myTmp.querySelector(".news-article__text-wrapper").innerHTML =
+        slitParagraphs(item.text, "news-article__text", "news-article__list");
+      item.link
+        ? (myTmp.querySelector(
+            ".news-article__link"
+          ).innerHTML = `<span>Ссылка:&nbsp;</span><a href=${item.link}>${item.link} target="_blank"</a>`)
+        : myTmp.querySelector(".news-article__link").remove();
+      if (item.video.length) {
+        // myTmp.querySelector('.news-article__link');
+      } else {
+        // myTmp.querySelector('.news-article__link').remove();
+      }
+      return myTmp;
+    };
+
+    const createNewsCard = (item, index) => {
+      let myTmp = myNewsCardTmp.content.cloneNode(true);
+      myTmp.querySelector("article.news-article").dataset.id = index;
+      index > myArticlesBlockLength - 3 &&
+        index < myArticlesBlockLength &&
+        myTmp
+          .querySelector("article.news-article")
+          .classList.add("news-article--hidden");
+      myTmp.querySelector(".news-article__pic-link").href = item.pic[0];
+      myTmp.querySelector(".news-article__pic").src = item.pic[0];
+      myTmp.querySelector(".news-article__pic").alt = item.title;
+      myTmp.querySelector(".news-article__title").textContent = item.title;
+      showDatePlace(item, myTmp);
+      return myTmp;
+    };
+
+    const renderNewsCard = (item, index) => {
+      myShowMoreNewsArticlesBtn
+        ? myNewsContainer.insertBefore(
+            createNewsCard(item, index),
+            myShowMoreNewsArticlesBtn
+          )
+        : myNewsContainer.appendChild(createNewsCard(item, index));
+      document
+        .querySelector(".news-article:last-of-type")
+        .addEventListener("click", (ev) => {
+          let currentItem =
+            myNewsData[ev.target.closest(".news-article").dataset.id];
+          popupLibrary.open();
+          document
+            .querySelector(".popup-inner")
+            .append(createNewsPopupInnerHTML(currentItem));
+        });
+    };
+
+    fetch(myNewsURL)
+      .then((response) => {
+        myNewsLoader = myNewsContainer.appendChild(myLoaderElement);
+        return response.json();
+      })
+      .then((json) => {
+        myNewsData = json;
+        for (
+          let i = 0;
+          i < myArticlesBlockLength && i < myNewsData.length;
+          i++
+        ) {
+          renderNewsCard(myNewsData[i], i);
+        }
+        myNewsArticles = document.querySelectorAll(".news-article");
+        myNewsLoader.remove();
+        if (myNewsData.length > 6 && !myNewsMainPageContainer) {
+          myShowMoreNewsArticlesBtn = myNewsContainer.appendChild(
+            myShowMoreNewsArticlesBtnTmp
+          );
+          myShowMoreNewsArticlesBtn.addEventListener("click", (ev) => {
+            myNewsArticles = document.querySelectorAll(".news-article");
+            myNewsArticles.forEach((el) => {
+              el.classList.remove("news-article--hidden");
+            });
+
+            for (
+              let i = myNewsArticles.length;
+              i < myNewsArticles.length + myArticlesBlockLength &&
+              i < myNewsData.length;
+              i++
+            ) {
+              renderNewsCard(myNewsData[i], i);
+            }
+            myNewsArticles.length == myNewsData.length && ev.target.remove();
+          });
+        }
+      })
+      .catch((e) => {
+        console.log(e);
+      });
   }
 
   // слайдер на стр. «Результаты работы»
@@ -676,28 +851,32 @@ ready(function () {
   }
 
   // Цитаты на Главной странице
-  const myQuotes = document.querySelector('#quotes');
-  const myTmpQuote = document.querySelector('#tmp-quote');
-  const myQuotesViewAllBtn = document.querySelector('#view-all-quotes');
+  const myQuotes = document.querySelector("#quotes");
+  const myTmpQuote = document.querySelector("#tmp-quote");
+  const myQuotesViewAllBtn = document.querySelector("#view-all-quotes");
 
   if (myQuotes && myTmpQuote) {
-    const quotesUrl = 'data/data-qoutes.json';
+    const quotesUrl = "data/data-qoutes.json";
     let myQuotesData = null;
 
     const createQuoteCard = (data, index) => {
       let myTmpNode = myTmpQuote.content.cloneNode(true);
-      myTmpNode.querySelector('.quote-card').dataset.id = `${index}`;
-      myTmpNode.querySelector('.quote-card__num').textContent = `${index + 1}`;
-      myTmpNode.querySelector('.quote-card__slogan').textContent = `«${data['slogan']}»`;
-      myTmpNode.querySelector('.quote-card__text').textContent = `${data['text']}`;
+      myTmpNode.querySelector(".quote-card").dataset.id = `${index}`;
+      myTmpNode.querySelector(".quote-card__num").textContent = `${index + 1}`;
+      myTmpNode.querySelector(
+        ".quote-card__slogan"
+      ).textContent = `«${data["slogan"]}»`;
+      myTmpNode.querySelector(
+        ".quote-card__text"
+      ).textContent = `${data["text"]}`;
       return myTmpNode;
     };
 
-      fetch(quotesUrl)
-      .then(response => {
-        return response.json()
+    fetch(quotesUrl)
+      .then((response) => {
+        return response.json();
       })
-      .then(json => {
+      .then((json) => {
         myQuotesData = json;
 
         if (myQuotesData) {
@@ -706,34 +885,36 @@ ready(function () {
           }
         }
       })
-      .catch (e => {
-        console.log(e)
+      .catch((e) => {
+        console.log(e);
       });
 
-      if (myQuotesViewAllBtn) {
-        myQuotesViewAllBtn.addEventListener('click', ev => {
-          fetch(quotesUrl)
-          .then(response => {
-            return response.json()
+    if (myQuotesViewAllBtn) {
+      myQuotesViewAllBtn.addEventListener("click", (ev) => {
+        fetch(quotesUrl)
+          .then((response) => {
+            return response.json();
           })
-          .then(json => {
+          .then((json) => {
             myQuotesData = json;
             popupLibrary.open('<div class="quotes__popup-wrapper"></div>');
-            let myQuotesPopupWrapper = document.querySelector('.quotes__popup-wrapper');
+            let myQuotesPopupWrapper = document.querySelector(
+              ".quotes__popup-wrapper"
+            );
             if (myQuotesData) {
               for (let i = 0; i < myQuotesData.length; i++) {
-                myQuotesPopupWrapper.appendChild(createQuoteCard(myQuotesData[i], i));
+                myQuotesPopupWrapper.appendChild(
+                  createQuoteCard(myQuotesData[i], i)
+                );
               }
             }
           })
-          .catch (e => {
-            console.log(e)
+          .catch((e) => {
+            console.log(e);
           });
-        });
-      }
+      });
     }
-
-
+  }
 
   // форма обращения в футере
   const myFooterMessageForm = document.querySelector("#footer-form");

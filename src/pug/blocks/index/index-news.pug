@@ -17,9 +17,5 @@
       a.news__load-more-btn(href=`${routes.news.link}`) Загрузить еще
     .main-page__articles-wrapper
       h4.news__subtitle Cтатьи
-      section.news__articles-wrapper
-        include ../news/news-data.pug
-          - for (item in newsData)
-            - if (item < 6)
-              +newsCard(newsData[item], item)
+      section.news__articles-wrapper.news__articles-wrapper--main-page
       a.news__load-more-btn(href=`${routes.news.link}`) Загрузить еще

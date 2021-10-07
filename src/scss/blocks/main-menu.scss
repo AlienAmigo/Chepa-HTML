@@ -121,6 +121,7 @@
       width: 100vw;
       height: 100vh;
       z-index: calc(#{$zIndexMenu} + 150);
+      animation: fadeIn 0.25s ease-in;
 
       &.active {
         display: block;

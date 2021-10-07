@@ -106,3 +106,77 @@ mixin newsCard(item, index)
         - else
             video(loop='loop', controls)
               source(src=`${item.video[i]}`, type='video/webm')
+
+//- миксин шаблона карточки новостей
+mixin newsCardTmp()
+  template(id="news-card-tmp")
+    article.news-article(data-id="")
+      .news-article__pic-wrapper
+        a.news-article__pic-link(
+          href="",
+          target="_blank"
+          )
+          img.news-article__pic(
+            src=``,
+            alt=``,
+            loading="lazy"
+            )
+      .news-article__title
+      .news-article__place-date-wrapper
+        .news-article__date
+        .news-article__place
+          i.i-geopoint-marker.i-geopoint-marker--dim
+
+//- миксин шаблона попапа карточки новостей
+mixin newsPopupInnerTmp()
+  template(id="news-popup-inner-tmp")
+    .news-article__popup-wrapper
+      .news-article__title
+      .news-article__place-date-wrapper
+        .news-article__date
+        .news-article__place
+          i.i-geopoint-marker.i-geopoint-marker--dim
+      .news-article__pic-wrapper
+      .news-article__text-wrapper
+      .news-article__link
+      .news-article__video-wrapper
+
+      //-   - for (i in item.pic)
+      //-     a.news-article__pic-link(
+      //-       href=`${item.pic[i]}`,
+      //-       target="_blank",
+      //-       loading="lazy"
+      //-       )
+      //-       img.news-article__pic(
+      //-         src=`${item.pic[i]}`,
+      //-         alt=`${item.title}_${item+1}-${i+1}`
+      //-         )
+      //- - if (item.date || item.place)
+      //-   .news-article__place-date-wrapper
+      //-     - if (item.date)
+      //-       .news-article__date= item.date
+      //-     - if (item.place)
+      //-       .news-article__place
+      //-         i.i-geopoint-marker.i-geopoint-marker--dim
+      //-         = item.place
+      //- .news-article__text-wrapper
+      //-   +splitParagraphs(item.text, 'news-article__text', 'news-article__list')
+      //- - if (item.link)
+      //-   .news-article__link
+      //-     span Ссылка:&nbsp;
+      //-     a(
+      //-       href=item.link,
+      //-       target="_blank"
+      //-       )
+      //-       = item.link
+      //- .news-article__video-wrapper
+      //-   - for (i in item.video)
+      //-     .news-article__video-item
+      //-     - if (item.video[i].match(/^https:\/\/(www.)?youtu.?be.?.+/))
+      //-       - let regexp = /(?<=\?v=)([a-zA-Z0-9_-]+)/i
+      //-       - let url = item.video[i];
+      //-       - let match = url.match(regexp)[0]
+      //-         +ytvideo(match, item.cover)
+      //-     - else
+      //-         video(loop='loop', controls)
+      //-           source(src=`${item.video[i]}`, type='video/webm')

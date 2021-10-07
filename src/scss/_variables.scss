@@ -72,7 +72,7 @@ $cols-2-xs: calc((#{$container-xs} - (#{$gap-xs} * (#{$cols-xs} - 1)) - #{$paddi
 
 
 // 4. z-index
-$zMobileMenu: 250;
+$zMobileMenu: 300;
 $zIndexUpBtn: 250;
 $zIndexMenu: 100;
 

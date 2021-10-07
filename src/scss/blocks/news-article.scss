@@ -65,6 +65,7 @@
 
   &__link {
     display: none;
+    word-break: break-word;
   }
 
   &__title {
@@ -127,6 +128,7 @@
         width: $cols-3-lg;
         height: 222px;
         pointer-events: all;
+        overflow: hidden;
         cursor: pointer;
 
         &:not(:first-of-type) {
