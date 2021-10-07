@@ -326,10 +326,23 @@ ready(function () {
 
   // попап «Обращение»
   const myAppealBlock = document.querySelector("#chepa-appeal");
-
   const myAppealShowBtn = document.querySelector("#view-full-appeal");
 
   if (myAppealBlock && myAppealShowBtn) {
+    const myAppealUrl = '/data/data-appeal.json';
+
+    fetch(myAppealUrl)
+      .then(response => {
+        return response.json()
+      })
+      .then(json => {
+        myAppealData = json;
+
+      })
+      .catch (e => {
+        console.log(e)
+      });
+
     let myAppealPopupInnerHTML = `
       <div class="appeal__popup-wrapper">
         ${myAppealBlock.innerHTML}
