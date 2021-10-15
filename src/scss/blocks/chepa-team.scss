@@ -85,7 +85,7 @@
         border-radius: 50%;
       }
 
-      &:nth-of-type(1) { 
+      &:nth-of-type(1) {
         order: 1;
       }
 
@@ -160,7 +160,7 @@
     }
 
     &__position {
-      width: 100%;
+      width: calc(100% - 20px);
       font-size: 12px;
       line-height: 19px;
     }

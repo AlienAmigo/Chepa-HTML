@@ -95,10 +95,16 @@
       display: block;
       border: none;
       background-color: $transparent-color;
+      outline: 0;
       cursor: pointer;
 
       &:active {
+        outline: 0;
+        background-color: $transparent-color;
+
         svg {
+          fill: $transparent-color;
+
           path {
             fill: $main-color;
           }

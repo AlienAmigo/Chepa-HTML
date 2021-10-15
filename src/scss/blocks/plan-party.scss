@@ -341,6 +341,7 @@
     padding-bottom: 280px;
 
     &__wrapper {
+      position: relative;
       width: $container-xs;
       padding: 0 $padding-xs;
     }
