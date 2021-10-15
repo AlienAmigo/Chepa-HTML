@@ -32,14 +32,7 @@ block content
       .main-page__articles-wrapper
         h3.news__subtitle Cтатьи
         section.news__articles-wrapper
-          //- include ../pug/blocks/news/news-data.pug
-          //- - for (item in newsData)
-          //-   - if (item < 4)
-          //-     +newsCard(newsData[item], item)
-          //-   - if (item == 9)
-          //-     button.news__load-more-btn(id="news-show-more-articles") Загрузить еще
-          //-   - if (item >= 4)
-          //-     +newsCard(newsData[item], item)(class='news-article--hidden')
+
 block page-bottom
   +newsCardTmp()
   +newsPopupInnerTmp()

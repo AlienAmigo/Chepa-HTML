@@ -151,10 +151,17 @@ ready(function () {
   if (myMainMenuBurgerBtn && myMainMenu) {
     myMainMenu.addEventListener("click", (ev) => {
       ev.target.classList.toggle("main-menu--visible-xs");
+      enableScrolling();
     });
 
     myMainMenuBurgerBtn.addEventListener("click", () => {
-      myMainMenu.classList.toggle("main-menu--visible-xs");
+      if (myMainMenu.classList.contains("main-menu--visible-xs")) {
+        enableScrolling();
+        myMainMenu.classList.remove("main-menu--visible-xs");
+      } else {
+        disableScrolling();
+        myMainMenu.classList.add("main-menu--visible-xs");
+      }
     });
   }
 
@@ -215,7 +222,7 @@ ready(function () {
           const blockID = ev.target.getAttribute("href").substr(1);
           const targetElem = document.getElementById(blockID);
           let targetCoordinates =
-            targetElem.getBoundingClientRect().y + pageYOffset;
+            targetElem.getBoundingClientRect().y + window.pageYOffset;
           window.scrollTo(0, targetCoordinates - 200);
         });
       });

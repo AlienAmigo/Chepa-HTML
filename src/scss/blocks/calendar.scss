@@ -20,6 +20,7 @@
     display: flex;
     gap: 8px;
     margin-bottom: 24px;
+    padding: 0 4px;
   }
 
   &__day-of-week {
@@ -36,7 +37,8 @@
   &__days-wrapper {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 7px;
+    padding: 2px 4px;
   }
 
   &__day {
@@ -84,6 +86,7 @@
       display: flex;
       gap: 4px;
       margin-bottom: 12px;
+      padding: 0 8px;
     }
 
     &__day-of-week {
@@ -100,7 +103,8 @@
     &__days-wrapper {
       display: flex;
       flex-wrap: wrap;
-      gap: 4px;
+      gap: 3px;
+      padding: 2px 8px;
     }
 
     &__day {
@@ -140,7 +144,7 @@
     }
 
     &__days-wrapper {
-      gap: 4px;
+      gap: 3px;
     }
 
     &__day {
