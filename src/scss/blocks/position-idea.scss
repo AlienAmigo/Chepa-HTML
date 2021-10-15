@@ -340,7 +340,7 @@
     }
 
     &__question {
-      width: $cols-2-xs;
+      width: calc(100% - 30px);
       font-size: 16px;
       line-height: 23px;
     }

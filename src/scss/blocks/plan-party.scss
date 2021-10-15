@@ -340,6 +340,11 @@
   .plan-party {
     padding-bottom: 280px;
 
+    &::after {
+      right: 0;
+      width: 100%;
+    }
+
     &__wrapper {
       position: relative;
       width: $container-xs;
