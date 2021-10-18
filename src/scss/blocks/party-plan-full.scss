@@ -8,3 +8,28 @@
     padding: 0 calc(#{$cols-1-lg} + #{$gap-lg});
   }
 }
+
+@media screen and (max-width: calc(#{$screen-lg} - 1px)) {
+  .party-plan-full {
+
+    &__wrapper {
+      width: $container-sm;
+      padding: 0 $gap-sm;
+    }
+  }
+}
+
+@media screen and (max-width: calc(#{$screen-sm} - 1px)) {
+  .party-plan-full {
+
+    &__wrapper {
+      width: 100%;
+      padding: 0 $gap-xs;
+    }
+
+    &__title {
+      margin: 1.5em 0 0.5em;
+      font-size: 42px;
+    }
+  }
+}
