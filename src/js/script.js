@@ -223,7 +223,7 @@ ready(function () {
           const targetElem = document.getElementById(blockID);
           let targetCoordinates =
             targetElem.getBoundingClientRect().y + window.pageYOffset;
-          window.scrollTo(0, targetCoordinates - 120);
+          window.scrollTo(0, targetCoordinates - 192);
         });
       });
     }

@@ -1,9 +1,9 @@
 .appeal {
   position: relative;
   width: $cols-10-lg;
-  margin: 0 auto;
+  margin: 100px auto 0;
   border-radius: 0 0 6px 6px;
-  padding: 144px 236px 67px;
+  padding: 40px 236px 67px;
   background-color: $white-color;
 
   &__popup-visible-text-wrapper {
@@ -93,8 +93,8 @@
 
   .appeal {
     width: $cols-6-sm;
-    margin: 0 auto;
-    padding: 80px 0 50px;
+    margin: 40px auto;
+    padding: 40px 0 50px;
 
     &__popup-visible-text-wrapper {
       display: none;
@@ -143,7 +143,7 @@
 
   .appeal {
     width: $container-xs;
-    margin: 0 auto;
+    margin: 30px auto;
     padding: 0 $padding-xs 30px;
     background-color: $white-color;
 
