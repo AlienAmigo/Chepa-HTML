@@ -7,6 +7,7 @@
 @media screen and (max-width: calc(#{$screen-lg} - 1px)) {
 
   .position-banner {
+    @include banner-adaptive-sm;
     height: 470px;
     background: url('../img/position-banner.jpg') no-repeat center top / cover;
   }
@@ -15,6 +16,7 @@
 @media screen and (max-width: calc(#{$screen-sm} - 1px)) {
 
   .position-banner {
+    @include banner-adaptive-xs;
     height: 558px;
     background: url('../img/position-banner-xs.jpg') no-repeat center center / cover;
   }

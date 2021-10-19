@@ -173,7 +173,7 @@ ready(function () {
     const extendSubmenu = () => {
       // получение координаты Y меню относительно документа
       let mySubmenuTopCoordinate =
-        mySubmenu.getBoundingClientRect().y + pageYOffset;
+        mySubmenu.getBoundingClientRect().y + window.pageYOffset;
       if (
         window.pageYOffset >=
         mySubmenuTopCoordinate - myHeader.offsetHeight
@@ -187,7 +187,7 @@ ready(function () {
 
     const moveSubmenuAtTop = () => {
       let mySubmenuTopCoordinate =
-        mySubmenu.getBoundingClientRect().y + pageYOffset;
+        mySubmenu.getBoundingClientRect().y + window.pageYOffset;
       window.scrollTo(0, mySubmenuTopCoordinate - myHeader.offsetHeight);
     };
 
@@ -223,7 +223,7 @@ ready(function () {
           const targetElem = document.getElementById(blockID);
           let targetCoordinates =
             targetElem.getBoundingClientRect().y + window.pageYOffset;
-          window.scrollTo(0, targetCoordinates - 200);
+          window.scrollTo(0, targetCoordinates - 120);
         });
       });
     }
@@ -231,15 +231,35 @@ ready(function () {
     // выделение активного пункта при прокрутке
     const myMainPageSubmenu = document.querySelector("#index-sections");
     if (myMainPageSubmenu) {
-      let mySubmenuLinks = document.querySelectorAll(".submenu__link");
-      let myAnchors = [];
-      mySubmenuLinks.forEach((item) => {
-        myAnchors.push([
-          item,
-          document.querySelector(`${item.href.replace(/^.+\//, "")}`),
-        ]);
+      let mySubmenuLinks = [...document.querySelectorAll(".submenu__link")];
+
+      const setActiveLink = (el) => {
+        mySubmenuLinks.forEach((item) => item.classList.remove("active"));
+        el.classList.add("active");
+      };
+
+      let mySections = [];
+      mySubmenuLinks.forEach((item) =>
+        mySections.push(
+          document
+            .querySelector(`${item.getAttribute("href")}`)
+            .closest("section")
+        )
+      );
+
+      window.addEventListener("scroll", () => {
+        const findActiveElement = (item) =>
+          item.getBoundingClientRect().top > 0 ||
+          item.getBoundingClientRect().bottom > window.innerHeight / 2;
+
+        const findActiveSubmenuLink = (item) =>
+          item.getAttribute("href").replace(/^#(.+)$/, "$1") ==
+          mySections.find(findActiveElement).getAttribute("id");
+
+        let activeSubmenuLink = mySubmenuLinks.find(findActiveSubmenuLink);
+
+        setActiveLink(activeSubmenuLink);
       });
-      window.addEventListener("scroll", (ev) => {});
     }
   }
 
@@ -375,7 +395,7 @@ ready(function () {
   }
 
   // попап «Обращение»
-  const myAppealBlock = document.querySelector("#chepa-appeal");
+  const myAppealBlock = document.querySelector("#index-appeal");
   const myAppealShowBtn = document.querySelector("#view-full-appeal");
 
   if (myAppealBlock && myAppealShowBtn) {
@@ -688,6 +708,8 @@ ready(function () {
             ".news-article__link"
           ).innerHTML = `<span>Ссылка:&nbsp;</span><a href=${item.link}>${item.link} target="_blank"</a>`)
         : myTmp.querySelector(".news-article__link").remove();
+
+      // TODO: пока нет новостей с видео. При появлении нужно будет дописать функционал
       if (item.video.length) {
         // myTmp.querySelector('.news-article__link');
       } else {

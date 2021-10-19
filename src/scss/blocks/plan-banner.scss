@@ -10,6 +10,10 @@
     width: 100vw;
     height: 470px;
     background: url('../img/plan-banner-flag.png') no-repeat center top / cover;
+
+    &--mobile-adaptive {
+      @include banner-adaptive-sm();
+    }
   }
 }
 
@@ -19,5 +23,9 @@
     width: 100vw;
     height: 550px;
     background: url('../img/plan-banner-flag.png') no-repeat center top / cover;
+
+    &--mobile-adaptive {
+      @include banner-adaptive-xs();
+    }
   }
 }

@@ -134,3 +134,16 @@
     opacity: 0.65;
   }
 }
+
+// адаптивный баннер
+@mixin banner-adaptive-lg {
+  max-height: calc(100vh - #{$main-menu-height} - 80px);
+}
+
+@mixin banner-adaptive-sm {
+  max-height: calc(100vh - #{$main-menu-height-sm} - 80px);
+}
+
+@mixin banner-adaptive-xs {
+  max-height: calc(100vh - #{$main-menu-height-xs} - 80px);
+}
