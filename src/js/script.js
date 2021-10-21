@@ -221,9 +221,12 @@ ready(function () {
           ev.preventDefault();
           const blockID = ev.target.getAttribute("href").substr(1);
           const targetElem = document.getElementById(blockID);
+          const getHeaderHeight = document.querySelector('header').clientHeight;
+          const getSubmenuHeight = document.querySelector('.submenu').clientHeight;
+          console.log(getHeaderHeight + getSubmenuHeight);
           let targetCoordinates =
             targetElem.getBoundingClientRect().y + window.pageYOffset;
-          window.scrollTo(0, targetCoordinates - 192);
+          window.scrollTo(0, targetCoordinates - (getHeaderHeight + getSubmenuHeight));
         });
       });
     }

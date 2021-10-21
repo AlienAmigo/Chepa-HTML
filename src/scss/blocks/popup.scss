@@ -71,8 +71,8 @@
 @media screen and (max-width: calc(#{$screen-sm} - 1px)) {
   .popup-body {
     align-self: stretch;
-    max-width: calc(100vw - 40px);
-    max-height: calc(100vh - 40px);
+    max-width: calc(100vw - 20px);
+    max-height: calc(100vh - 20px);
   }
 
   .popup-inner {

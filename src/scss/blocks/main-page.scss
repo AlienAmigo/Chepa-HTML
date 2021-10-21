@@ -2,10 +2,11 @@
   &__bio {
     @include polygonBackground($mainBioShape, $yellow-color);
     position: relative;
-    min-height: 2520px;
+    margin-bottom: 160px;
 
     &::before {
       top: -305px;
+      height: 2720px;
     }
   }
 
@@ -45,11 +46,11 @@
   &__results {
     @include polygonBackground($mainResultsShape, $gray-light-color);
     min-height: 2050px;
-    margin-top: -455px;
+    margin-top: 0;
     margin-bottom: -300px;
 
     &::before {
-      top: -160px;
+      top: -200px;
     }
   }
 

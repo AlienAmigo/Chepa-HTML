@@ -20,7 +20,7 @@
   }
 
   &__prev-item {
-    @include hover();
+    @include hoverImg();
     display: flex;
     align-items: center;
     justify-content: center;

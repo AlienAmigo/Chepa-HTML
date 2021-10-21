@@ -135,6 +135,20 @@
   }
 }
 
+@mixin hoverImg {
+  @include hover();
+
+  /* stylelint-disable-next-line plugin/selector-bem-pattern */
+  &:hover {
+    overflow: hidden;
+
+    & img {
+      transition: transform 0.25s ease-in;
+      transform: scale(1.025);
+    }
+  }
+}
+
 // адаптивный баннер
 @mixin banner-adaptive-lg {
   max-height: calc(100vh - #{$main-menu-height} - 80px);
