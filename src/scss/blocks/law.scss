@@ -2,6 +2,10 @@
   @include scroll-style();
   padding-right: 30px;
 
+  &__main-wrapper {
+    padding-right: 10px;
+  }
+
   &__concept-label {
     margin-bottom: 27px;
     font-weight: 600;
@@ -30,6 +34,7 @@
     width: 100%;
     max-width: 1200px;
     margin-bottom: 50px;
+    padding-right: 10px;
   }
 
   &__tab {
@@ -214,9 +219,9 @@
     }
 
     &__tabs {
-      gap: 8px 4px;
+      gap: 6px 4px;
       width: 100%;
-      height: 70px;
+      height: 66px;
       margin-bottom: 10px;
       overflow: hidden;
 
@@ -226,7 +231,8 @@
     }
 
     &__tab {
-      padding: 4px 14px;
+      padding: 3px 12px;
+      font-size: 11px;
     }
 
     &__slogan {

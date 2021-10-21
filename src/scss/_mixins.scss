@@ -143,8 +143,8 @@
     overflow: hidden;
 
     & img {
-      transition: transform 0.25s ease-in;
       transform: scale(1.025);
+      transition: transform 0.25s ease-in;
     }
   }
 }

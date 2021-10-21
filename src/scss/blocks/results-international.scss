@@ -144,19 +144,19 @@
         left: unset;
       }
 
-      &:nth-of-type(1) {
+      &:nth-of-type(1) { /* stylelint-disable-line selector-pseudo-class-blacklist */
         order: 1;
       }
-      &:nth-of-type(2) {
+      &:nth-of-type(2) { /* stylelint-disable-line selector-pseudo-class-blacklist */
         order: 2;
       }
-      &:nth-of-type(3) {
+      &:nth-of-type(3) { /* stylelint-disable-line selector-pseudo-class-blacklist */
         order: 3;
       }
-      &:nth-of-type(4) {
+      &:nth-of-type(4) { /* stylelint-disable-line selector-pseudo-class-blacklist */
         order: 5;
       }
-      &:nth-of-type(5) {
+      &:nth-of-type(5) { /* stylelint-disable-line selector-pseudo-class-blacklist */
         order: 6;
         position: absolute;
         top: 1075px;
@@ -164,19 +164,19 @@
         bottom: unset;
         right: unset;
       }
-      &:nth-of-type(6) {
+      &:nth-of-type(6) { /* stylelint-disable-line selector-pseudo-class-blacklist */
         order: 7;
         position: relative;
       }
-      &:nth-of-type(7) {
+      &:nth-of-type(7) { /* stylelint-disable-line selector-pseudo-class-blacklist */
         order: 8;
         position: relative;
       }
-      &:nth-of-type(8) {
+      &:nth-of-type(8) { /* stylelint-disable-line selector-pseudo-class-blacklist */
         order: 4;
         position: relative;
       }
-      &:nth-of-type(9) {
+      &:nth-of-type(9) { /* stylelint-disable-line selector-pseudo-class-blacklist */
         order: 9;
         position: absolute;
         top: 1480px;
@@ -261,37 +261,45 @@
         left: unset;
       }
 
-      &:nth-of-type(1) {
+      &:nth-of-type(1) { /* stylelint-disable-line selector-pseudo-class-blacklist */
         order: 1;
       }
-      &:nth-of-type(2) {
+
+      &:nth-of-type(2) { /* stylelint-disable-line selector-pseudo-class-blacklist */
         order: 2;
       }
-      &:nth-of-type(3) {
+
+      &:nth-of-type(3) { /* stylelint-disable-line selector-pseudo-class-blacklist */
         order: 3;
       }
-      &:nth-of-type(4) {
+
+      &:nth-of-type(4) { /* stylelint-disable-line selector-pseudo-class-blacklist */
         order: 5;
       }
-      &:nth-of-type(5) {
+
+      &:nth-of-type(5) { /* stylelint-disable-line selector-pseudo-class-blacklist */
         order: 9;
         position: relative;
         top: unset;
         left: unset;
       }
-      &:nth-of-type(6) {
+
+      &:nth-of-type(6) { /* stylelint-disable-line selector-pseudo-class-blacklist */
         order: 6;
         position: relative;
       }
-      &:nth-of-type(7) {
+
+      &:nth-of-type(7) { /* stylelint-disable-line selector-pseudo-class-blacklist */
         order: 7;
         position: relative;
       }
-      &:nth-of-type(8) {
+
+      &:nth-of-type(8) { /* stylelint-disable-line selector-pseudo-class-blacklist */
         order: 4;
         position: relative;
       }
-      &:nth-of-type(9) {
+
+      &:nth-of-type(9) { /* stylelint-disable-line selector-pseudo-class-blacklist */
         order: 8;
         position: relative;
       }

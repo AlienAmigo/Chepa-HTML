@@ -11,11 +11,11 @@
   &--hidden {
     display: none;
 
-    &:nth-of-type(5),
-    &:nth-of-type(6),
-    &:nth-of-type(7),
-    &:nth-of-type(8),
-    &:nth-of-type(9) {
+    &:nth-of-type(5), /* stylelint-disable-line selector-pseudo-class-blacklist */
+    &:nth-of-type(6), /* stylelint-disable-line selector-pseudo-class-blacklist */
+    &:nth-of-type(7), /* stylelint-disable-line selector-pseudo-class-blacklist */
+    &:nth-of-type(8), /* stylelint-disable-line selector-pseudo-class-blacklist */
+    &:nth-of-type(9) { /* stylelint-disable-line selector-pseudo-class-blacklist */
       display: flex;
     }
   }
@@ -93,9 +93,9 @@
     &--hidden {
       display: none;
 
-      &:nth-of-type(7),
-      &:nth-of-type(8),
-      &:nth-of-type(9) {
+      &:nth-of-type(7), /* stylelint-disable-line selector-pseudo-class-blacklist */
+      &:nth-of-type(8), /* stylelint-disable-line selector-pseudo-class-blacklist */
+      &:nth-of-type(9) { /* stylelint-disable-line selector-pseudo-class-blacklist */
         display: none;
       }
     }
@@ -112,11 +112,11 @@
     &--hidden {
       display: none;
 
-      &:nth-of-type(5),
-      &:nth-of-type(6),
-      &:nth-of-type(7),
-      &:nth-of-type(8),
-      &:nth-of-type(9) {
+      &:nth-of-type(5), /* stylelint-disable-line selector-pseudo-class-blacklist */
+      &:nth-of-type(6), /* stylelint-disable-line selector-pseudo-class-blacklist */
+      &:nth-of-type(7), /* stylelint-disable-line selector-pseudo-class-blacklist */
+      &:nth-of-type(8), /* stylelint-disable-line selector-pseudo-class-blacklist */
+      &:nth-of-type(9) { /* stylelint-disable-line selector-pseudo-class-blacklist */
         display: none;
       }
     }
