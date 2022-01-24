@@ -4,7 +4,7 @@ mixin video(vid, cover, autoplay: false)
     video.video.video__hidden(loop='loop', width='850', autoplay=`${autoplay ? 'autoplay' : '0'}`, control)
       source(src=`video/${vid}`, type='video/webm')
     .video__cover
-      img(src=`img/${cover}` alt='')
+      img(src=`img/${cover}`, alt='')
 
 
 mixin ytvideo(id, img)
@@ -67,15 +67,8 @@ mixin newsCard(item, index)
   article.news-article(data-news-id=`${index}`)&attributes(attributes)
     .news-article__pic-wrapper
       - for (i in item.pic)
-        a.news-article__pic-link(
-          href=`${item.pic[i]}`,
-          target="_blank",
-          loading="lazy"
-          )
-          img.news-article__pic(
-            src=`${item.pic[i]}`,
-            alt=`${item.title}_${item+1}-${i+1}`
-            )
+        a.news-article__pic-link(href=`${item.pic[i]}`, target="_blank")
+          img.news-article__pic(src=`${item.pic[i]}`, alt=`${item.title}_${item+1}-${i+1}`, loading="lazy")
     .news-article__title= item.title
     - if (item.date || item.place)
       .news-article__place-date-wrapper
@@ -90,11 +83,7 @@ mixin newsCard(item, index)
     - if (item.link)
       .news-article__link
         span Ссылка:&nbsp;
-        a(
-          href=item.link,
-          target="_blank"
-          )
-          = item.link
+        a(href=item.link, target="_blank")= item.link
     .news-article__video-wrapper
       - for (i in item.video)
         .news-article__video-item
@@ -112,15 +101,8 @@ mixin newsCardTmp()
   template(id="news-card-tmp")
     article.news-article(data-id="")
       .news-article__pic-wrapper
-        a.news-article__pic-link(
-          href="",
-          target="_blank"
-          )
-          img.news-article__pic(
-            src=``,
-            alt=``,
-            loading="lazy"
-            )
+        a.news-article__pic-link(href="", target="_blank")
+          img.news-article__pic(src=``, alt=``, loading="lazy")
       .news-article__title
       .news-article__place-date-wrapper
         .news-article__date

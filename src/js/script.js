@@ -540,20 +540,6 @@ ready(function () {
     });
   }
 
-  // попап «Национальная идея»
-  const myViewFullNationalIdeaBtn = document.querySelector(
-    "#position-idea-full-text-btn"
-  );
-  const myViewFullNationalIdeaText = document.querySelector(
-    "#position-idea-full-text"
-  );
-  if (myViewFullNationalIdeaBtn && myViewFullNationalIdeaText) {
-    myViewFullNationalIdeaBtn.addEventListener("click", () => {
-      let myNationalIdeaPopupInnerHTML = `<div class="position-idea__idea-popup-wrapper"><h2 class="page__title idea__title">Российская Национальная&nbsp;идея</h2>${myViewFullNationalIdeaText.innerHTML}</div>`;
-      popupLibrary.open(myNationalIdeaPopupInnerHTML);
-    });
-  }
-
   // ПЛАН ДЕЙСТВИЙ
   // попап с полным текстом плана
   const showPartyPlanPopupBtns = document.querySelectorAll(
