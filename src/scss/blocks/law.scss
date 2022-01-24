@@ -135,15 +135,15 @@
     border-collapse: collapse;
 
     th {
-      padding: 10px;
       border: 1px solid $text-color;
+      padding: 10px;
       font-weight: 600;
       font-size: 12px;
     }
 
     td {
-      padding: 10px;
       border: 1px solid $text-color;
+      padding: 10px;
       font-size: 12px;
       text-align: center;
     }
@@ -157,7 +157,6 @@
 
     &__title {
       font-size: 60px;
-
     }
 
     &__tabs {
@@ -208,7 +207,7 @@
       & svg {
         width: 14px;
         height: 17px;
-        transform: rotate(0deg)
+        transform: rotate(0deg);
       }
 
       &.open {

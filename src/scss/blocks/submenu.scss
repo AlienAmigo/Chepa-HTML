@@ -12,19 +12,13 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   border-radius: 6px;
 
-  &--pinned.submenu {
-    width: 100vw;
-    max-width: 100vw;
-    border-radius: 0;
-  }
-
   &__list {
     display: flex;
+    flex-wrap: wrap;
     flex-direction: row;
     align-items: center;
-    justify-content: center;
     align-self: stretch;
-    flex-wrap: wrap;
+    justify-content: center;
     width: $container-lg;
     gap: 36px;
     margin: 0 auto;
@@ -106,6 +100,12 @@
       }
     }
   }
+
+  &--pinned.submenu {
+    width: 100vw;
+    max-width: 100vw;
+    border-radius: 0;
+  }
 }
 
 @media screen and (max-width: calc(#{$screen-lg} - 1px)) {
@@ -113,10 +113,6 @@
   .submenu {
     top: 71px;
     width: $container-sm;
-
-    &--pinned {
-      width: 100vw;
-    }
 
     &__list {
       width: $container-sm;
@@ -128,6 +124,10 @@
       height: 48px;
       font-size: 15px;
     }
+
+    &--pinned {
+      width: 100vw;
+    }
   }
 }
 
@@ -138,9 +138,9 @@
     margin: -25px auto;
 
     &__list {
-      max-width: $container-xs;
-      width: $container-xs;
       gap: 0 10px;
+      width: $container-xs;
+      max-width: $container-xs;
       padding: 0 8px;
     }
 

@@ -211,7 +211,6 @@
 
     &__message-form-subtitle {
       margin-bottom: 45px;
-
     }
 
     &__copyright {
@@ -277,9 +276,9 @@
     }
 
     & .message-form {
-      padding: 60px 35px 42px 27px;
       width: 100%;
       max-width: unset;
+      padding: 60px 35px 42px 27px;
     }
   }
 }

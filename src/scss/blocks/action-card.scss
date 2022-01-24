@@ -78,7 +78,6 @@
     padding: 0;
 
     .action-card {
-
       &__title {
         margin-bottom: 12px;
         order: 0;
@@ -144,7 +143,6 @@
 }
 
 @media screen and (max-width: calc(#{$screen-lg} - 1px)) {
-
   .action-card {
     width: $cols-3-sm;
 

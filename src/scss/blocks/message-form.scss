@@ -103,7 +103,7 @@
     min-width: 233px;
     border: none;
     border-radius: 6px;
-    padding: 25px 29px 25px;
+    padding: 25px 29px;
     background-color: $yellow-color;
     font-weight: 500;
     font-family: $ff-montserrat;
@@ -174,7 +174,7 @@
       min-width: 233px;
       border: none;
       border-radius: 6px;
-      padding: 25px 29px 25px;
+      padding: 25px 29px;
       background-color: $yellow-color;
       font-weight: 500;
       font-family: $ff-montserrat;
@@ -219,7 +219,7 @@
       justify-content: center;
       max-width: 100%;
       margin: 0;
-      padding: 25px 0 25px;
+      padding: 25px 0;
     }
 
     &__confidential-info {

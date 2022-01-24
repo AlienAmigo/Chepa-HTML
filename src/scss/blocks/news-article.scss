@@ -5,18 +5,6 @@
   width: $cols-4-lg;
   cursor: pointer;
 
-  &--hidden {
-    display: none;
-  }
-
-  &--hidden:nth-of-type(5), /* stylelint-disable-line selector-pseudo-class-blacklist */
-  &--hidden:nth-of-type(6), /* stylelint-disable-line selector-pseudo-class-blacklist */
-  &--hidden:nth-of-type(7), /* stylelint-disable-line selector-pseudo-class-blacklist */
-  &--hidden:nth-of-type(8), /* stylelint-disable-line selector-pseudo-class-blacklist */
-  &--hidden:nth-of-type(9) { /* stylelint-disable-line selector-pseudo-class-blacklist */
-    display: flex;
-  }
-
   &__pic-wrapper {
     height: 216px;
     margin-bottom: 28px;
@@ -40,8 +28,8 @@
 
   &__place-date-wrapper {
     display: flex;
-    align-items: center;
     flex-direction: row;
+    align-items: center;
     margin-top: 12px;
     gap: 0 24px;
   }
@@ -87,14 +75,14 @@
     flex-direction: column;
     width: $container-lg;
     max-width: calc(100vw - 250px);
-    padding: 0 calc(#{$cols-1-lg} + #{$gap-lg}) ;
+    padding: 0 calc(#{$cols-1-lg} + #{$gap-lg});
 
     .news-article {
       &__title {
         margin-bottom: 20px;
         order: 0;
         font-family: $ff-bebas-neue;
-        font-weight: bold;
+        font-weight: 600;
         font-size: 60px;
         line-height: 1em;
       }
@@ -115,11 +103,11 @@
         gap: 14px;
         width: max-content;
         max-width: calc(#{$cols-3-lg} * 3 + 28px);
-        min-height: 222px;
         height: max-content;
+        min-height: 222px;
         margin-bottom: 20px;
         border-radius: 6px;
-        overflow: hidden
+        overflow: hidden;
       }
 
       &__pic-link {
@@ -160,8 +148,8 @@
         text-indent: 25px;
 
         span {
-          position: absolute;
           display: block;
+          position: absolute;
           top: 0;
           left: -25px;
           width: 22px;
@@ -194,19 +182,23 @@
       }
     }
   }
+
+  &--hidden {
+    display: none;
+  }
+
+  &--hidden:nth-of-type(5),  /* stylelint-disable-line selector-pseudo-class-disallowed-list */
+  &--hidden:nth-of-type(6),  /* stylelint-disable-line selector-pseudo-class-disallowed-list */
+  &--hidden:nth-of-type(7),  /* stylelint-disable-line selector-pseudo-class-disallowed-list */
+  &--hidden:nth-of-type(8),  /* stylelint-disable-line selector-pseudo-class-disallowed-list */
+  &--hidden:nth-of-type(9) {  /* stylelint-disable-line selector-pseudo-class-disallowed-list */
+    display: flex;
+  }
 }
 
 @media screen and (max-width: calc(#{$screen-lg} - 1px)) {
   .news-article {
     width: $cols-3-sm;
-
-    &--hidden:nth-of-type(5), /* stylelint-disable-line selector-pseudo-class-blacklist */
-    &--hidden:nth-of-type(6), /* stylelint-disable-line selector-pseudo-class-blacklist */
-    &--hidden:nth-of-type(7), /* stylelint-disable-line selector-pseudo-class-blacklist */
-    &--hidden:nth-of-type(8), /* stylelint-disable-line selector-pseudo-class-blacklist */
-    &--hidden:nth-of-type(9) { /* stylelint-disable-line selector-pseudo-class-blacklist */
-      display: none;
-    }
 
     &__pic-wrapper {
       height: 216px;
@@ -223,8 +215,8 @@
           gap: 10px;
           width: max-content;
           max-width: 100%;
-          min-height: 150px;
           height: max-content;
+          min-height: 150px;
         }
 
         &__pic-link {
@@ -242,6 +234,14 @@
           line-height: 1.5em;
         }
       }
+    }
+
+    &--hidden:nth-of-type(5),  /* stylelint-disable-line selector-pseudo-class-disallowed-list */
+    &--hidden:nth-of-type(6),  /* stylelint-disable-line selector-pseudo-class-disallowed-list */
+    &--hidden:nth-of-type(7),  /* stylelint-disable-line selector-pseudo-class-disallowed-list */
+    &--hidden:nth-of-type(8),  /* stylelint-disable-line selector-pseudo-class-disallowed-list */
+    &--hidden:nth-of-type(9) {  /* stylelint-disable-line selector-pseudo-class-disallowed-list */
+      display: none;
     }
   }
 }
@@ -277,8 +277,8 @@
           gap: 10px;
           width: max-content;
           max-width: 100%;
-          min-height: 120px;
           height: max-content;
+          min-height: 120px;
         }
 
         &__pic-link {

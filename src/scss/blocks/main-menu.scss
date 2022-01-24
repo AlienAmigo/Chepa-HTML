@@ -116,11 +116,11 @@
     &__md-submenu-wrapper {
       display: none;
       position: fixed;
+      z-index: calc(#{$zIndexMenu} + 150);
       top: 0;
       left: 0;
       width: 100vw;
       height: 100vh;
-      z-index: calc(#{$zIndexMenu} + 150);
       animation: fadeIn 0.25s ease-in;
 
       &.active {
@@ -145,14 +145,14 @@
 
       &::before {
         @include pseudo();
+        display: inline-block;
         top: -11px;
         left: 200px;
-        display: inline-block;
         width: 0;
         height: 0;
         border-style: solid;
-        border-width: 0 14.5px 19px 14.5px;
-        border-color: transparent transparent #ffffff transparent;
+        border-width: 0 14.5px 19px;
+        border-color: transparent transparent #ffffff;
       }
 
       .main-menu {
@@ -232,9 +232,9 @@
 
     &__item {
       @include hover();
+      max-width: 100%;
       height: max-content;
       margin-left: calc((100vw - #{$container-xs}) / 2);
-      max-width: 100%;
 
       &:not(:first-of-type).active {
         &::before {
@@ -260,9 +260,9 @@
     &__md-submenu {
       display: flex;
       flex-direction: column;
-      z-index: 1;
       gap: 32px;
       position: relative;
+      z-index: 1;
       top: unset;
       right: unset;
       width: max-content;
@@ -328,14 +328,6 @@
       transform: translateY(-2px);
     }
 
-    &--visible-xs {
-      display: flex;
-
-      .main-menu__list {
-        animation: slideInLeft 0.25s ease-in;
-      }
-    }
-
     &__sr-logo {
       display: block;
       width: 78px;
@@ -366,6 +358,14 @@
       &:active,
       &:visited {
         color: $white-color;
+      }
+    }
+
+    &--visible-xs {
+      display: flex;
+
+      .main-menu__list {
+        animation: slideInLeft 0.25s ease-in;
       }
     }
   }

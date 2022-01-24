@@ -85,11 +85,11 @@
         border-radius: 50%;
       }
 
-      &:nth-of-type(1) { /* stylelint-disable-line selector-pseudo-class-blacklist */
+      &:nth-of-type(1) {  /* stylelint-disable-line selector-pseudo-class-disallowed-list */
         order: 1;
       }
 
-      &:nth-of-type(7) { /* stylelint-disable-line selector-pseudo-class-blacklist */
+      &:nth-of-type(7) {  /* stylelint-disable-line selector-pseudo-class-disallowed-list */
         order: 2;
       }
     }

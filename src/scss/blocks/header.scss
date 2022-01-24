@@ -72,10 +72,10 @@
   }
 }
 
-@media screen and (max-width:  calc(#{$screen-sm} - 1px)) {
+@media screen and (max-width: calc(#{$screen-sm} - 1px)) {
   .header {
-    height: 72px;
     z-index: $zMobileMenu;
+    height: 72px;
 
     &__wrapper {
       display: flex;
