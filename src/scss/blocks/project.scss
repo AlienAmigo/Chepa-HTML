@@ -6,7 +6,12 @@
   max-height: calc(100vh - 200px);
 
   &__wrapper {
-    width: calc(((100% - (#{$gap-lg} * (#{$cols-10-lg} - 1))) / #{$cols-lg} * 10 + (#{$gap-lg} * 9)));
+    width: calc(
+      (
+        (100% - (#{$gap-lg} * (#{$cols-10-lg} - 1))) / #{$cols-lg} * 10 + (#{$gap-lg} *
+              9)
+      )
+    );
     margin: 0 calc((100% - #{$gap-lg} * 2) / 12);
   }
 
@@ -84,8 +89,8 @@
 
     & span {
       position: absolute;
-      left: 0;
       top: 0;
+      left: 0;
       width: 20px;
       text-align: right;
     }
@@ -229,7 +234,6 @@
       }
     }
   }
-
 }
 
 @media screen and (max-width: calc(#{$screen-sm} - 1px)) {

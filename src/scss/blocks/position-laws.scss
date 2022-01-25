@@ -15,8 +15,8 @@
 
   &__wrapper {
     display: flex;
-    justify-content: center;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 14px 60px;
     width: $container-lg;
     margin: 0 auto;
@@ -29,9 +29,9 @@
   &__popup-wrapper {
     display: flex;
     flex-direction: column;
+    align-self: stretch;
     width: calc(100vw - 250px);
     height: calc(100vh - 200px);
-    align-self: stretch;
     margin-right: -20px;
   }
 
@@ -63,8 +63,8 @@
 
     &__wrapper {
       display: flex;
-      justify-content: center;
       flex-wrap: wrap;
+      justify-content: center;
       gap: 32px $gap-sm;
       width: $container-sm;
       margin: 0 auto;
@@ -94,8 +94,8 @@
 
     &__wrapper {
       display: flex;
-      justify-content: center;
       flex-wrap: wrap;
+      justify-content: center;
       gap: 32px;
       width: $container-xs;
       margin: 0 auto;

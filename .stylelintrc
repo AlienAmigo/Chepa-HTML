@@ -283,8 +283,7 @@
     }],
     "declaration-property-unit-disallowed-list": [{
         "font-size": ["pt"],
-        "/^animation/": ["ms"],
-        "/^padding/": ["%"]
+        "/^animation/": ["ms"]
       }, {
       "message": "Для этого свойства данные единицы измерения в чёрном списке"
     }],
@@ -529,9 +528,9 @@
       # "severity": "warning",
       "message": "Селекторов по тегу более двух использовать не стоит"
     }],
-    "selector-max-class": [3, {
+    "selector-max-class": [4, {
       # "severity": "warning",
-      "message": "Классов в селекторе более трёх использовать не стоит"
+      "message": "Классов в селекторе более четырёх использовать не стоит"
     }],
     "selector-max-combinators": [2, {
       # "severity": "warning",

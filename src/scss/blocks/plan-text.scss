@@ -62,25 +62,25 @@
         position: relative;
 
         &::before {
-          content: counter(li) ")";
+          content: counter(li) ')';
           counter-increment: li;
           display: block;
           position: absolute;
-          right: calc(100% - 1.75em);
           top: 0;
+          right: calc(100% - 1.75em);
           font-weight: 600;
           color: $party-color;
         }
 
         &--num5 {
           &::before {
-            content: "5)";
+            content: '5)';
           }
         }
 
         &--num10 {
           &::before {
-            content: "10)";
+            content: '10)';
           }
         }
       }
@@ -92,7 +92,7 @@
           counter-increment: li2;
 
           &::before {
-            content: counter(li) "." counter(li2) ")";
+            content: counter(li) '.' counter(li2) ')';
           }
         }
       }
@@ -105,7 +105,7 @@
         position: relative;
 
         &:before {
-          @include pseudo(block, absolute, "•");
+          @include pseudo(block, absolute, '•');
           display: block;
           position: absolute;
           left: 1em;
@@ -118,7 +118,7 @@
   }
 
   &__list-item {
-    margin: 0 0 1.5em 0;
+    margin: 0 0 1.5em;
     padding-left: $list-item-indent;
     font-size: 14px;
     line-height: 1.5em;
@@ -238,25 +238,25 @@
           position: relative;
 
           &::before {
-            content: counter(li) ")";
+            content: counter(li) ')';
             counter-increment: li;
             display: block;
             position: absolute;
-            right: calc(100% - 1.75em);
             top: 0;
+            right: calc(100% - 1.75em);
             font-weight: 600;
             color: $party-color;
           }
 
           &--num5 {
             &::before {
-              content: "5)";
+              content: '5)';
             }
           }
 
           &--num10 {
             &::before {
-              content: "10)";
+              content: '10)';
             }
           }
         }
@@ -268,7 +268,7 @@
             counter-increment: li2;
 
             &::before {
-              content: counter(li) "." counter(li2) ")";
+              content: counter(li) '.' counter(li2) ')';
             }
           }
         }
@@ -281,11 +281,11 @@
           position: relative;
 
           &:before {
-            @include pseudo(block, absolute, "•");
+            @include pseudo(block, absolute, '•');
             display: block;
             position: absolute;
-            left: 1em;
             top: 0;
+            left: 1em;
             font-weight: 600;
             color: $party-color;
           }
@@ -294,7 +294,7 @@
     }
 
     &__list-item {
-      margin: 0 0 1.5em 0;
+      margin: 0 0 1.5em;
       padding-left: $list-item-indent;
       font-size: 14px;
       line-height: 1.5em;

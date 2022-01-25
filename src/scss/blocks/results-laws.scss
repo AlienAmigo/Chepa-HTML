@@ -1,17 +1,17 @@
 .results-laws {
   display: flex;
   flex-direction: row;
-  gap: $gap-lg;
   position: relative;
   width: $container-lg;
-  margin: 0 auto;
   min-height: 500px;
+  margin: 0 auto;
+  gap: $gap-lg;
 
   &::before {
     @include pseudo();
+    z-index: -2;
     top: 0;
     left: calc((#{$container-lg} - 100vw) / 2);
-    z-index: -2;
     width: 100vw;
     height: 805px;
     background-color: $gray-light-color;
@@ -28,10 +28,10 @@
     justify-content: center;
     width: 101px;
     height: 101px;
+    overflow: hidden;
     margin: 100px 0 0;
     border-radius: 50%;
     background-color: $white-color;
-    overflow: hidden;
   }
 
   &__subtitle {
@@ -122,8 +122,8 @@
     width: 506px;
     min-height: max-content;
     margin: 111px 0 0 435px;
-    border-radius: 6px;
     padding: 30px 30px 40px;
+    border-radius: 6px;
     background-color: $party-color;
   }
 
@@ -151,18 +151,18 @@
 
   &__slider-buttons-wrapper {
     display: flex;
-    gap: 16px;
     position: absolute;
+    z-index: 3;
     top: 262px;
     left: 36px;
-    z-index: 3;
+    gap: 16px;
   }
 
   &__slider-button {
     @include hover();
     display: flex;
-    border-radius: 5px;
     padding: 9px 24px 8px;
+    border-radius: 5px;
     background-color: $gray-light-color;
     font-size: 14px;
     font-weight: 600;
@@ -219,11 +219,11 @@
 
 @media screen and (max-width: calc(#{$screen-lg} - 1px)) {
   .results-laws {
-    gap: $gap-sm;
     width: $container-sm;
+    min-height: 500px;
     margin: 0 auto;
     padding: 50px $padding-sm 0;
-    min-height: 500px;
+    gap: $gap-sm;
 
     &::before {
       top: -20px;
@@ -247,8 +247,8 @@
       position: absolute;
       z-index: 7;
       top: 0;
-      left: unset;
       right: 0;
+      left: unset;
       width: 466px;
       padding-left: 70px;
     }
@@ -316,8 +316,8 @@
     &__slide-block2 {
       width: 455px;
       margin: 182px 0 0 auto;
+      padding: 30px;
       border-radius: 6px;
-      padding: 30px 30px;
     }
 
     &__slide-block2-text {
@@ -329,17 +329,17 @@
 
     &__slider-buttons-wrapper {
       display: flex;
-      gap: $gap-sm;
       position: absolute;
+      z-index: 3;
       top: 262px;
       left: 0;
-      z-index: 3;
+      gap: $gap-sm;
     }
 
     &__slider-button {
       display: flex;
-      justify-content: center;
       align-items: center;
+      justify-content: center;
       width: $cols-1-sm;
       padding: 9px 0 8px;
     }
@@ -378,13 +378,13 @@
     gap: $gap-xs;
     width: $container-xs;
     margin: 0 auto;
-    padding: 15px $padding-xs 0 ;
+    padding: 15px $padding-xs 0;
 
     &::before {
       @include pseudo();
+      z-index: -2;
       top: -35px;
       left: calc((#{$container-xs} - 100vw) / 2);
-      z-index: -2;
       width: 100vw;
       height: 805px;
       background-color: $gray-light-color;
@@ -398,10 +398,10 @@
     &__gd-logo {
       width: 101px;
       height: 101px;
+      overflow: hidden;
       margin: 133px 0 0;
       border-radius: 50%;
       background-color: $white-color;
-      overflow: hidden;
     }
 
     &__subtitle {
@@ -417,8 +417,8 @@
       position: absolute;
       z-index: 7;
       top: 25px;
-      left: unset;
       right: 0;
+      left: unset;
       width: 100%;
       padding-left: 0;
     }
@@ -508,14 +508,14 @@
 
     &__slider-buttons-wrapper {
       display: flex;
-      gap: 16px;
       position: relative;
       z-index: 3;
       top: unset;
+      right: unset;
       bottom: unset;
       left: unset;
-      right: unset;
       margin: 32px 0 0;
+      gap: 16px;
     }
 
     &__slider-button {
